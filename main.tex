@@ -175,7 +175,7 @@ EODs:
         parameters for precise high-speed scanning (Section~\ref{sec:eod});
     \item to implement the hardware control interface, a National Instruments data acquisition card
         driving the EODs through HVA200 high-voltage amplifiers (Section~\ref{sec:eod},
-        Setup);
+        Setup and methods);
     \item to evaluate how deflection affects the donut, its shape and the integrity of its central
         null, under two-axis scanning (Section~\ref{sec:donut}).
 \end{enumerate}
@@ -189,8 +189,7 @@ operating parameters the measurements establish.
 
 An electro-optic deflector (EOD) steers a laser beam without moving anything. It is a transparent
 crystal with electrodes on its faces; applying a voltage changes the crystal's refractive index,
-and that change alone is enough to turn the beam. This subsection sets out why that works, and
-why it is worth the trouble it costs.
+and that change alone is enough to turn the beam.
 
 Light travels more slowly where the refractive index is higher. A beam of finite width can be
 pictured as carrying a wavefront, the surface joining the points that are in step with one
@@ -204,15 +203,12 @@ The applied field is what produces the difference. In lithium tantalate the inde
 proportional to the field, so doubling the voltage doubles the deflection and reversing the
 voltage reverses it. A uniform field across a uniform slab, however, shifts the index everywhere
 by the same amount: the whole wavefront is delayed, nothing tilts, and the device is a phase
-modulator rather than an EOD. The index change has to vary across the aperture, and there are two
-ways of building that in \cite{romerElectroopticAcoustoopticLaser2014}: dividing the crystal into
-prism-shaped sections of opposed orientation, so that the beam is refracted at each boundary
-between them, or shaping the field itself. The EODs used here take the second route. Four
-electrodes surround the crystal as a quadrupole, and the field they produce grows steadily from one
-side of the aperture to the other, so a single applied voltage raises the index on one side of the
-beam, lowers it on the other, and grades it evenly in between. The beam is then bent a little at
-every point along the crystal, and the deflection accumulates over its length rather than
-happening at any one plane.
+modulator rather than an EOD. The index change has to vary across the aperture
+\cite{romerElectroopticAcoustoopticLaser2014}. In the EODs used here four electrodes surround the
+crystal as a quadrupole, and the field they produce grows steadily from one side of the aperture to
+the other, so a single applied voltage raises the index on one side of the beam, lowers it on the
+other, and grades it evenly in between. The beam is then bent a little at every point along the
+crystal, and the deflection accumulates over its length rather than happening at any one plane.
 
 The mechanism is the linear electro-optic, or Pockels, effect. A field $E$ changes the index seen
 by light polarized along a given crystal axis by
@@ -233,17 +229,11 @@ sensitivity depends on how the input light is polarized.
 
 What makes this convenient is that nothing has to be accelerated. A galvanometer steers by
 turning a mirror, and how quickly it can move and settle is set by the inertia of that mirror and
-by the servo holding it in place. An EOD has no moving part at all, so its
-speed is set instead by how fast charge can be pushed onto the electrodes, which is a question of
-the crystal's capacitance and the amplifier driving it. The limit moves from mechanics to
-electronics, and electronics is much the faster of the two. Two consequences follow. There is no
-mirror to ring, and no wear to manage, although lithium tantalate is piezoelectric, so a fast step
-can still excite a small acoustic response in the crystal itself, on timescales of a fraction of a
-microsecond \cite{cassonElectroopticCoefficientsLithium2004}. And because there is no
-mass to accelerate, the time to move between two positions scarcely depends on how far apart they
-are: positions can be addressed in any order at the same cost, where a mirror has to travel. The
-drive electronics still take time to charge the crystal, and how long is measured below.
-Figure~\ref{fig:eod-concept} sets the two ways of steering side by side.
+by the servo holding it in place. An EOD has no moving part at all, so its speed is set instead by
+how fast charge can be pushed onto the electrodes, which is a question of the crystal's
+capacitance and the amplifier driving it. The limit moves from mechanics to electronics, and
+because there is no mass to accelerate, the time to move between two positions scarcely depends
+on how far apart they are. Figure~\ref{fig:eod-concept} sets the two ways of steering side by side.
 
 \begin{figure}[!htbp]
     \centering
@@ -285,954 +275,199 @@ Figure~\ref{fig:eod-concept} sets the two ways of steering side by side.
     is limited by the inertia of the mirror and rotor. (b) An EOD has no moving part. Its quadrupole
     electrodes, drawn here as a single pair, set up a field that grows steadily across the crystal,
     so the voltage raises the refractive index on one side of the beam, lowers it on the other, and
-    grades it evenly in between. One side of the beam is delayed relative to the other all along
-    the crystal, so the beam bends gradually rather than at any one point, refraction at the exit
+    grades it evenly in between. The beam bends gradually along the crystal, refraction at the exit
     face enlarges the bend, and the beam leaves at an angle proportional to the voltage.}
     \label{fig:eod-concept}
 \end{figure}
 
-That last property is why the technique suits this instrument. MINFLUX does not raster a beam
-across a field; it parks the excitation at a small number of known positions and compares the
-photon counts collected at each. Time spent moving and settling is time not spent collecting
-photons, and the positions are revisited in rapid alternation rather than swept in sequence, so an
-EOD that jumps between them at electronic speed is worth a great deal more than one that
-covers a wide angle slowly. The EOD is also the ruler of the measurement. The position of an
-emitter is computed from the photon counts and from where the pattern is believed to have been
-placed, so any error in the conversion from drive voltage to beam position enters the
-localization directly rather than averaging away. In this project the EOD pair therefore sets
-both how fast the pattern can move and how well its positions are known.
+That last property is why the technique suits MINFLUX, which parks the excitation at a few known
+positions in rapid alternation rather than sweeping it across a field. The EOD is also the ruler of
+the measurement: any error in the conversion from drive voltage to beam position enters the
+localization directly rather than averaging away.
 
 The price is paid in three places. The angles available are small, milliradians rather than the
 tens of degrees a mirror gives: at the 3~mrad/kV quoted for these units, the full $\pm200$~V of
 the amplifier gives about $\pm0.6$~mrad, so the deflection has to be magnified and relayed by the
 optics that follow. The drive voltages are high, which is why each crystal is fed from a high-voltage
 amplifier rather than directly from a control card. And the response is referred to the crystal's
-own axes, so how much deflection a given voltage produces depends on how the input polarization
-is oriented with respect to those axes. In lithium tantalate the strongest coefficient, $r_{33}$,
-acts on light polarized along the crystal's optic axis, while light polarized at right angles to
-it sees $r_{13}$, about a quarter as large
-\cite{yarivPhotonicsOpticalElectronics2007,cassonElectroopticCoefficientsLithium2004};
-polarization therefore becomes part of the calibration rather than
-a detail of the alignment, and is why a half-wave plate appears between the two EODs in the
-arrangements described later.
+own axes. In lithium tantalate the strongest coefficient, $r_{33}$, acts on light polarized along
+the crystal's optic axis, while light polarized at right angles to it sees $r_{13}$, about a
+quarter as large \cite{yarivPhotonicsOpticalElectronics2007,cassonElectroopticCoefficientsLithium2004};
+polarization therefore becomes part of the calibration rather than a detail of the alignment, and
+is why a half-wave plate appears between the two EODs in the arrangements described later.
 
-It is worth naming the alternative, because it behaves quite differently. A second family of
-EODs, built on potassium tantalate niobate, KTa$_{1-x}$Nb$_x$O$_3$ (KTN), reaches far
-larger angles, 250~mrad from a few millimeters of crystal
-\cite{nakamuraSpacechargecontrolledElectroopticEffect2008}, and does so by a different route: the
-index gradient comes from electrons injected into the crystal, whose accumulated charge shapes
-the internal field \cite{nakamuraSpacechargecontrolledElectroopticEffect2008,bechtoldBeamProfileDeformation2012}.
-Those devices are fast and wide-ranging
-\cite{bechtoldBeamProfileDeformation2012,miyazu400KHzBeam2010,yagiElectroopticKTNDevices2014},
-but what they do depends on charge that has been put there and can move, so their behavior
-drifts with operating conditions \cite{bechtoldBeamProfileDeformation2012}. The EODs used
-here are not of that type. Their response comes from the crystal itself rather than from injected
-charge, which is why the deflection is expected to follow the applied voltage proportionally, and
-why that proportionality is something the measurements reported below can meaningfully test.
-Against mechanical scanners, both solid-state families trade angular range for addressing rate,
-exceeding conventional mirror scanners by up to an order of magnitude on the latter
-\cite{romerElectroopticAcoustoopticLaser2014,heberleElectroopticAcoustoopticLaser2016}.
-
-These EODs were chosen for this instrument for speed. Of the ways to steer the excitation,
-an EOD is the one that can switch the pattern between its positions at
-electronic rather than mechanical rates, and the MINFLUX cycle is built on exactly that switching;
-the small angle and high voltage are the costs accepted for it. Concretely, the instrument carries
-two Leysop \texttt{ED2-2T-LT-AR561-642} EODs, one per transverse axis, with a 2~mm clear
-aperture in a 60~mm housing and an antireflection coating covering both the 561 and 642~nm
-excitation lines. Each has two electrode inputs on MHV high-voltage coaxial connectors; one is
-driven by a Thorlabs HVA200 high-voltage amplifier (gain $-20$, $\pm200$~V) and the other held at
-ground. In the instrument each amplifier is to be fed from the instrument's field-programmable gate
-array (FPGA), the controller that times the MINFLUX cycle, through a fast digital-to-analog converter and an op-amp preamplifier stage; on the bench
-it is fed from a data acquisition card through a voltage follower, as described under Setup.
-The vendor supplies no datasheet for these semi-custom units. The only performance figure given
-in writing is a quoted minimum deflection sensitivity of ${>}3$~mrad/kV. A short operating guide
-adds three instructions: a peak drive of up to about 2~kV, a beam no wider than about 1~mm for the
-best deflected beam quality, and input light polarized parallel to the plane containing the two
-connectors, the beam then being deflected in the plane at right angles. In correspondence the
-vendor added that the deflection accumulates along the length of the crystal and that its center
-can be taken as the deflection pivot; the crystal sits at the center of the housing. Everything
-else used by the control system is established by the measurements reported below.
-
-The two EODs are referred to throughout by serial number. EOD34 is the first in the beam
-path, steers the $x$ axis, and is driven by amplifier HVA1; EOD35 follows it, steers $y$, and is
-driven by HVA2. Every result below is attributed to one or the other by these names.
+The instrument carries two Leysop \texttt{ED2-2T-LT-AR561-642} EODs, one per transverse axis, with a
+2~mm clear aperture in a 60~mm housing and an antireflection coating for the 561 and 642~nm
+excitation lines. One electrode input of each is driven by a Thorlabs HVA200 high-voltage amplifier
+(gain $-20$, $\pm200$~V) and the other is held at ground. The vendor supplies no datasheet for these
+semi-custom units. The only performance figure given in writing is a minimum deflection sensitivity
+of ${>}3$~mrad/kV, beside instructions to keep the beam narrower than about 1~mm and to polarize the
+input parallel to the plane containing the two connectors, the beam then being deflected at right
+angles to that plane; the deflection pivot is at the center of the crystal, at the center of the
+housing. EOD34 is the first in the beam path, steers the $x$ axis, and is driven by amplifier HVA1;
+EOD35 follows it, steers $y$, and is driven by HVA2.
 
 \subsection{Characterization}
 
-\subsubsection{Motivation}
+The control system commands the EODs in volts while the experiment is defined in nanometers at the
+sample, and a quoted minimum is not a calibration. It cannot say whether EOD34 and EOD35 match,
+whether the response is linear, how far the sensitivity falls when the polarization is not the one
+prescribed, whether the beam keeps its shape and position, or how quickly it settles after a step.
+The measurements below address each of these.
 
-The EOD pair is what moves the excitation pattern between the positions of a MINFLUX cycle, and the
-control system commands that motion in volts while the experiment is defined in nanometers at the
-sample. Everything in this subsection exists to establish that conversion and to bound how far it
-can be trusted. The need is sharper here than for a catalog component, because these are
-semi-custom units for which the manufacturer supplies no datasheet: the single performance figure
-available in writing is a quoted minimum sensitivity of ${>}3$~mrad/kV, beside an instruction on
-which input polarization to use. A quoted minimum is not a
-calibration. It cannot say whether EOD34 and EOD35 match, whether the response is linear across the
-drive range, how far the sensitivity falls when the polarization is not the one prescribed, or how quickly the deflection
-settles after a commanded step, and each of those enters the position of the excitation pattern
-directly.
-
-Linearity is the first of these. The scan pattern is only faithful if the mapping from drive voltage
-to deflection angle is proportional across the range actually used, and a departure from
-proportionality displaces the pattern relative to where the control system believes it to be. The
-consequences are not hypothetical: in high-resolution force-clamp trapping, the nonlinear response
-of acousto-optic deflectors introduced experimental artifacts that were removed by substituting
-electro-optic deflectors \cite{woodyElectroopticDeflectorsDeliver2018}. The same logic applies
-within a single EOD across its own drive range.
-
-Polarization is the second, and it is specific to the linear electro-optic mechanism described
-above. Because the response is referred to the crystal axes, the sensitivity obtained depends on the
-orientation of the input polarization, and the rotational alignment of each EOD to its crystal
-axis is therefore a calibration parameter rather than a one-time alignment step. This is the reason
-the input polarization appears among the quantities varied below.
-
-Timing is the third. The photon economy of MINFLUX is what opens the microsecond regime in which
-molecular jumps and conformational changes become observable
-\cite{eilersMINFLUXMonitorsRapid2018}, and reaching that regime on a conventional microscope stand
-has depended specifically on synchronized electro-optical and galvanometric beam steering together
-with sub-nanometer sample stabilization \cite{schmidtMINFLUXNanometerscale3D2021}. The requirement
-this places on the EOD is that the step settling of the whole drive chain be small compared
-with the dwell at each position of the pattern, so that the excitation is stationary during every
-sub-exposure. Whether that holds is a property of the drive electronics as much as of the crystal. The camera-rate measurements reported below cannot reach that timescale; they establish
-whether a held deflection stays put over seconds. The microsecond step response is measured
-separately, with a fast position detector in place of the camera.
-
-Beam quality is the fourth, and it is a question about what the EOD hands downstream. The EODs
-sit ahead of the element that shapes the excitation pattern, so a Gaussian beam that leaves them
-distorted, clipped by the 2~mm aperture, or displaced as a function of deflection angle compromises
-the pattern formed later in the path. Profile deformation that depends on the deflection midpoint
-and amplitude has been documented for electro-optic scanning, albeit in a different crystal system
-and with femtosecond pulses, where fluence was the dominant variable
-\cite{bechtoldBeamProfileDeformation2012}; the fluence dependence is not expected to transfer to the
-present continuous-wave regime, but the deflection-angle dependence is exactly the behavior the
-beam-quality measurements below are designed to detect.
-
-Finally, the geometry through which an angle is inferred has to be measured rather than assumed.
-Deflection angle is not observed directly but reconstructed from a displacement on a camera and the
-distance from the crystal to that camera, so an error in the assumed lever arm propagates in full
-into the quoted sensitivity. The measurements reported here therefore refer the lever arm explicitly
-to the deflection pivot at the center of the crystal rather than to the face of its housing.
-
-\subsubsection{Setup}
-
-Every measurement below except the step response records the beam directly on the camera sensor,
-and each reduces the recorded frames by the procedures set out under Methods.
+\subsubsection{Setup and methods}
 
 \paragraph{Drive electronics.}
-Every measurement that drives the EODs uses the circuit of
-Figure~\ref{fig:eod-drive-circuit}. The two analog outputs of an NI USB-6001 card, AO0 and AO1,
-issue the command voltages for EOD34 and EOD35. Each passes through an LF411 operational amplifier
-wired as a unity-gain voltage follower to the input of its HVA200, HVA1 for EOD34 and HVA2 for
-EOD35, and the amplifier's output drives the crystal. The amplifier inverts, with a gain of $-20$.
-The card reads back each command on AI1 and AI3, and each amplifier's monitor output, one
-twentieth of its high-voltage output, on AI0 and AI2, so both ends of the chain are recorded at
-every step.
+The two analog outputs of an NI USB-6001 card issue the command voltages for EOD34 and EOD35, and
+the card reads back each command and each amplifier's monitor output, one twentieth of its
+high-voltage output. The card could not drive the amplifiers directly. The HVA200 has an input
+impedance of only 1~k$\Omega$, so a 10~V command must supply 10~mA, while the card's outputs are
+rated for $\pm5$~mA; a ramp of the command flattened at about 7 to 8~V of either sign, which limited
+the crystals to roughly $\pm135$ to $\pm160$~V. An LF411 operational amplifier wired as a unity-gain
+voltage follower on a $\pm15$~V supply between each output and its amplifier removes the mismatch,
+and with it the command and the monitor follow the setpoint linearly across the full $\pm10$~V, the
+full $\pm200$~V at the crystal. Voltages are quoted below as the command, $\pm10$~V. The card
+updates at most 5000 times per second, so it serves for calibration and slow control; in the
+instrument the fast command comes from the FPGA through a high-speed digital-to-analog converter.
 
-\begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=0.85\textwidth]{eod-drive-circuit}
-    \caption{EOD drive circuit. The analog outputs AO0 and AO1 of the USB-6001 each drive an
-    LF411 voltage follower, which supplies the 1~k$\Omega$ input of its HVA200 amplifier; HVA1
-    (labeled Voltage Amplifier~1 in the schematic) drives EOD34 and HVA2 drives EOD35. AI1 and
-    AI3 read back the commands, and AI0 and AI2 read the amplifier monitor outputs. The schematic
-    labels the follower supply $\pm5$~V and the decoupling capacitors 100~\textmu F; as built, the
-    followers run on $\pm15$~V, which a $\pm10$~V output requires, with 100~nF capacitors. The
-    schematic numbers the op-amp pins as for a dual package; on the single LF411 the output is
-    pin~6 and the positive supply pin~7.}
-    \label{fig:eod-drive-circuit}
-\end{figure}
-
-The followers are there because without them the amplifiers could not be driven across their
-full range. In the first configuration, the card's outputs were connected directly to the
-amplifier inputs, and a ramp of the command from $-10$ to $+10$~V reached neither end: both the
-command read back at the card and the amplifier monitor followed the setpoint only up to about
-7~to~8~V of either sign and then stayed flat, which limited the drive to the crystals to roughly
-$\pm135$ to $\pm160$~V instead of $\pm200$~V. The cause is an impedance mismatch. The HVA200 has
-an input impedance of only 1~k$\Omega$, so a 10~V command must supply 10~mA, while the USB-6001's
-analog outputs are rated for $\pm5$~mA. Measured at the point of saturation, the two outputs
-delivered 6.70 and 7.68~mA into amplifier inputs of 1.002 and 1.045~k$\Omega$, above the card's
-rated $\pm5$~mA though below its $\pm11$~mA short-circuit limit. Those products, 6.71 and 8.03~V,
-agree to within about half a volt with the levels at which the two ramps flattened, about 6.7 and
-7.6~V, so the outputs had reached the limit of the current they could supply. A voltage follower removes the mismatch. Its input draws
-almost no current from the card, and its output supplies the amplifier's 10~mA from its own
-$\pm15$~V supply, passing the command through unchanged. With the followers in place, the command
-and the monitor follow the setpoint linearly across the full $\pm10$~V, and the amplifiers reach
-$\pm200$~V with their gain of $-20$. The external supply at first added high-frequency noise to the
-command. Decoupling capacitors from each supply rail to ground removed it. The circuit was built
-before any of the driven measurements reported below.
-
-This card is the control path for calibration and for every measurement here in which the drive is
-held or swept slowly. It is not the path for switching the pattern. The USB-6001 updates its
-outputs at most 5000 times per second, far too slowly to step between four positions in
-100~\textmu s, so the step response below is driven by a function generator instead, and in the
-instrument the fast command comes from the FPGA through a high-speed digital-to-analog converter,
-as described above.
-
-\paragraph{Beam quality across the EOD aperture.}
-A single EOD is mounted on a micrometer stage after two folding mirrors and translated
-across the beam over about 4.5~mm, more than twice its 2~mm aperture, so that the beam passes from
-outside one edge of the aperture, through it, to outside the other. A frame is recorded at each stage position, and a control frame recorded on the same
-bench serves as the reference. EOD34 and EOD35 are measured in turn. The arrangement is that of
-Figure~\ref{fig:eod-setup-beam-degradation}.
-
-\begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=0.85\textwidth]{eod-setup-beam-degradation}
-    \caption{Bench layout for the translation measurement: 642~nm source, folding mirrors
-    M1 and M2, EOD on a micrometer stage, beam recorded directly on the camera sensor.}
-    \label{fig:eod-setup-beam-degradation}
-\end{figure}
-
-\paragraph{Beam quality along the path.}
-Here nothing is moved but the camera. The two EODs are assembled in their working
-configuration, relayed onto one another as in Figure~\ref{fig:eod-setup-relay-two-deflectors},
-and the camera is placed in turn at fixed stations along the beam, one frame at each, so that
-beam quality can be compared across the EOD and relay stages against the fiber output
-taken as the reference. Each station follows one more element of the path, so the change between
-consecutive stations isolates that element: P1, the control, at the output of the
-polarization-maintaining fiber that brings the laser to the bench; P2 after
-EOD34; P3 after the first relay, L1 and L2; P4 after EOD35; P5 after the second relay, L3 and L4;
-and P6 after the beam expander, L5 and L6, which are shown in Figure~\ref{fig:donut-setup-creation}. P3 lies inside the relay, where there is no room for the camera, so the first relay is
-measured together with EOD35, between P2 and P4.
-
-\begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=\textwidth]{eod-setup-relay-two-deflectors}
-    \caption{The two EODs in series, EOD34 first. Lenses L1 and L2, one focal length from
-    each crystal and two focal lengths apart, image the deflection plane of EOD34 onto EOD35.
-    The half-wave plate between them rotates the polarization into the axis of EOD35.}
-    \label{fig:eod-setup-relay-two-deflectors}
-\end{figure}
-
-\paragraph{Beam quality against deflection.}
-Rather than translating the EOD, this measurement drives it. EOD34 and EOD35 are each
-swept across the full drive range while the beam is recorded at each step, so that beam shape can be followed
-as a function of the commanded deflection instead of being characterized at a single setting.
-The sweep is quoted throughout as the command voltage, $\pm10$~V, which the high-voltage
-amplifier raises by a factor of twenty to the $\pm200$~V appearing across the crystal electrodes.
-An undeflected control frame is recorded for each EOD. The arrangement is that of
-Figure~\ref{fig:eod-setup-beam-deflection}.
-
-\begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=0.85\textwidth]{eod-setup-beam-deflection}
-    \caption{Bench layout for the voltage sweep. The EOD is driven rather than translated:
-    a USB-6001 issues the command voltage and an HVA200 raises it to the crystal drive. The
-    crystal-to-sensor distance is the lever arm.}
-    \label{fig:eod-setup-beam-deflection}
-\end{figure}
-
-\paragraph{Deflection sensitivity and polarization.}
-On the same bench, EOD34 and EOD35 are each swept across roughly $\pm200$~V of amplifier output
-while the camera records the beam center at every step. The sweep is repeated at three input
-polarizations, set by a linear polarizer ahead of the crystal: parallel to the deflection axis,
-perpendicular to it, and with the polarizer removed. The crystal-to-sensor distance, which
-converts displacement into angle, is measured on the bench as 190~mm from the face of the
-EOD housing; the analysis refers it to the deflection pivot at the center of the crystal,
-30~mm further back, for a lever arm of 220~mm.
-
-\paragraph{Pointing stability.}
-Stability is measured on a separate bench with a longer lever arm, 350~mm from the housing face
-to the sensor and so 380~mm from the deflection pivot. EOD34 and EOD35 are each held in turn at
-nine command voltages from $-10$ to $+10$~V in steps of 2.5~V, and the camera records 40 frames
-at each held voltage, about 0.9~s apart, so that every hold lasts roughly 36~s. A baseline run
-records the beam for 673~s, about 0.67~s per frame, with the EOD drive inactive: the
-amplifier monitor stays within 0.5~V. The beam's vertical position does follow the monitor over
-the run (correlation $-0.94$, 1.1 pixels in all), but the command rose steadily throughout, so
-that cannot be told apart from slow drift. The run is taken as measuring the pointing stability
-of the laser and the bench alone, against which the EODs are compared. Neither run resolves anything faster than the camera frame interval.
+\paragraph{Camera measurements.}
+Every measurement except the step response records the beam directly on a camera sensor with
+5.2~\textmu m pixels, and locates its center by a thresholded centroid after subtracting the
+background. For the deflection sensitivity, each EOD is swept across its full range with the sensor
+190~mm from the face of the housing, a lever arm of 220~mm from the deflection pivot at the center
+of the crystal. The angle follows as $\theta \simeq \Delta x / z$, and the sensitivity is the slope
+of a least-squares fit of beam center against the drive voltage read from the amplifier monitor.
+The sweep is repeated at three input polarizations, set by a linear polarizer ahead of the crystal:
+parallel to the deflection axis, perpendicular to it, and with the polarizer removed. Beam quality
+is judged from the width at half maximum along each axis, the ellipticity as the ratio of the
+larger width to the smaller, a Gaussian fit, and the normalized cross-correlation of each frame
+with an undeflected control, with each EOD translated across the beam on a micrometer stage, swept
+across its drive, and assembled in the relayed pair of Figure~\ref{fig:donut-setup-creation} with
+the camera placed at stations along the path. Pointing stability is measured at a 380~mm lever arm,
+with each EOD held at nine command voltages from $-10$ to $+10$~V for 40 frames, about 36~s, each,
+and against a baseline of 673~s with the drive inactive, which measures the laser and bench alone.
 
 \paragraph{Step response.}
-How quickly the beam follows a change of drive is measured without the camera, with the command
-supplied by a Siglent SDG810 function generator. The deflected beam
-falls on a Thorlabs PDQ80A quadrant photodiode, whose difference output is proportional to the
-position of the beam on the detector for small displacements, with a specified bandwidth of
-150~kHz. Each EOD in turn is driven with a square wave at frequencies from 1 to 50~kHz. The two units were
-recorded on different days and at different amplitudes: between its settled levels the amplifier
-monitor swung about 3.9~V peak to peak for EOD34 and 5.8~V for EOD35, about 78 and 116~V at the
-crystal. A
-two-channel oscilloscope records the monitor output of the HVA200 amplifier on one channel and the detector on
-the other. Because the reference is the amplifier's own output, the timing measured is that of
-the EOD and the detection, from the voltage reaching the crystal to the beam arriving at its
-new position, and excludes the amplifier itself.
-
-\subsubsection{Methods}
-
-Every camera measurement in this section reduces a frame to a few numbers describing the beam,
-so the reduction is set out once here and then referred to. All lengths are converted from pixels
-using a sensor pitch of 5.2~\textmu m.
-
-\paragraph{Preparing a frame.}
-A background level is formed as the mean of the dimmest five percent of pixels in the frame and
-subtracted uniformly, and the result is clipped at zero so that noise below background cannot
-contribute negative weight. The beam center is then located by a thresholded centroid rather than
-by the brightest pixel. The distinction is not cosmetic: because the center selects which row and
-column become the measured profiles, and the peak of those profiles sets the half-maximum
-reference, a single hot pixel taken as the center propagates into every width derived from that
-frame.
-
-\paragraph{Measuring a width.}
-Profiles through the center are averaged over a band of ten lines either side, 21 in all, rather than read
-from a single line. For a separable Gaussian this is exact: averaging symmetric rows returns the
-same transverse profile scaled by a constant, so the width is preserved while the noise falls as
-the square root of the number of lines. The frames here peak at only tens of counts, and on a
-single line one noise dip is enough to terminate the width search early. The averaged profile is
-then smoothed with a symmetric box filter three pixels either side, chosen because a zero-phase
-filter cannot move the position of a crossing.
-
-The width is taken as the contiguous run of the profile that lies above half of its maximum
-\emph{and contains the center}, with both crossings linearly interpolated between the bracketing
-samples. Searching instead for the first and last sample anywhere above half maximum, which is
-the obvious implementation, is not equivalent: a second spot elsewhere in the line, or a single
-bright pixel, stretches the reported width from one to the other.
-
-Ellipticity is the ratio of the larger to the smaller of the two axis widths, so unity denotes a
-circular beam.
-
-\paragraph{Fitting a Gaussian.}
-A circularly symmetric Gaussian on a constant pedestal,
-\begin{equation}
-    I(x,y) = C \exp\!\left(-\frac{2\left[(x-x_0)^2 + (y-y_0)^2\right]}{\omega^2}\right) + b ,
-\end{equation}
-is fitted by Nelder--Mead least squares, to at most five thousand iterations, initialized from
-the measured peak amplitude, the centroid, the background level, and a radius taken from the
-profile width. The model carries no rotation angle and no separate widths along the two axes; it
-is the ellipticity above, not the fit, that reports departure from circularity.
-
-The fit runs on a square crop about the center whose half-side is two and a half times the
-starting radius, floored at 250~pixels. Scaling the crop to the beam matters: at the expanded end
-of this bench the spot is several hundred pixels across, and a crop that holds less than the core
-drives the coefficient of determination down to a value that reads as ``not Gaussian'' when it
-means only that the window was too small to contain the Gaussian. The reported $R^2$ is computed
-against that crop.
-
-\paragraph{Two radii, and why they are reported together.}
-With the model written as above, $\omega$ is the radius at which the intensity falls to $1/e^2$
-of its peak, and for that convention the full width at half maximum (FWHM) and the radius are
-related by $\mathrm{FWHM} = \omega\sqrt{2\ln 2}$. A second radius is therefore obtained from the measured
-width alone, as the mean of the two axis widths divided by $\sqrt{2\ln 2} \approx 1.1774$,
-without reference to the fit.
-
-For a true Gaussian the two must agree, which is the point of computing both. They separate when
-the profile carries wings the model does not describe, so the gap between them is a measurement
-of how far the beam departs from Gaussian rather than a disagreement between two estimates of the
-same thing. The constant is convention-sensitive: the factor $2\sqrt{\ln 2}$ belongs to the
-alternative definition $I \propto \exp(-r^2/\omega^2)$, and using it beside a $1/e^2$ fit
-separates the two radii by a flat factor of $\sqrt{2}$ for purely notational reasons.
-
-\paragraph{Calibrating deflection against drive.}
-The high-voltage amplifier presents a monitor output at one twentieth of its true output, with the
-same sign; it is the amplifier itself that inverts, its output being $-20$ times the command. The
-analysis multiplies the monitor reading by $-20$, which expresses the drive on the scale of the
-command. The horizontal axes of the sweep figures are therefore $-1$ times the voltage on the
-crystal; only the size of the deflection per volt is used, so the sign affects no result. Each sweep step records this monitor value together with the commanded
-output and a frame.
-
-Deflection is obtained from the displacement of the beam center across the sweep. With the
-crystal-to-sensor distance $z$ as the lever arm, the angle follows from the displacement as
-$\theta \simeq \Delta x / z$ in the small-angle limit, which at the milliradian angles here is
-indistinguishable from the exact inverse tangent. The sensitivity is not read from the endpoints
-but from an ordinary least-squares regression of beam center against recovered drive voltage
-across the whole sweep, expressed in milliradians per kilovolt and compared against the
-manufacturer's quoted minimum of 3~mrad/kV.
-
-\paragraph{Comparing a frame against the control.}
-Where a frame is compared with an undeflected reference, both are mean-subtracted and their
-two-dimensional cross-correlation is computed by Fourier transform, normalized by the square root
-of the product of their summed squares, so that a peak of unity denotes identical frames up to a
-shift. The peak value measures how far the beam still resembles the reference, and the location
-of that peak relative to zero lag gives the displacement between them.
-
-\paragraph{Quantifying pointing stability.}
-Within each held voltage the beam center of every frame is referred to the mean center of that
-hold, so that the deflection itself is removed and only the wander about it remains. The spread
-of that wander is summarized by its standard deviation and its peak-to-peak range, computed on
-the radial displacement, and converted to angle through the lever arm as above. At 380~mm one
-camera pixel corresponds to about 0.014~mrad.
-
-\paragraph{Timing an edge.}
-The oscilloscope stores 2500 points per channel at 8 bits, with a sample interval that ranges
-from 2~\textmu s in the slowest captures to 0.1~\textmu s in the fastest. Each drive edge is
-located at the time its trace crosses half its swing, interpolated between samples; the half-way
-point is used rather than the customary tenth because, at the vertical scale recorded, one
-quantization level is 3 to 5 percent of the drive swing and the low level flickers over two or
-three levels, so a threshold that low fires on noise. The raw detector samples around every edge of a capture are aligned on those times and
-averaged, without smoothing. The detector signal is then expressed as a fraction of the full
-throw, the difference between the two levels at which the beam comes to rest, taken from the
-captures whose half period is long enough, 40~\textmu s or more, for the beam to settle; the
-detector gain is the same in every file, so the throw carries over to the faster captures where
-the beam never settles. The delay is the time from the drive's half-swing crossing to the beam
-reaching a tenth of its throw, and a delay shorter than one sample interval is reported as
-unresolved. The approach is summarized in two ways: by the fraction of the throw reached 5, 10 and
-25~\textmu s after the edge, and by a fit to the averaged steps from 10 to 50~kHz of a delayed
-two-stage response,
+The step response is measured without the camera. A Siglent SDG810 function generator drives each
+EOD with a square wave at 1 to 50~kHz, the deflected beam falls on a Thorlabs PDQ80A quadrant
+photodiode with a specified bandwidth of 150~kHz, and an oscilloscope records the amplifier monitor
+and the detector. The timing therefore runs from the voltage reaching the crystal to the detected
+beam and excludes the amplifier. All the edges of a capture are aligned on the time the drive
+crosses half its swing and averaged, the response is expressed as a fraction of the full throw
+between the two levels at which the beam comes to rest, and the averaged steps are fitted by a
+delayed two-stage response,
 \begin{equation}
     x(t) = 1 - a\,e^{-(t-t_0)/\tau_f} - (1-a)\,e^{-(t-t_0)/\tau_s}, \qquad t > t_0,
 \end{equation}
 with a delay $t_0$, a fast stage of share $a$ and time constant $\tau_f$, and a slow stage of time
-constant $\tau_s$. Rising and falling edges are treated separately, and captures found to be
-byte-for-byte copies of another are discarded.
+constant $\tau_s$.
 
 \subsubsection{Results}
 
-\paragraph{Beam quality across the EOD aperture.}
-Here EOD34 and EOD35 are each translated across the beam on the stage. The two are the same
-model and identical in construction, so differences between their traces reflect the individual
-crystals and their mounting rather than design. The clearest result of this measurement is a
-working range rather than a degradation curve. The
-correlation against the undeflected control, Figure~\ref{fig:eod-beam-xcorr-ncc}, rises to
-essentially unity over a plateau running from roughly 10.5 to 12~mm of stage travel and falls
-away steeply on both sides, to between 0.04 and 0.37 at the extremes. Across that plateau the width
-of the correlation peak, Figure~\ref{fig:eod-beam-xcorr-fwhm}, is flat and sits on the control
-value, so where the beam is usable at all it is no less sharp than the reference. The
-displacement, Figures~\ref{fig:eod-beam-xcorr-dx} and~\ref{fig:eod-beam-xcorr-dy}, behaves the
-same way: flat within the plateau and running to several hundred pixels in $x$ outside it, while
-$y$ stays near zero throughout. How wide the plateau is depends on the threshold chosen. At a
-correlation of 0.97 both units span 1.27~mm; at 0.95, 1.59~mm for EOD34 and 1.91~mm for EOD35; and
-at 0.90, 2.38 and 2.70~mm. The millimeter scale takes the stage reading as recorded, 0.100 on the
-dial being 4/32~inch. A plateau of 1.3 to 1.6~mm inside a 2~mm aperture is what a beam a fraction
-of a millimeter across would give if the plateau is simply the range over which it clears both
-edges of the aperture, so the fall-off on either side reads as clipping at the aperture rather than
-as degradation within the crystal. The somewhat wider plateau of EOD35 at the lower thresholds is
-not explained by these data.
-
-\begin{figure}[!htbp]
-    \centering
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-beam-xcorr-ncc}
-        \caption{}
-        \label{fig:eod-beam-xcorr-ncc}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-beam-xcorr-fwhm}
-        \caption{}
-        \label{fig:eod-beam-xcorr-fwhm}
-    \end{subfigure}
-
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-beam-xcorr-dx}
-        \caption{}
-        \label{fig:eod-beam-xcorr-dx}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-beam-xcorr-dy}
-        \caption{}
-        \label{fig:eod-beam-xcorr-dy}
-    \end{subfigure}
-    \caption{Cross-correlation of each frame against the control reference, against stage
-    position in millimeters, for EOD34 and EOD35. (a) Peak
-    normalized correlation, where unity
-    denotes a beam identical to the control; (b) width of the correlation peak; (c) displacement
-    of the beam in $x$ and (d) in $y$, from the location of the peak.}
-    \label{fig:eod-beam-xcorr}
-\end{figure}
-
-\paragraph{Beam quality along the path.}
-Figure~\ref{fig:eod-path} follows the beam from the fiber output through EOD34, the first relay,
-EOD35 and the second relay. Because the stations sit at different distances along the path, the
-absolute widths of Figure~\ref{fig:eod-path-fwhm} change partly through ordinary propagation; the ellipticity and the
-fit quality are the measures of shape, and they are read here against the control rather than
-against an ideal. The control at P1 is very nearly circular, with an ellipticity of 1.01, and its
-Gaussian fit reaches an $R^2$ of 0.965. That value is not a ceiling for the later stations,
-because $R^2$ on 8-bit frames depends on the brightness as well as on the shape: the peak falls
-from 48 counts at P1 to 34 at P2, 21 at P4 and 23 at P5, and as it falls the pixel noise takes a
-larger share of the variance. A perfect Gaussian under the measured noise would reach only about
-0.99 at P1, 0.96 to 0.97 at P2, 0.92 to 0.95 at P4 and 0.95 to 0.97 at P5, the range reflecting
-how the noise is estimated, and it is the shortfall from that ceiling that measures shape.
-
-EOD34 is where the shape changes most. Between P1 and P2 the width along $x$, its deflection
-axis, grows by about a quarter, from roughly 570 to 720~\textmu m, while the width along $y$ grows
-by under a tenth, and the ellipticity rises to 1.17. Across the first relay and EOD35 together,
-P2 to P4, the beam rounds again to an ellipticity of 1.08 while the fit quality falls to
-0.90, but much of that fall follows the dimmer frame. The
-second relay, P4 to P5, leaves the fit quality unchanged but exchanges the axes: the width along
-$x$ returns to the control value while that along $y$ keeps growing, and the ellipticity reaches
-1.19, now elongated along $y$. At every measurable station before the beam expander the
-ellipticity therefore stays below 1.2. Of the fall in $R^2$ from 0.965 to 0.90, between a third
-and two thirds is the falling signal; the departure from Gaussian that remains, the shortfall from
-the ceiling, is about 0.02 at P1, 0.02 to 0.05 at P4 and 0.05 to 0.06 at P5.
-
-Station P6 is reported but not interpreted. After the beam expander the beam is more than
-six times wider than at any earlier station, which is the expansion that stage exists to provide,
-but its peak reaches only 9 counts, below the 15-count level at which the half-maximum search
-rises clear of the noise, so the width, the ellipticity and the fit at P6 are not reliable
-measures of shape. Each station is also a single frame, so differences of a few percent between
-stations are not distinguishable from frame-to-frame scatter.
-
-\begin{figure}[!htbp]
-    \centering
-    \begin{subfigure}{0.32\textwidth}
-        \includegraphics[width=\linewidth]{eod-path-fwhm}
-        \caption{}
-        \label{fig:eod-path-fwhm}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.32\textwidth}
-        \includegraphics[width=\linewidth]{eod-path-ellipticity}
-        \caption{}
-        \label{fig:eod-path-ellipticity}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.32\textwidth}
-        \includegraphics[width=\linewidth]{eod-path-r2}
-        \caption{}
-        \label{fig:eod-path-r2}
-    \end{subfigure}
-    \caption{Beam quality at fixed stations along the path, one frame per station: P1, the
-    control at the fiber output; P2, after EOD34; P4, after EOD35;
-    P5, after the second relay; P6, after the beam expander. P3, inside the first relay,
-    could not be reached. (a) Width at half maximum along $x$ and $y$, on a logarithmic axis;
-    (b) ellipticity, dashed at unity for a circular beam; (c) Gaussian fit $R^2$, dashed at a
-    perfect fit. The ringed point, P6, marked low signal, peaks below 15 counts, so its width and fit are not
-    reliable.}
-    \label{fig:eod-path}
-\end{figure}
-
-\paragraph{Beam quality against deflection.}
-Driving the EOD changes the shape of the beam, but modestly. In
-Figure~\ref{fig:eod-quality-voltage-fwhm} the widths along the two transverse axes of each
-EOD move in opposite senses as the drive advances, one broadening while the other narrows,
-which is a change of shape rather than of size. The ellipticity of
-Figure~\ref{fig:eod-quality-voltage-ellipticity} puts a number on it: at worst about 14 percent
-from circular, reached by EOD34 at the positive end of the sweep. The two EODs do not
-behave alike. EOD34 departs from circular progressively toward positive drive, while EOD35 is
-furthest from circular near the middle of its range and returns to nearly circular at the
-positive extreme.
-
-Two independent measures agree that the profile is not exactly Gaussian. The fit quality of
-Figure~\ref{fig:eod-quality-voltage-r2} lies between about 0.94 and 0.97 across the entire sweep
-for both EOD34 and EOD35, never approaching unity. More tellingly, the two radii of
-Figure~\ref{fig:eod-quality-voltage-omega} differ by roughly a tenth to a seventh of their value
-throughout, in the same direction for both EODs. Those two quantities are the same radius
-computed two ways and must coincide for a true Gaussian, so their separation shows that the
-profile departs from the model. It does not by itself show how: wings the model does not
-describe would separate them, but so would a constant pedestal that the fit absorbs into its
-background while the half-maximum search does not. At the stations along the path, above, the two
-radii separate in the opposite sense, the fitted one being the smaller. The gap is far smaller than the factor of $\sqrt{2}$ that a
-mismatch of radius conventions would produce, so it is a property of the beam rather than of the
-arithmetic.
-
-\begin{figure}[!htbp]
-    \centering
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-quality-voltage-fwhm}
-        \caption{}
-        \label{fig:eod-quality-voltage-fwhm}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-quality-voltage-ellipticity}
-        \caption{}
-        \label{fig:eod-quality-voltage-ellipticity}
-    \end{subfigure}
-
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-quality-voltage-r2}
-        \caption{}
-        \label{fig:eod-quality-voltage-r2}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-quality-voltage-omega}
-        \caption{}
-        \label{fig:eod-quality-voltage-omega}
-    \end{subfigure}
-    \caption{Beam quality against command voltage for EOD34 and EOD35, from the measured widths
-    and a two-dimensional Gaussian fitted to each frame; EOD34 in blue circles, EOD35 in red
-    squares. (a) Width at half
-    maximum, solid along $x$ and dashed along $y$, with the control as a gray dashed line;
-    (b) ellipticity, the larger width at half maximum over the smaller, so that unity is a
-    circular beam; (c) goodness of fit $R^2$; (d) beam
-    radius at $1/e^2$, solid from the fit and dashed derived from the measured width, which
-    coincide for a true Gaussian.}
-    \label{fig:eod-quality-voltage}
-\end{figure}
-
 \paragraph{Deflection sensitivity and polarization.}
-Each EOD steers along a single axis: the beam center moves linearly in $x$ on the camera
-across the full $\pm200$~V of amplifier output while $y$ remains flat, in panels (b) and (c) of
-Figure~\ref{fig:eod-polarization-hva1} for EOD34 and Figure~\ref{fig:eod-polarization-hva2} for
-EOD35. EOD35 shows its three polarization traces displaced from one another in $y$ by a few
-pixels, but each is flat with drive, so this is a fixed offset between configurations rather than
-a response to the applied field. The response is close to linear but not exactly so. Fitted
-separately, the two halves of a sweep give slopes that differ by up to 12 percent, for EOD34 at
-the perpendicular setting 3.13~mrad/kV below zero drive and 3.52 above, and a quadratic term is
-significant in four of the six sweeps. The systematic departure from a straight line is 0.5 to
-2.8 percent of the full travel, largest for EOD34 at the perpendicular setting, where the bend is
-visible in panel (b). These data cannot tell whether it belongs to the crystal or to the centroid,
-since the shape of the beam leaving EOD34 changes progressively toward positive drive
-(Figure~\ref{fig:eod-quality-voltage-ellipticity}). Either way, the map from volts to position is
-linear to about 3 percent of full scale, not yet to the one percent that
-Section~\ref{sec:goals} asks of it.
+Each EOD steers along a single axis: the beam center moves in $x$ on the camera across the full
+$\pm200$~V while $y$ stays flat, Figure~\ref{fig:eod-sensitivity-cx}. The sensitivity depends
+strongly on the input polarization, Figures~\ref{fig:eod-sensitivity-eod34}
+and~\ref{fig:eod-sensitivity-eod35}. With the polarization perpendicular to the deflection axis,
+EOD34 gives 3.15~mrad/kV and EOD35 3.31; with the polarizer removed, 2.14 and 2.77; and parallel to
+the deflection axis, 0.89 and 0.90, each with a statistical error under one percent. The best
+setting is the one the vendor prescribes, and at it both EODs meet the quoted minimum, EOD34 by
+5 percent and EOD35 by 10. At the parallel setting both fail, by a factor of 3.55 and 3.67, about
+3.6 for both, so this is a property of the device type rather than of one crystal. It is the size
+of effect the Pockels mechanism predicts. If the perpendicular setting puts the light along the
+optic axis, the two sensitivities stand in the ratio of $r_{33}$ to $r_{13}$, which reported values
+near 633~nm put at roughly four
+\cite{yarivPhotonicsOpticalElectronics2007,cassonElectroopticCoefficientsLithium2004}; a measured
+ratio a little below that is expected, since any misalignment of the polarizer mixes some of the
+stronger response into the weaker setting. Without the polarizer the input state was not
+controlled, and there the two EODs disagree by 30 percent, against 5 percent at the controlled
+settings. A half-wave plate correctly set is therefore a precondition for the EODs reaching their
+quoted performance, not an optimization applied on top of it.
 
 \begin{figure}[!htbp]
     \centering
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-polarization-hva1-radial}
-        \caption{}
-        \label{fig:eod-polarization-hva1-radial}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}{0.32\textwidth}
         \includegraphics[width=\linewidth]{eod-polarization-hva1-cx}
         \caption{}
-        \label{fig:eod-polarization-hva1-cx}
-    \end{subfigure}
-
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-polarization-hva1-cy}
-        \caption{}
-        \label{fig:eod-polarization-hva1-cy}
+        \label{fig:eod-sensitivity-cx}
     \end{subfigure}
     \hfill
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}{0.32\textwidth}
         \includegraphics[width=\linewidth]{eod-polarization-hva1-mrad-per-kv}
         \caption{}
-        \label{fig:eod-polarization-hva1-mrad-per-kv}
-    \end{subfigure}
-    \caption{Deflection of EOD34 against the output voltage of its amplifier, HVA1, at three input
-    polarizations: parallel to the deflection axis, perpendicular to it, and with the polarizer removed. Beam
-    center on the camera (a) as radial position, and resolved into (b) $x$ and (c) $y$;
-    (d) sensitivity in mrad/kV from the slope of each sweep, against the quoted minimum of 3.}
-    \label{fig:eod-polarization-hva1}
-\end{figure}
-
-\begin{figure}[!htbp]
-    \centering
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-polarization-hva2-radial}
-        \caption{}
-        \label{fig:eod-polarization-hva2-radial}
+        \label{fig:eod-sensitivity-eod34}
     \end{subfigure}
     \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-polarization-hva2-cx}
-        \caption{}
-        \label{fig:eod-polarization-hva2-cx}
-    \end{subfigure}
-
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-polarization-hva2-cy}
-        \caption{}
-        \label{fig:eod-polarization-hva2-cy}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}{0.32\textwidth}
         \includegraphics[width=\linewidth]{eod-polarization-hva2-mrad-per-kv}
         \caption{}
-        \label{fig:eod-polarization-hva2-mrad-per-kv}
+        \label{fig:eod-sensitivity-eod35}
     \end{subfigure}
-    \caption{The same measurement for EOD35, driven by HVA2; panels (a) to (d) as in
-    Figure~\ref{fig:eod-polarization-hva1}.}
-    \label{fig:eod-polarization-hva2}
+    \caption{Deflection against drive at three input polarizations: parallel to the deflection
+    axis, perpendicular to it, and with the polarizer removed. (a) Beam center on the camera in $x$
+    against the output voltage of HVA1, for EOD34. (b, c) Sensitivity in mrad/kV from the slope of
+    each sweep, against the quoted minimum of 3, for (b) EOD34 and (c) EOD35.}
+    \label{fig:eod-sensitivity}
 \end{figure}
 
-The sensitivity depends strongly on the input polarization, panel (d) of each figure. With the
-polarization perpendicular to the deflection axis, EOD34 gives 3.15~mrad/kV and EOD35 3.31;
-with the polarizer removed, 2.14 and 2.77; and parallel to the deflection axis, 0.89 and 0.90. The
-statistical error of each slope is under one percent. The best setting is the one the vendor's
-operating guide prescribes, light polarized at right angles to the deflection; what the
-measurement adds is how much is lost otherwise. The
-ratio between the best and worst polarization is 3.55 for EOD34 and 3.67 for EOD35, about 3.6 for
-both, so this is a property of the device type rather than of one crystal. It is the size of effect the Pockels mechanism predicts.
-If the perpendicular setting puts the light along the optic axis and the parallel setting at
-right angles to it, the two sensitivities stand in the ratio of the coefficients $r_{33}$ and
-$r_{13}$, the two indices of lithium tantalate being nearly equal. Reported values near 633~nm
-put $r_{33}$ at 30 to 36~pm/V and $r_{13}$ at 7 to 8~pm/V, a ratio of roughly four
-\cite{yarivPhotonicsOpticalElectronics2007,cassonElectroopticCoefficientsLithium2004}. A measured
-ratio at or a little below the low end of that range is expected, since any small misalignment of
-the polarizer mixes some of the stronger response into the weaker setting.
+The response is close to linear but not exactly so. Fitted separately, the two halves of a sweep
+give slopes that differ by up to 12 percent, and the systematic departure from a straight line is
+0.5 to 2.8 percent of the full travel, largest for EOD34 at the perpendicular setting, where the
+bend is visible in Figure~\ref{fig:eod-sensitivity-cx}. The map from volts to position is
+therefore linear to about 3 percent of full scale, not yet to the one percent that
+Section~\ref{sec:goals} asks of it. Even with the polarization controlled, the two channels, each
+an EOD with its own amplifier, differ by 5 percent, so a pattern built on a single sensitivity for
+both axes would be stretched along one of them. The sensitivities are inversely proportional to
+the lever arm: referring the angle to the housing face rather than the crystal center would
+overstate every one of them by about sixteen percent. They also carry systematic uncertainties of a
+few percent, from the amplifier monitor ratio, specified to $\pm6$ percent, the pixel pitch, and the
+single bench measurement of the lever arm. The first frame of most sweeps, taken before the new
+voltage took effect, is excluded.
 
-The values with the polarizer removed are harder to read, because without the polarizer the input
-state was not controlled. The laser reaches the bench through a polarization-maintaining fiber,
-but whether it was launched along the fiber's axis was not checked. If the light reaching a
-crystal is linearly polarized at an angle $\varphi$ to its optic axis, it divides between the two
-axes, and the measured sensitivity is the weighted mean
-\begin{equation}
-    S(\varphi) = S_\perp \cos^2\varphi + S_\parallel \sin^2\varphi ,
-\end{equation}
-which puts a share $\cos^2\varphi$ of about 0.56 of the power along the optic axis of EOD34 and
-0.78 along that of EOD35. The two crystals, however, sat at the same angle to the bench: both
-deflect within about two degrees of the camera's $x$ axis, and one fixed linear polarization would
-have given both the same share. The input state therefore changed between the two runs, made
-thirteen minutes apart, or was not linear to begin with. This condition is where the two EODs
-disagree most, by about 30 percent, whereas at the two controlled settings they agree to within
-5 percent; the gap reflects the uncontrolled input, not the crystals.
+\paragraph{Beam quality and stability.}
+The EODs pass the beam with its shape largely intact. Translated across the beam, each reproduces
+the undeflected control to a correlation near unity only over 1.3 to 1.6~mm of stage travel, at
+thresholds of 0.97 to 0.95, and falls away steeply on both sides. That is what a beam a fraction of
+a millimeter wide would give if it clears both edges of the 2~mm aperture only over that range, so
+lateral alignment of the crystal, not the crystal itself, is the first limit on beam quality.
+Driven across its full range, each EOD leaves the beam within 14 percent of circular, and along the
+assembled pair the ellipticity stays below 1.2 at every station that can be measured. Gaussian fits
+reach $R^2$ of 0.94 to 0.97 throughout the sweep, so the profile departs somewhat from a Gaussian,
+but not progressively with drive.
 
-Measured against the manufacturer's quoted minimum of 3~mrad/kV, the outcome depends on the
-polarization first and on the EOD second. At the perpendicular setting both EODs meet the
-specification, EOD34 by 5 percent and EOD35 by 10. With the polarizer removed,
-both fall below it, and at the parallel setting both fail by a factor of
-about 3.6. A half-wave plate correctly set is therefore a precondition for the
-EODs reaching their quoted performance, not an optimization applied on top of it.
-
-Two consequences follow for the control system. The orientation of the input polarization has to
-be fixed and recorded as part of the calibration, since it alone moves the volts-to-angle
-conversion across that range. And even with the polarization controlled, EOD34 and EOD35 differ
-by 5 percent at the perpendicular setting and 2 percent at the parallel one, so a scan pattern
-built on a single sensitivity for both axes would be stretched along one of them. Each unit was
-measured through its own amplifier, whose monitor ratio is specified only to $\pm6$ percent, so the
-difference is established between the two channels, each an EOD with its amplifier, rather than
-between the crystals; either way, each channel needs its own calibration.
-
-Two cautions attach to these numbers. They are inversely proportional to the lever arm, taken
-here as 220~mm: the 190~mm measured on the bench runs from the housing face to the sensor, and
-the manufacturer places the deflection pivot at the center of the 60~mm housing, a further
-30~mm back. Referring the angle to the housing face instead would overstate every sensitivity by
-about sixteen percent, so where that distance is measured from is not a detail. And the first
-recorded point of five of the six sweeps, at the negative extreme of the drive, sits well off the
-line established by the remainder. It is not a settling of the deflector: the beam in that frame
-sits where it was before the sweep began, at the far end of the previous sweep or at the 0~V
-position, so it is a camera frame taken before the new voltage took effect. It is excluded from
-the regressions and from the figures; included, it would lower the sensitivities at the
-perpendicular setting by about 6 percent.
-
-Beyond the statistical errors, these numbers carry systematic uncertainties that have not been
-combined into a single figure. The voltage axis is the amplifier monitor times twenty, and the
-monitor ratio is specified to $\pm6$ percent. The pixel pitch of 5.2~\textmu m is taken for the
-camera's sensor, whose exact model was not recorded; a sister model of 5.3~\textmu m would change
-every angle by 2 percent. The lever arm was measured once on the bench. And the departure from
-linearity above reaches 3 percent of full scale.
-
-\paragraph{Pointing stability.}
-The laser and bench alone set the floor, Figure~\ref{fig:laser-stab}. Over 673~s the beam wanders
-with a standard deviation of 0.0019~mrad in $x$ and 0.0046~mrad in $y$, and of 0.0022~mrad in its
-radial distance from the mean position, with peak-to-peak ranges of 0.012, 0.020 and 0.012~mrad
-respectively. The larger figure in $y$
-comes from a slow drift across the run rather than from frame-to-frame scatter.
-
-\begin{figure}[!htbp]
-    \centering
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{laser-stab-angular-x}
-        \caption{}
-        \label{fig:laser-stab-x}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{laser-stab-angular-y}
-        \caption{}
-        \label{fig:laser-stab-y}
-    \end{subfigure}
-
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{laser-stab-angular-total}
-        \caption{}
-        \label{fig:laser-stab-total}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{laser-stab-xy-scatter}
-        \caption{}
-        \label{fig:laser-stab-scatter}
-    \end{subfigure}
-    \caption{Pointing stability of the laser and bench alone, with the EOD drive
-    inactive, over 673~s. Angular deviation from the mean in (a) $x$, (b) $y$ and (c) total,
-    against elapsed time from the frame timestamps; (d) beam-center displacement on the camera,
-    colored by time. Lever arm 380~mm.}
-    \label{fig:laser-stab}
-\end{figure}
-
-Against that floor EOD35 adds nothing measurable. Its wander within a hold, panels (c) and (d) of
-Figure~\ref{fig:eod-stab-spread} and Figure~\ref{fig:eod-stab-angular-eod35}, has a standard
-deviation of about 0.001~mrad at eight of the nine voltages and 0.002~mrad at the ninth, $-5$~V,
-comparable to the laser alone; the laser figure includes drift accumulated over 673~s rather than
-36~s, so the two are not strictly like for like, but neither suggests that EOD35 adds noise of its
-own. Its time series, the lower row of Figure~\ref{fig:eod-stab-timeseries}, scatter about the
-hold mean without trend.
-
-\begin{figure}[!htbp]
-    \centering
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-stab-eod34-std}
-        \caption{}
-        \label{fig:eod-stab-eod34-std}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-stab-eod34-p2p}
-        \caption{}
-        \label{fig:eod-stab-eod34-p2p}
-    \end{subfigure}
-
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-stab-eod35-std}
-        \caption{}
-        \label{fig:eod-stab-eod35-std}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-stab-eod35-p2p}
-        \caption{}
-        \label{fig:eod-stab-eod35-p2p}
-    \end{subfigure}
-    \caption{Spread of the radial beam-center position within each held voltage, in pixels,
-    against command voltage. EOD34: (a) standard deviation, (b) peak-to-peak range. EOD35:
-    (c) standard deviation, (d) peak-to-peak range. One pixel is about 0.014~mrad at the 380~mm
-    lever arm.}
-    \label{fig:eod-stab-spread}
-\end{figure}
-
-\begin{figure}[!htbp]
-    \centering
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-stab-eod34-angular}
-        \caption{}
-        \label{fig:eod-stab-angular-eod34}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-stab-eod35-angular}
-        \caption{}
-        \label{fig:eod-stab-angular-eod35}
-    \end{subfigure}
-    \caption{Angular deviation of the beam from its hold mean, one box per held command voltage,
-    for (a) EOD34 and (b) EOD35.
-    Lever arm 380~mm. Note the different vertical scales.}
-    \label{fig:eod-stab-angular}
-\end{figure}
-
-\begin{figure}[!htbp]
-    \centering
-    \begin{subfigure}{0.32\textwidth}
-        \includegraphics[width=\linewidth]{eod-stab-eod34-timeseries-m10v}
-        \caption{}
-        \label{fig:eod-stab-eod34-timeseries-m10v}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.32\textwidth}
-        \includegraphics[width=\linewidth]{eod-stab-eod34-timeseries-0v}
-        \caption{}
-        \label{fig:eod-stab-eod34-timeseries-0v}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.32\textwidth}
-        \includegraphics[width=\linewidth]{eod-stab-eod34-timeseries-p10v}
-        \caption{}
-        \label{fig:eod-stab-eod34-timeseries-p10v}
-    \end{subfigure}
-
-    \begin{subfigure}{0.32\textwidth}
-        \includegraphics[width=\linewidth]{eod-stab-eod35-timeseries-m10v}
-        \caption{}
-        \label{fig:eod-stab-eod35-timeseries-m10v}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.32\textwidth}
-        \includegraphics[width=\linewidth]{eod-stab-eod35-timeseries-0v}
-        \caption{}
-        \label{fig:eod-stab-eod35-timeseries-0v}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.32\textwidth}
-        \includegraphics[width=\linewidth]{eod-stab-eod35-timeseries-p10v}
-        \caption{}
-        \label{fig:eod-stab-eod35-timeseries-p10v}
-    \end{subfigure}
-    \caption{Beam-center deviation from the hold mean, frame by frame, in $x$ and $y$, while the
-    EOD is held at a fixed command voltage; 40 frames about 0.9~s apart. Upper row, EOD34
-    held at (a) $-10$~V, (b) 0~V and (c) $+10$~V; lower row, EOD35 at (d) $-10$~V, (e) 0~V and
-    (f) $+10$~V. Panels in a row share a vertical range. Lever arm 380~mm.}
-    \label{fig:eod-stab-timeseries}
-\end{figure}
-
-EOD34 matches that floor at $-2.5$~V and at every positive voltage, but not at $-10$, $-7.5$,
-$-5$ and 0~V, where the standard deviation rises to between 0.003 and 0.007~mrad,
-Figure~\ref{fig:eod-stab-angular-eod34}. The time series show why: at those voltages the beam
-does not scatter but drifts, relaxing steadily through the hold, by about two pixels or
-0.03~mrad over 36~s at 0~V, Figure~\ref{fig:eod-stab-eod34-timeseries-0v}, and mostly along
-$y$, across its own deflection axis rather than along it. Followed across the whole run rather
-than hold by hold, the drift is a single excursion of about four pixels, about 0.05~mrad, that
-rises over the first two minutes and decays over the next two, largely continuous across the
-boundaries between holds. Within the holds it changes sign, although every step was the same
-$+2.5$~V, which a settling after each step would not do. The voltages were visited once, in
-order, so voltage and time cannot be told apart, and EOD35 was measured in a separate run a few
-minutes earlier. The excursion therefore cannot be assigned either to EOD34 or to the voltages at
-which it appeared; a slow pointing excursion of the bench during the first minutes of the run
-fits the data as well. It is small against the deflection itself: at the
-worst voltage its standard deviation is about one percent of the half-range of EOD34, about
-0.63~mrad at the perpendicular polarization, and the full drift at 0~V about five percent. Until
-its cause is known, a calibration taken soon after a large step may inherit it.
-
-These measurements bound the stability of a held deflection over seconds; they say nothing about
-the microsecond response on which the MINFLUX cycle depends, which lies far below the camera frame
-interval and is measured next.
+Held at a fixed voltage, EOD35 adds no measurable wander to that of the laser beneath it: about
+0.001~mrad within a 36~s hold at eight of the nine voltages, against 0.002~mrad for the laser and bench alone over 673~s.
+During the run on EOD34 the beam made a single slow excursion of about 0.05~mrad, across its
+deflection axis, rising over the first two minutes and decaying over the next two. The voltages were
+visited once, in order, so the excursion cannot be assigned to EOD34, to a voltage, or told apart
+from a drift of the bench; until it is, a calibration taken soon after a large step may inherit it.
 
 \paragraph{Step response.}
-The beam follows a step of drive after a short delay and in two stages,
-Figure~\ref{fig:eod-delay}. It begins to move between 0.42 and 0.53~\textmu s after the amplifier
-output crosses half its swing, measured to the point where the beam has covered a tenth of its
-throw, for both EODs at every frequency from 10 to 50~kHz,
-Figure~\ref{fig:eod-delay-vs-frequency}. Falling edges agree with rising ones to within
-0.06~\textmu s. The delay as read rises slightly with frequency, from 0.42--0.47~\textmu s at
-10~kHz to 0.49--0.53~\textmu s at 50~kHz for both units, but the rise follows the sample interval,
-which shrinks from 0.4 to 0.1~\textmu s over the same range: resampled to a common 0.4~\textmu s,
-the captures show no significant trend. The delay is resolved to about 0.1~\textmu s. At 1,
-2 and, for EOD35, 5~kHz the oscilloscope samples too coarsely to resolve a delay this short. This
-is the delay of the deflector and the detector together, and the data do not divide it between
-them. The detector's only specification is a bandwidth of 150~kHz, and a response made of two or
-three such stages, which a quadrant detector forming its sum and difference signals after its
-amplifiers can have, would itself reach a tenth of a step 0.4 to 0.6~\textmu s after it.
+The beam follows a step of drive after a short delay and in two stages, Figure~\ref{fig:eod-delay}.
+It reaches a tenth of its throw 0.42 to 0.53~\textmu s after the amplifier output crosses half its
+swing, for both EODs, for rising and falling edges alike, and at every frequency from 10 to
+50~kHz. The fast stage carries 41 percent of the throw for EOD34 with a time constant of
+0.32~\textmu s, and 59 percent for EOD35 with 0.85~\textmu s; the slow stage carries the remainder
+with 3.7 and 2.8~\textmu s. In practical terms, 5~\textmu s after the edge EOD34 has covered about
+80 percent of its throw and EOD35 about 92 percent, at 10~\textmu s about 96 and 99 percent, and by
+25~\textmu s both are within the noise, each fraction good to a few percent. The averaged steps from
+10 to 50~kHz lie on top of one another, so the response is the same at every rate tested.
 
-The approach to the new position is not a single exponential. Averaged over all the edges of a
-capture, the step consists of a fast stage, which carries 41 percent of the throw for EOD34 with a
-time constant of 0.32~\textmu s and 59 percent for EOD35 with 0.85~\textmu s, and a slow stage,
-which carries the remainder with a time constant of 3.7~\textmu s for EOD34 and 2.8~\textmu s for
-EOD35, Figure~\ref{fig:eod-delay-step-response}. In practical terms, 5~\textmu s after the edge
-EOD34 has covered about 80 percent of its throw and EOD35 about 92 percent; at 10~\textmu s the
-figures are about 96 and 99 percent; and by 25~\textmu s both have arrived within the noise,
-Figure~\ref{fig:eod-delay-settled-fraction}. Each of these fractions is good to a few percent: one
-level of the 8-bit detector channel is 4 percent of the throw of EOD34 and 2 percent of that of
-EOD35, and the settled levels differ by 2 to 3 percent between captures. The averaged steps from 10 to 50~kHz lie on top of one
-another, so the response is the same at every rate tested: at 50~kHz the half period of
-10~\textmu s simply ends before the slow stage is complete, Figure~\ref{fig:eod-delay-trace-50khz},
-and that truncation, not a faster response, is why a rise time read from each trace in isolation
-appears to shorten as the frequency rises.
-
-These data cannot say how much of this response belongs to the EODs. The detector was not
-characterized on its own, and its specification gives nothing beyond the bandwidth. The fast
-stage of EOD34, at 0.32~\textmu s, is quicker than a single 150~kHz pole would allow, so the
-detector is not a single pole; a detector with a fast component and a 150~kHz overall bandwidth
-must have a slower one as well. The fitted two-stage response, taken as a whole, falls by 3~dB at
-about 56~kHz for EOD34 and 96~kHz for EOD35, of the order of the detector's bandwidth, so the whole
-measured response, both stages and the delay, could be the detector's answer to a beam that moved
-at once. The drive is an unlikely source of the slow stage: the amplifier monitor shows a clean
-edge, 0.37 to 0.77~\textmu s from ten to ninety percent across the captures used, and charging an
-estimated few hundred picofarads of crystal and cable through the amplifier's 50~$\Omega$ output
-takes tens of nanoseconds, not microseconds. What the measurement establishes is an upper bound on
-the response of deflector and detector together, settled within the noise by 25~\textmu s. The
-detector's own step response, measured with a fast intensity edge on the same detector, would
-separate the two.
-
-For the MINFLUX cycle of four positions in 100~\textmu s, each held for about 25~\textmu s, the
-beam is in place within every dwell. Whether it is in place at the start of the dwell depends on
-where the slow stage comes from. If it belongs to the EODs, then during the first 5~\textmu s of a
-dwell EOD34 is still up to a fifth of the step short of its target and EOD35 up to a tenth, and
-photons counted then are counted at an intermediate position; if it belongs to the detector, the
-EODs may already have arrived. The delay of half a microsecond is negligible against the dwell
-either way and, being fixed, could be compensated in timing.
+How much of this belongs to the EODs these data cannot say. The detector was not characterized on
+its own, and a 150~kHz detector made of two or three amplifier stages would itself produce a delay
+and a two-stage response of this size. The drive is an unlikely source, since the amplifier monitor
+shows a clean edge of under a microsecond. The measurement is therefore an upper bound on the
+response of the EODs. For the MINFLUX cycle of four positions in 100~\textmu s the beam is in place
+within every 25~\textmu s dwell; if the slow stage belongs to the EODs, photons counted in the first
+few microseconds of a dwell are counted at an intermediate position. The delay of half a
+microsecond is negligible against the dwell and, being fixed, can be compensated in timing.
 
 \begin{figure}[!htbp]
     \centering
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-delay-trace-50khz}
-        \caption{}
-        \label{fig:eod-delay-trace-50khz}
-    \end{subfigure}
-    \hfill
     \begin{subfigure}{0.48\textwidth}
         \includegraphics[width=\linewidth]{eod-delay-step-response}
         \caption{}
         \label{fig:eod-delay-step-response}
-    \end{subfigure}
-
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{eod-delay-vs-frequency}
-        \caption{}
-        \label{fig:eod-delay-vs-frequency}
     \end{subfigure}
     \hfill
     \begin{subfigure}{0.48\textwidth}
@@ -1241,13 +476,9 @@ either way and, being fixed, could be compensated in timing.
         \label{fig:eod-delay-settled-fraction}
     \end{subfigure}
     \caption{Step response of EOD34 and EOD35, from the amplifier monitor to the quadrant
-    photodiode, as a fraction of the full throw. (a) Drive and response at 50~kHz, where the half
-    period ends before the response settles. (b) Rising step at 10~kHz averaged over all edges,
-    with the two-stage fit, against an ideal step seen through a 150~kHz detector alone. (c) Delay
-    from the drive's half-swing crossing to a tenth of the throw against drive frequency: rising
-    edges with their standard error, falling edges as crosses, unresolved captures hollow, and the
-    lag a single-pole 150~kHz detector would add dotted. (d) Fraction of the throw reached 5, 10 and
-    25~\textmu s after the edge.}
+    photodiode, as a fraction of the full throw. (a) Rising step at 10~kHz averaged over all edges,
+    with the two-stage fit, against an ideal step seen through a 150~kHz detector alone. (b) Fraction
+    of the throw reached 5, 10 and 25~\textmu s after the edge.}
     \label{fig:eod-delay}
 \end{figure}
 
@@ -1255,66 +486,15 @@ either way and, being fixed, could be compensated in timing.
 
 \subsubsection{Conclusion}
 
-The EODs pass the beam with its shape largely intact, provided they are aligned within
-their working range. Translated across the beam, each reproduces the control to a correlation
-near unity only over 1.3 to 1.9~mm of stage travel, depending on the threshold, so lateral
-alignment of the crystal, not the crystal itself, is the first limit on beam quality. Within that
-range, driving the EODs across their full span leaves the beam within 14 percent of circular, and
-along the assembled path the ellipticity stays below 1.2 at every station that can be measured.
-The path costs a little Gaussian character. Much of the fall in fit quality along it follows the
-falling signal; what remains is a departure from Gaussian of about 0.02 in $R^2$ at the fiber,
-growing to about 0.05 after the second relay. The two independent radii disagree by a tenth or
-more, though in opposite senses in the voltage sweep and at the stations, so the profile is not
-exactly Gaussian, but these data do not say in what way.
-
-The deflection is close to linear in drive across the full $\pm200$~V for both EODs, as the bulk
-electro-optic mechanism predicts, but the measured map from volts to position departs from a
-straight line by up to 3 percent of full scale, so linearity is established to that level and not
-to the one percent the requirements ask. Its
-magnitude is set as much by polarization as by the device. With the input
-perpendicular to the deflection axis, as the vendor prescribes, both EODs meet the quoted
-3~mrad/kV: EOD34 at 3.15 and EOD35 at 3.31.
-Polarization along the wrong axis costs a factor of about 3.6, close to the ratio of the
-crystal's two electro-optic coefficients, and leaving it uncontrolled makes the sensitivity
-depend on the state of the light reaching each crystal rather than on the device. With the
-polarization fixed, the two channels still differ by 5 percent at the perpendicular setting, so
-each needs its own calibration.
-
-Held at a fixed voltage, EOD35 adds no measurable wander to that of the laser beneath it, about
-0.001~mrad within a hold. During the run on EOD34 the beam made a single slow excursion of about
-0.05~mrad across the deflection axis over the first four minutes. The voltages were visited once,
-in order, so the excursion cannot be assigned either to EOD34 or to a voltage, and a pointing
-excursion of the bench fits as well. Until it is understood, a pattern calibrated shortly after a
-large step may carry such a drift into its positions.
-
-On the microsecond scale, deflector and detector together are fast enough for the MINFLUX cycle,
-but not instantaneous. The beam signal begins to move about half a microsecond after the amplifier
-output, a fixed delay that timing can absorb, and then arrives in two stages: a fast stage within
-about a microsecond, carrying 41 percent of the step for EOD34 and 59 percent for EOD35, and the
-remainder over a slower stage with a time constant of 3 to 4~\textmu s. Both are within the noise
-of their target by 25~\textmu s, the dwell of each position in a 100~\textmu s cycle of four. The
-whole of this response, delay and both stages, is of the size the quadrant detector could produce
-by itself, and the detector's own step response was not measured, so it is an upper bound on the
-response of the EODs rather than a measurement of it. The response is the same at every rate from
-10 to 50~kHz.
-
-For operation, these results recommend fixing the input polarization perpendicular to each
-deflection axis with the half-wave plate and recording it as part of the calibration; calibrating
-EOD34 and EOD35 separately, each against a lever arm referred to the crystal center; centering each
-crystal laterally within its working range; until the drift seen in the run on EOD34 is
-understood, allowing the beam to settle, or recalibrating, after a large change of drive; and, if
-the slow stage of the step response proves to belong to the EODs rather than to the detector,
-either discarding the photons of the first few microseconds of each dwell or shaping the drive step
-to cancel it, which the unchanging response at every rate would allow.
-
-Several questions remain open. Whether the delay and the two stages of the step response belong
-to the EODs or to the detector could be settled by measuring the detector's own response to a
-fast intensity edge, or by reading the beam step on a faster photodiode behind a knife edge. The
-drift seen in the run on EOD34 could be assigned by repeating the holds with the voltages in random
-order, and with EOD34 held at a single voltage. The first relay cannot be
-separated from EOD35, because station P3 is inaccessible; the station data rest on one frame
-each; and the final station, after the beam expander, is too dim to interpret. The origin
-of the departure from a Gaussian profile has yet to be identified.
+The EODs meet their quoted sensitivity, 3.15 and 3.31~mrad/kV, only with the input polarized
+perpendicular to the deflection axis; the wrong polarization costs a factor of about 3.6, close to
+the ratio of the crystal's two electro-optic coefficients. The response is linear to about
+3 percent of full scale and the two channels differ by 5 percent, so each needs its own
+calibration, with the half-wave plate setting and a lever arm referred to the crystal center
+recorded as part of it. The beam keeps its shape within a lateral working range of about 1.5~mm,
+and a held deflection of EOD35 is as stable as the laser. Deflector and detector together settle
+within the 25~\textmu s dwell of a pattern position, an upper bound on the response of the EODs
+that a measurement of the detector's own step response would sharpen.
 \section{Donut beam}
 \label{sec:donut}
 \subsection{Physical concept}
@@ -1436,8 +616,8 @@ swept the same way with EOD34 held at 0~V.
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{donut-setup-creation}
-    \caption{Donut-forming bench, built on the relayed EOD pair of
-    Figure~\ref{fig:eod-setup-relay-two-deflectors}. A half-wave plate (HWP) ahead of EOD35 sets
+    \caption{Donut-forming bench, built on the relayed EOD pair.
+    Lenses L1 and L2 image EOD34 onto EOD35, and a half-wave plate (HWP) ahead of EOD35 sets
     the polarization that crystal requires. The relays L3--L4 and L5--L6 image the EODs onto
     the vortex phase plate, one focal length beyond L6; mirror M3 folds the beam through a
     quarter-wave plate (QWP), which sets circular polarization, into L7, and the camera lies at the
