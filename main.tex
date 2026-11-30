@@ -20,7 +20,6 @@
 \PassOptionsToPackage{obeyspaces,spaces}{url} % \path keeps the spaces in the NAS folder names
 \usepackage[style=numeric,sorting=none]{biblatex} % references numbered in order of first citation
 \addbibresource{references.bib}
-\usepackage[title]{appendix} % appendix headings read "Appendix A", "Appendix B"
 \usepackage{amsmath}
 \usepackage{amstext}
 
@@ -1147,106 +1146,4 @@ notes and the cited sources before keeping it. I take full responsibility for th
 thesis and for any errors in it.
 
 \printbibliography
-\begin{appendices}
-\chapter{Equipment}
-\label{app:equipment}
-
-Table~\ref{tab:equipment} lists the hardware used in this work, grouped by function. The camera
-pixel pitch of 5.2~\textmu m is an input to every angle derived from a displacement on the camera,
-and the 1~k$\Omega$ input of the HVA200 is the cause of the drive limit described in
-Chapter~\ref{sec:eod}.
-
-\begin{table}[!htbp]
-    \centering
-    \small
-    \begin{tabular}{p{0.20\textwidth}p{0.30\textwidth}p{0.38\textwidth}}
-        \hline
-        Component & Model & Specifications and role \\
-        \hline
-        \multicolumn{3}{l}{\emph{Source}} \\
-        Laser diode & Thorlabs HL6366DG & 642~nm, 80~mW \\
-        Laser diode driver & Thorlabs KLD101 & 230~mA maximum; external modulation input \\
-        Laser diode mount & Thorlabs LDM9T & Temperature-controlled mount with bias tee \\
-        Optical fiber & Polarization-maintaining, single-mode & Carries the laser to the bench with its linear polarization preserved \\
-        \multicolumn{3}{l}{\emph{Electro-optic steering}} \\
-        Electro-optic deflectors & Leysop ED2-2T-LT-AR561-642 ($\times2$) & EOD34 ($x$), EOD35 ($y$); lithium tantalate; 2~mm aperture, 60~mm housing; antireflection coated for 561 and 642~nm; quoted ${>}3$~mrad/kV \\
-        High-voltage amplifiers & Thorlabs HVA200 ($\times2$) & HVA1 for EOD34, HVA2 for EOD35; gain $-20$, $\pm200$~V, 1~MHz, 1~k$\Omega$ input, monitor at 1/20 of the output \\
-        Buffer amplifiers & Texas Instruments LF411 ($\times2$) & JFET-input unity-gain followers on a $\pm15$~V supply \\
-        \multicolumn{3}{l}{\emph{Galvanometer steering}} \\
-        Galvanometer scanners & Cambridge Technology 6230K ($\times2$) & G1 ($x$), G2 ($y$); 12~mm silicon mirrors; $40^\circ$ optical over $\pm10$~V \\
-        Servo drivers & Cambridge Technology 671 ($\times2$) & Analog servo, $\pm10$~V command, $\pm24$~V supply \\
-        Command source & ARC TriggerScope~4 & Digital-to-analog galvanometer command over USB \\
-        \multicolumn{3}{l}{\emph{Beam shaping}} \\
-        Vortex phase plate & Vortex Photonics V-633-10-1 & Topological charge one, designed for 633~nm \\
-        Lenses & --- & $f = 100$~mm (relays, L3, L7) and $f = 13.5$~mm (L5) \\
-        Polarization optics & --- & Half-wave plate, quarter-wave plate, linear polarizer \\
-        \multicolumn{3}{l}{\emph{Signal generation and acquisition}} \\
-        Data acquisition & National Instruments USB-6001 & 14-bit; 2 outputs, $\pm10$~V, $\pm5$~mA, 5~kS/s; 8 inputs, 20~kS/s shared \\
-        Function generator & Siglent SDG810 & Single channel, 10~MHz; drives the timing measurements \\
-        Oscilloscope & Tektronix TDS1000B series & Two channels; timing measurements \\
-        \multicolumn{3}{l}{\emph{Detection}} \\
-        Camera & Thorlabs DCx series (model not recorded) & $1280\times1024$, 5.2~\textmu m pixels taken, 8-bit \\
-        Quadrant photodiode & Thorlabs PDQ80A & 7.8~mm active area, 150~kHz, 10~kV/A \\
-        \hline
-    \end{tabular}
-    \caption{Hardware used in this work.}
-    \label{tab:equipment}
-\end{table}
-
-\chapter{Data and analysis}
-\label{app:data}
-
-The raw data of every measurement are stored on the Lidke laboratory's network-attached storage
-(NAS), under
-\begin{center}
-    \path{Y:/Projects/NSF-MINFLUX/projects/Data/Evaluation Experiments/}
-\end{center}
-in two folders: \path{EOD Driver test}, for the EODs, the drive electronics and the donut,
-and \path{Galvo}, for the galvanometers. Table~\ref{tab:data} gives the folder of each measurement
-relative to that root. The folder names are reproduced as they are on the server, including their
-spelling.
-
-\begin{table}[!htbp]
-    \centering
-    \small
-    \begin{tabular}{p{0.38\textwidth}p{0.52\textwidth}}
-        \hline
-        Measurement & Folder \\
-        \hline
-        \multicolumn{2}{l}{\emph{Electro-optic deflectors}, under \path{EOD Driver test/}} \\
-        Beam quality across the aperture & \path{beam characterizatiom/movig EDO1/MAR_3} \\
-        Drive circuit and ramp tests & \path{amp_vol} \\
-        Beam quality against deflection & \path{beam characterizatiom/angle/mar_25} \\
-        Laser pointing baseline & \path{beam characterizatiom/stability_laser/MAR_27} \\
-        Pointing stability at held drive & \path{beam characterizatiom/angle_stability/apr_4} \\
-        Sensitivity and polarization & \path{beam characterizatiom/polarization/apr10} \\
-        Beam quality along the path & \path{beam characterizatiom/gausian/may 26} \\
-        Step response & \path{EOD_delay/10-16-26 high speed} \\
-        \multicolumn{2}{l}{\emph{Donut}, under \path{EOD Driver test/}} \\
-        Donut at rest and polarization & \path{beam characterizatiom/donut/jun4} \\
-        Donut under deflection & \path{beam characterizatiom/donut/jun4/deflec_donut} \\
-        \multicolumn{2}{l}{\emph{Galvanometers}, under \path{Galvo/}} \\
-        Angle calibration & \path{9-16-2026} \\
-        Power cycling, camera & \path{off-on comparation} \\
-        Power cycling, photodiode & \path{9-28-2026} \\
-        Return and drift & \path{9-30-2026 drift} \\
-        Step response & \path{10-2-2026_xy_high_speed} \\
-        Delay, large-step set & \path{10-7-2026 delay} \\
-        Delay, small-step set & \path{10-16-2026 small amp delay} \\
-        \hline
-    \end{tabular}
-    \caption{Location of the raw data of each measurement, relative to the evaluation-experiments
-    folder on the laboratory NAS.}
-    \label{tab:data}
-\end{table}
-
-The analyses were written in Julia and are kept in the instrument's control repository,
-\texttt{MicroscopeMinFlux.jl}, under \path{dev} and \path{dev/analysis} on the branch
-\path{worktree-galvo-delay-analysis}. Each graph is saved beside the data it was
-drawn from, together with a provenance record naming that data, the script and the commit that
-produced it, and the bench facts it assumes. A copy of every graph and its record is kept with this
-document, so every figure can be traced to its source and regenerated.
-
-\end{appendices}
-
 \end{document}
