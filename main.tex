@@ -78,7 +78,7 @@ MINFLUX, for minimal photon fluxes, reverses where the information comes from
 \cite{balzarottiNanometerResolutionImaging2017}. Instead of reading the position from the shape of
 the emitted light, it reads it from the excitation light, which the experimenter controls. The
 molecule is illuminated with a beam shaped as a donut: a ring of light around a central point
-where the intensity falls to zero. A fluorophore emits at a rate proportional to the excitation
+where the intensity falls to zero, called the zero or null of the beam. A fluorophore emits at a rate proportional to the excitation
 intensity it sees, so a molecule sitting exactly at the zero stays dark, and its emission rises
 steeply as it moves away from it. The zero is placed in turn at a small set of known positions
 around the molecule's estimated location, commonly three on a circle of diameter $L$ together
@@ -180,7 +180,7 @@ EODs:
         null, under two-axis scanning (Section~\ref{sec:donut}).
 \end{enumerate}
 The galvanometer pair was added to that plan, because the re-centering it performs is the other half
-of the steering and is calibrated with the same bench and the same methods
+of the steering and is calibrated with the same laser, camera and methods
 (Section~\ref{sec:galvo}). Section~\ref{sec:conclusion} returns to these goals and collects the
 operating parameters the measurements establish.
 
@@ -337,7 +337,9 @@ rated for $\pm5$~mA; a ramp of the command flattened at about 7 to 8~V of either
 the crystals to roughly $\pm135$ to $\pm160$~V. An LF411 operational amplifier wired as a unity-gain
 voltage follower on a $\pm15$~V supply between each output and its amplifier removes the mismatch,
 and with it the command and the monitor follow the setpoint linearly across the full $\pm10$~V, the
-full $\pm200$~V at the crystal. Voltages are quoted below as the command, $\pm10$~V. The card
+full $\pm200$~V at the crystal. The command is therefore twenty times smaller than the voltage on
+the crystal: sensitivities below are given per kilovolt on the crystal, and drive settings and the
+donut displacements of Section~\ref{sec:donut} per volt of command, $\pm10$~V full scale. The card
 updates at most 5000 times per second, so it serves for calibration and slow control; in the
 instrument the fast command comes from the FPGA through a high-speed digital-to-analog converter.
 
@@ -351,10 +353,12 @@ of a least-squares fit of beam center against the drive voltage read from the am
 The sweep is repeated at three input polarizations, set by a linear polarizer ahead of the crystal:
 parallel to the deflection axis, perpendicular to it, and with the polarizer removed. Beam quality
 is judged from the width at half maximum along each axis, the ellipticity as the ratio of the
-larger width to the smaller, a Gaussian fit, and the normalized cross-correlation of each frame
-with an undeflected control, with each EOD translated across the beam on a micrometer stage, swept
-across its drive, and assembled in the relayed pair of Figure~\ref{fig:donut-setup-creation} with
-the camera placed at stations along the path. Pointing stability is measured at a 380~mm lever arm,
+larger width to the smaller, so that 1 is a round beam, the quality $R^2$ of a Gaussian fit, and
+the normalized cross-correlation of each frame with an undeflected control frame, a measure of how
+alike the two images are that equals 1 for identical images. It is measured with each EOD
+translated across the beam on a micrometer stage, with each swept across its drive, and with both
+assembled in the relayed pair shown in Figure~\ref{fig:donut-setup-creation} of
+Section~\ref{sec:donut}, the camera placed at stations along the path. Pointing stability is measured at a 380~mm lever arm,
 with each EOD held at nine command voltages from $-10$ to $+10$~V for 40 frames, about 36~s, each,
 and against a baseline of 673~s with the drive inactive, which measures the laser and bench alone.
 
@@ -382,9 +386,10 @@ strongly on the input polarization, Figures~\ref{fig:eod-sensitivity-eod34}
 and~\ref{fig:eod-sensitivity-eod35}. With the polarization perpendicular to the deflection axis,
 EOD34 gives 3.15~mrad/kV and EOD35 3.31; with the polarizer removed, 2.14 and 2.77; and parallel to
 the deflection axis, 0.89 and 0.90, each with a statistical error under one percent. The best
-setting is the one the vendor prescribes, and at it both EODs meet the quoted minimum, EOD34 by
-5 percent and EOD35 by 10. At the parallel setting both fail, by a factor of 3.55 and 3.67, about
-3.6 for both, so this is a property of the device type rather than of one crystal. It is the size
+setting, polarization perpendicular to the deflection, is the one the vendor prescribes, and at it
+both EODs meet the quoted minimum, EOD34 by 5 percent and EOD35 by 10. At the parallel setting both
+fall far below it: the sensitivity is 3.55 times lower for EOD34 and 3.67 times lower for EOD35,
+about 3.6 for both, so this is a property of the device type rather than of one crystal. It is the size
 of effect the Pockels mechanism predicts. If the perpendicular setting puts the light along the
 optic axis, the two sensitivities stand in the ratio of $r_{33}$ to $r_{13}$, which reported values
 near 633~nm put at roughly four
@@ -471,7 +476,9 @@ shows a clean edge of under a microsecond. The measurement is therefore an upper
 response of the EODs. For the MINFLUX cycle of four positions in 100~\textmu s the beam is in place
 within every 25~\textmu s dwell; if the slow stage belongs to the EODs, photons counted in the first
 few microseconds of a dwell are counted at an intermediate position. The delay of half a
-microsecond is negligible against the dwell and, being fixed, can be compensated in timing.
+microsecond is negligible against the dwell and, being fixed, can be compensated in timing. Whether
+the step is complete within a small fraction of the dwell, as Section~\ref{sec:goals} asks, therefore
+depends on how much of the slow stage belongs to the detector rather than to the EODs.
 
 \begin{figure}[!htbp]
     \centering
@@ -581,8 +588,9 @@ shifts the effective center of the pattern; and whether both survive being moved
 
 The donut is formed on the relayed EOD bench of Section~\ref{sec:eod}, extended by a lens train and
 the vortex plate, Figure~\ref{fig:donut-setup-creation}. Lenses L1 and L2 relay EOD34 onto EOD35,
-L3 and L4 relay EOD35 onto an intermediate plane, and L5 and L6, a beam expander of
-$100/13.5\approx7.4$, image that plane onto a plane conjugate to both EODs. The vortex phase plate,
+L3 and L4 relay EOD35 onto an intermediate plane, and L5 and L6, a beam expander that enlarges the
+beam $100/13.5\approx7.4$ times, from about 1~mm to about 7~mm, image that plane onto a plane
+conjugate to both EODs, that is, a plane where the beam pivots as the EODs deflect it. The vortex phase plate,
 a Vortex Photonics \texttt{V-633-10-1} of charge one, sits in that conjugate plane, so a deflection
 tilts the beam as it crosses the plate without moving it across the plate's center, which is the
 arrangement the instrument uses to steer the donut without degrading it. Mirror M3 then folds the
@@ -603,7 +611,8 @@ in its focal plane, so a deflection appears as a displacement of the donut on th
 \end{figure}
 
 The donut was recorded at rest, with both EODs at 0~V, in five runs as the alignment and the
-polarization optics were adjusted. It was then recorded while each EOD in turn was swept from
+polarization optics were adjusted, including runs with and without a linear polarizer ahead of the
+quarter-wave plate. It was then recorded while each EOD in turn was swept from
 $+10$ to $-10$~V of command in 200 steps, with the other held at 0~V, after a control frame with
 both at 0~V. Every frame is taken in 8-bit monochrome with a 10~ms exposure, so intensities are in
 camera units from 0 to 255.
@@ -616,7 +625,8 @@ at the ring peak, with the null taken as the darkest $3\times3$-pixel spot withi
 of the center; where the null is not resolved from the background, an upper bound is given. One
 camera unit divided by the ring peak, between 0.02 and 0.08 here, is the smallest extinction ratio
 the camera can register. The symmetry of the ring is measured around a circle at the radius of peak
-intensity, by the coefficient of variation of the intensity there and by its Fourier components,
+intensity, by the coefficient of variation of the intensity there, its standard deviation divided
+by its mean, so that 0 is a perfectly even ring, and by its Fourier components,
 $I(\theta)\approx I_0\left[1+\sum_k m_k\cos(k\theta-\theta_k)\right]$, in which $m_1$ describes a
 ring brighter on one side, the signature of a decentered plate. During the sweeps, the
 displacement of the fitted center is fitted against command voltage along both camera axes, and
@@ -726,8 +736,9 @@ plate are measured, the displacements cannot be converted to deflection angles.
     \end{subfigure}
     \caption{The donut as each EOD is swept across $\pm10$~V of command voltage, the other held at
     0~V. (a) Normalized cross-correlation with the undeflected control, each frame cropped about its
-    own center so that only a change of shape registers. (b, c) Displacement of the donut at the
-    camera while sweeping (b) EOD34 and (c) EOD35, along $x$ and $y$, with straight-line fits.}
+    own center so that only a change of shape registers. (b, c) Displacement of the fitted center of
+    the ring at the camera, along $x$ and $y$, while sweeping (b) EOD34 and (c) EOD35, with
+    straight-line fits; the motion of EOD35 along $x$ is the $14^\circ$ rotation of its axis.}
     \label{fig:donut-sweep}
 \end{figure}
 
@@ -915,7 +926,7 @@ Commanded repeatedly away and back, both mirrors return to nearly the same place
 position scatters about its trend by 1.1~\textmu rad of beam angle in $x$ and 3.2~\textmu rad in
 $y$, within the 8~\textmu rad specified. Losing power is not a loss of calibration either. Unheld,
 the mirrors come to rest $1.33^\circ$ from their commanded zero, but powered on again they return to
-it, scattering by 1.5 and 2.4~\textmu rad over twelve cycles. Superposed on both is a slow walk,
+it, scattering by 1.5 and 2.4~\textmu rad over the twelve cycles that had settled. Superposed on both is a slow walk,
 about 2~\textmu rad per minute in $x$ with power held and about 5~\textmu rad per minute in $y$
 after the power cycles, of the size the specified zero drift of 15~\textmu rad per degree Celsius
 would give for a fraction of a degree of warming. A walk of that kind moves the whole pattern
@@ -929,7 +940,9 @@ point. None of these changes from 10 to 300~Hz, as befits a property of the mirr
 servo. Measured from the command, the response reaches 10\% of its swing after 152 to
 168~\textmu s and 50\% after 246 to 261~\textmu s, on both axes, and the edge has the same shape at
 every step size from 10 to 100~mV, Figure~\ref{fig:galvo-delay-edges}, as expected of a linear
-servo far from its current limit. A fixed delay is a phase lag that grows in proportion to
+servo far from its current limit; the 5~mV step is lost in the noise. Adding the time to reach
+10 percent to the settling time after it, a move is complete 0.4 to 0.45~ms after the command. A
+fixed delay is a phase lag that grows in proportion to
 frequency, $10^\circ$ at 100~Hz but $99^\circ$ at 1~kHz, so it has to be compensated as a time
 offset, the same at every rate, not as a phase fitted at each frequency.
 
