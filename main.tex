@@ -750,15 +750,18 @@ The servo is what makes the device precise, and it also sets the limits on its p
 mirror that is held by feedback returns to the angle its detector reports, so its repeatability and
 drift are those of the detector rather than of the mechanism: the manufacturer specifies a
 short-term repeatability of 8~\textmu rad, a linearity of 99.9\% over $20^\circ$, and drifts of at
-most 15~\textmu rad in zero and 50~ppm in scale per degree Celsius for this series. Its speed is limited by the opposite end of the
-loop. The rotor and mirror have inertia, the coil current is finite, and the servo has to bring the
-mirror to rest at the new angle without overshooting it, so a commanded step is followed by a delay
-before the mirror moves, a rise as it swings, and a settling interval as it comes to rest. For
-mirrors of this size these times are hundreds of microseconds, more than ten times as long as the
-EODs of Section~\ref{sec:eod} take to settle completely and several hundred
-times their initial response. This is the trade the instrument is built
-around: the galvanometer is slow, but it can turn the beam through tens of degrees rather than
-milliradians.
+most 15~\textmu rad in zero and 50~ppm in scale per degree Celsius for this series. Its speed is
+limited by the opposite end of the loop. The rotor and mirror have inertia, the coil current is
+finite, and the servo has to bring the mirror to rest at the new angle without overshooting it, so
+a commanded step is followed by a delay before the mirror moves, a rise as it swings, and a
+settling interval as it comes to rest. For mirrors of this size these times are hundreds of
+microseconds, more than ten times as long as the EODs of Section~\ref{sec:eod} take to settle. This
+is the trade the instrument is built around: the galvanometer is slow, but it can turn the beam
+through tens of degrees rather than milliradians. That latency matters. At the diffusion
+coefficient of EGFR, about 0.3~\textmu m$^2$/s \cite{becerraQuantifyingProteinInteractions2024},
+a molecule moves $\sqrt{4Dt} \approx 19$~nm in the plane in 300~\textmu s, more than half of a
+30~nm pattern, so the delay and settling of the mirror decide how far the molecule can stray before
+the pattern catches up.
 
 \paragraph{From mirror angle to beam angle.}
 Turning a mirror through an angle $\theta$ turns the reflected beam through $2\theta$ when the
@@ -769,16 +772,10 @@ an angle of incidence $i$, turned instead about an axis that lies in its own sur
 plane of incidence, tips the reflected beam out of that plane by $2\theta\cos i$, which for the
 $45^\circ$ fold of a scanning mirror is $\sqrt{2}\,\theta$ rather than $2\theta$. The same rotation
 also swings the beam slightly within the plane, by $\theta^2$, so a scan of this kind traces a
-shallow parabola rather than a straight line. Which case
-applies depends only on how the scanner is mounted relative to the beam, and it matters below.
-
-The Model 671 converts command voltage to mirror angle at a fixed scale factor, which on these units
-was set at the factory for a full scan of $40^\circ$ optical over the $\pm10$~V command range.
-That is $2^\circ$ of optical deflection per volt, or $1^\circ$ of mechanical rotation per volt,
-half the $2^\circ$ of mechanical rotation per volt of the driver's generic setting of $0.5$~V per
-mechanical degree. The scale factor is what turns
-the voltages written by the control software into beam angles, and so it is the first thing
-measured below.
+shallow parabola rather than a straight line. Which case applies depends only on how the scanner is
+mounted relative to the beam, and it matters below. The Model 671 servos on these units were set at
+the factory for a full scan of $40^\circ$ optical over the $\pm10$~V command range, $2^\circ$ of
+optical deflection per volt.
 
 \paragraph{Two mirrors, one pivot.}
 Two scanners are needed to steer in two dimensions, one per axis, and two mirrors cannot occupy
@@ -790,61 +787,27 @@ the beam there translates the focus across the sample without moving the beam on
 clipping it \cite{pawleyHandbookBiologicalConfocal2006}. The standard remedy, and the one used
 here, is a relay between the mirrors. Two lenses of focal length $f$, the first placed $f$ from
 the first mirror and the second $f$ from the second mirror with $2f$ between them, form a 4f
-system that images the first mirror onto the second at unit magnification. A beam leaving the first
-mirror at angle $\theta$ arrives at the second mirror at its center at angle $-\theta$, whatever the
-value of $\theta$, so both deflections pivot about the second mirror, and a further relay can carry
-that single pivot to the objective.
-
-\paragraph{From beam angle to position.}
-An angle becomes a position wherever the beam meets a lens or a screen. A lens of focal length
-$f$ maps a beam entering it at angle $\theta$ to a point a distance $f\tan\theta \approx f\theta$
-from its axis in its back focal plane, independent of where the beam crosses the lens; a bare
-detector a distance $z$ from the pivot sees the beam move by $z\theta$. The bench below uses the
-first arrangement to calibrate angle against voltage and the second to follow the beam in time.
-
-\paragraph{The role in the instrument.}
-In the tracking scheme of Section~\ref{sec:minflux}, the galvanometer pair re-centers the whole
-excitation pattern on the molecule after each position estimate, while the EODs probe within
-it. Each localization is the sum of a position within the pattern and the position of the pattern
-itself, and the galvanometer supplies the second term. Its calibration therefore enters every
-trajectory as directly as the EODs' calibration does: a scale error stretches the track, a
-drift walks it, and a step that has not settled moves the pattern while photons are being counted.
+system that images the first mirror onto the second at unit magnification, so both deflections
+pivot about the second mirror, and a further relay can carry that single pivot to the objective.
 
 \subsection{Characterization}
 
-\subsubsection{Motivation}
+The galvanometer pair is characterized to answer three questions: how far the beam turns per volt
+on each axis, which the control software needs to re-center the pattern by the amount it intends;
+whether the mirror returns to the same angle when commanded back to the same voltage, and whether
+that angle wanders; and how long a move takes, which sets the latency of the tracking loop.
 
-The galvanometer pair is characterized to answer three questions, each tied to one way it enters
-the tracking measurement. The first is how far the beam turns per volt on each axis. The control
-software can only re-center the pattern by the amount it intends if it knows that scale, and the
-two axes need not share it. The second is whether the mirror returns to the same angle when it
-is commanded back to the same voltage, and whether that angle wanders with time. The
-re-centering loop assumes that a given command puts the pattern at a given place; a mirror that
-lands differently from one visit to the next, or drifts, adds its error to every localization in
-the way the EOD drift of Section~\ref{sec:eod} would.
-
-The third question is how long a move takes, and it bears on the design of the feedback loop
-rather than on accuracy. The pattern cycle of the proposal is 100~\textmu s, while a galvanometer
-step takes several hundred microseconds to complete. The re-centering can therefore run only once
-every few pattern cycles, and the molecule keeps moving while it does. At the diffusion
-coefficient of EGFR, about 0.3~\textmu m$^2$/s \cite{becerraQuantifyingProteinInteractions2024},
-a molecule moves a distance $\sqrt{4Dt} \approx 19$~nm in the plane in 300~\textmu s, more than
-half of a 30~nm pattern. The delay and settling of the mirror are thus the latency of the
-tracking loop, and they decide how far the molecule can stray from the center of the pattern
-before the pattern catches up.
-
-\subsubsection{Setup}
+\subsubsection{Setup and methods}
 
 The bench reproduces the scanning stage of the instrument on its own,
-Figure~\ref{fig:galvo-setup}. The 642~nm source, the same laser as in Section~\ref{sec:eod}, is
-folded by mirrors M1 and M2 onto the first scanner, G1, which steers the beam in $x$. Lenses L1
-and L2, both of focal length 100~mm, form a 4f relay that images G1 onto the second scanner, G2,
-which steers in $y$. After G2 the beam passes to one of two detectors. For the angle calibration
-it passes through a third 100~mm lens, L3, onto the camera at its focal plane, with the
-5.2~\textmu m pixels used throughout this work; the 100~mm focal length is then the conversion from
-angle to position. For every measurement in time it falls instead on a Thorlabs PDQ80A quadrant
-photodiode, 7.8~mm across, placed bare at a measured 200~mm from the scanner, whose difference outputs follow
-the position of the spot without the frame rate of a camera.
+Figure~\ref{fig:galvo-setup}. The 642~nm source is folded by mirrors M1 and M2 onto the first
+scanner, G1, which steers the beam in $x$. Lenses L1 and L2, both of focal length 100~mm, form a
+4f relay that images G1 onto the second scanner, G2, which steers in $y$. For the angle
+calibration the beam then passes through a third 100~mm lens, L3, onto the camera at its focal
+plane, where a beam angle $\theta$ becomes a displacement $f\tan\theta \approx f\theta$. For every
+measurement in time it falls instead on a Thorlabs PDQ80A quadrant photodiode placed bare at
+200~mm from the scanner, whose outputs follow the position of the spot without the frame rate of a
+camera.
 
 \begin{figure}[!htbp]
     \centering
@@ -857,120 +820,32 @@ the position of the spot without the frame rate of a camera.
     \label{fig:galvo-setup}
 \end{figure}
 
-The scanners are commanded in two ways. For the calibration, the return and the step response, a
-TriggerScope~4 digital-to-analog converter writes the command voltage under the control of the
-acquisition software, with G1 on its first channel and G2 on its second, and the quadrant
-photodiode's outputs are read by an NI USB-6001 data acquisition card: $x$, $y$ and sum for the
-slow measurements, and $x$ and $y$ alone for the step response, which needs the card's full
-rate on two channels. For the
-timing measurements, a Siglent SDG810 function generator drives the servo input directly and an
-oscilloscope
-records the generator's output on its first channel and the quadrant photodiode on its second.
-Five measurements were made.
-
-\paragraph{Angle calibration.}
-Each axis in turn was swept from $-1$ to $+1$~V in steps of 0.01~V, one camera
-frame per step, with the other axis held at 0~V. A narrower sweep of $\pm0.1$~V was recorded on
-each axis.
-
-\paragraph{Power cycling.}
-The spot was recorded on the camera with the servo drivers powered off and then powered on with
-both axes commanded to 0~V. The comparison was then repeated thirteen times on the quadrant photodiode, alternating off and on, with 3~s allowed for settling before each
-reading.
-
-\paragraph{Return and drift.}
-Each axis was pulsed repeatedly from 0~V to 0.05~V and back, for twenty cycles,
-with the other axis held at 0~V. The detector was read at both levels after 50~ms of settling, so
-each cycle records one return to the same commanded position.
-
-\paragraph{Step response.}
-Each axis was driven with a 0.05~V square wave at 10, 50, 100, 200 and 300~Hz, giving between
-99 and 449 edges of each direction per capture, read on the quadrant photodiode at 10\,000 samples per second per channel. The command was
-streamed point by point by the software, which reproduces the commanded frequency exactly on
-average up to 300~Hz, although the timing of individual steps jitters; above 300~Hz the converter
-drops commands, so the set stops there.
-
-\paragraph{Delay.}
-The delay was measured in two sets. In the large-step set, the function generator drove each axis
-with a square wave of about 0.52~V peak to peak at 1, 100, 500 and 1000~Hz, with the oscilloscope
-recording the generator on its first channel and the photodiode on its second. In the small-step
-set, the measurement was repeated at 1~kHz with steps of 5, 10, 50 and 100~mV peak to peak, on both
-axes, with the same two channels.
-
-\subsubsection{Methods}
-
-\paragraph{Angle from the camera.}
-Each calibration frame is reduced to the centroid of the spot, taken over the pixels above a fifth
-of its peak after subtracting the median level of the frame. The direction of the scan is found by
-a straight-line fit to the centroids in two dimensions, and each centroid is resolved into a
-displacement along that direction and one perpendicular to it. The displacement along the scan,
-divided by the 100~mm focal length of L3, gives the optical angle, which is fitted against the
-command voltage by a straight line; its slope is the scale factor of that axis in optical degrees
-per volt. The residuals of that fit show whether the response is linear, and the perpendicular
-displacement shows whether the scan is straight. Frames are excluded when the spot has left the
-sensor or lies within a few spot widths of its edge, and three consecutive frames of the $x$ sweep
-are excluded because they are about 30\% dimmer than their neighbors and smeared.
-
-\paragraph{Position from the quadrant photodiode.}
-The photodiode reports the difference between the light on opposite halves of its face. Divided by
-the sum of all four quadrants, after subtracting the dark level, that difference becomes a
-dimensionless position that is independent of laser power. It is not proportional to the position
-of the spot over any great range. For a Gaussian spot of radius $w$ centered a distance $p$ from the
-gap between the halves, the normalized signal is $\mathrm{erf}(\sqrt{2}\,p/w)$, which is linear only
-while the spot straddles the gap and saturates at $\pm1$ once it lies wholly on one side. The spot
-radius, 0.84~mm at the photodiode, is found by fitting that relation to the two commanded levels of
-the return-and-drift runs, whose separation is known from the calibrated scale factor and the measured
-200~mm standoff; the two axes give 0.834 and 0.849~mm. Positions are then converted to micrometers
-with the local slope of the relation at each run's operating point, and the step responses are
-linearized by the inverse error function before they are analyzed. A run whose sum signal falls
-toward the dark level is rejected, since its position is then a ratio of noise to noise.
-
-\paragraph{Repeatability and drift.}
-For the return and power-cycling measurements, the readings at 0~V are averaged within each cycle and
-a straight line is fitted through the per-cycle values against time. The scatter about that line is
-the repeatability, and its slope is the drift. The two are kept apart because a slow walk of the
-whole pattern and a cycle-to-cycle scatter are different failures with different remedies. Each is
-judged against the measurement noise, taken from the scatter of the readings within a single dwell
-while the mirror is held still.
-
-\paragraph{Step response.}
-A single cycle at 10\,000 samples per second contains only a handful of points across a transient of
-a few hundred microseconds. Many cycles are therefore folded into one. Each edge is normalized to its
-own two levels and aligned on its own crossing rather than on the nominal period, since the
-software-paced command jitters by a fifth of a period or more. The edges are then realigned on the
-folded template and averaged in 10~\textmu s bins. The sampling rate, nominally 10\,000 samples
-per second, is set slightly off so that it does not divide the drive frequency; successive cycles
-then sample different phases and fill in the transient. The
-folded step gives the 10 to 90\% rise; the overshoot, as the largest excursion past the final level
-in percent of the step; and the settling time, from the 10\% point to the last exit from a band of
-$\pm2\%$ about the final level. The cycle-to-cycle scatter of a single sample is the noise floor
-against which the overshoot is judged.
-
-\paragraph{Delay.}
-The timing is measured from the oscilloscope records. All the edges of a capture, from 8 to 24,
-are aligned on the drive crossing the midpoint of its swing and averaged on the raw samples, without
-smoothing. The averaged response gives the delay to 10\% and to 50\% of its swing and its 10 to
-90\% rise, and the scatter between edges, by a jackknife over them, gives the uncertainty. Rising
-and falling edges are kept apart. Whether the photodiode signal is inverted relative to the
-command depends on the orientation of the detector, so its polarity is determined by sliding each polarity across the plausible range of delays and
-keeping the better match; that range must stay below half a period, beyond which an inverted square
-wave and a delayed one cannot be told apart.
+For the calibration each axis was swept from $-1$ to $+1$~V in steps of 0.01~V by a TriggerScope~4
+digital-to-analog converter, one camera frame per step, with the other axis at 0~V. Each frame is
+reduced to the centroid of the spot, resolved along and across the direction of the scan, and the
+angle along the scan is fitted against command by a straight line whose slope is the scale factor.
+For repeatability, each axis was pulsed twenty times from 0 to 0.05~V and back, and the servo
+drivers were powered off and on thirteen times, with the spot read on the photodiode after each
+return; the scatter of the return position about a straight line in time is the repeatability, and
+the slope of that line is the drift. For the step response each axis was driven with a 0.05~V
+square wave at 10 to 300~Hz, and many cycles were folded into one averaged step. For the delay, a
+Siglent SDG810 function generator drove each axis at 1~kHz with steps of 5 to 100~mV, and an
+oscilloscope recorded the generator and the photodiode. The photodiode's difference signal,
+divided by its sum, is not proportional to position: for a Gaussian spot of radius $w$ centered a
+distance $p$ from the gap between the quadrants it is $\mathrm{erf}(\sqrt{2}\,p/w)$, linear only
+while the spot straddles the gap. The spot radius, 0.84~mm, is found by fitting that relation to
+steps of known size, and every response is linearized by the inverse error function before it is
+analyzed.
 
 \subsubsection{Results}
 
 \paragraph{Angle calibration.}
 Over the range in which the spot stays on the sensor, the beam angle follows the command voltage on
 a straight line on both axes, Figure~\ref{fig:galvo-cal-angle}. G1 deflects the beam by
-$2.03^\circ$ per volt in $x$, and G2 by $1.44^\circ$ per volt in $y$ ($R^2$ of 0.99999 and
-better, from 183 and 187 frames). The statistical errors of these fits, 0.0005 and
-$0.0001^\circ$ per volt, understate the uncertainty. Narrower
-sweeps of $\pm0.1$~V on each axis give 2.031 and $1.453^\circ$ per volt, the second 0.55 percent
-from the wide value; the local slope in $x$ varies by 2.5 percent across the range, as described
-below; and the focal length of L3 and the pixel pitch enter at the percent level. The scale
-factors are therefore good to about a percent. Below about $-0.87$~V the
-spot runs off the edge of the camera and the frames carry no position; those points are not a
-property of the scanners. At the camera these scale factors are 3.54~mm and 2.52~mm of displacement
-per volt; at the quadrant photodiode at 200~mm, 7.08~mm and 5.04~mm per volt.
+$2.03^\circ$ per volt in $x$, and G2 by $1.44^\circ$ per volt in $y$, with $R^2$ of 0.99999 and
+better. The statistical errors of these fits understate the uncertainty: narrower sweeps of
+$\pm0.1$~V give 2.031 and $1.453^\circ$ per volt, and the focal length of L3 and the pixel pitch
+enter at the percent level, so the scale factors are good to about a percent.
 
 The $x$ value agrees within 1.5\% with the factory setting of $2^\circ$ per volt. The $y$ value is
 28\% below it. Its ratio to the $x$ value, 0.712, is within 1\% of $\cos 45^\circ = 0.707$, the factor
@@ -979,47 +854,39 @@ less than one turned about the perpendicular axis. On this bench both scanners f
 plane of the table, G1 steering within that plane and G2 out of it, which is the geometry that
 produces this factor; the shaft of G1 is therefore vertical and that of G2 horizontal. The
 instrument's own records name the axes the other way round, calling the scanner with the
-horizontal shaft $x$. The labels here are those of this bench, and
-Table~\ref{tab:galvo-parameters} names each column by its shaft as well, so that the scale factors
-are carried to the right scanner. The two scanners therefore rotate equally per volt, as configured, and the
-difference between the axes arises from how G2 meets the beam rather than from G2 itself. The same
-geometry predicts a second, smaller effect, and it is there. As G2 tips the beam out of the plane it
-also swings it slightly within it, so the $y$ scan bows sideways in proportion to the square of the
-command, Figure~\ref{fig:galvo-cal-bow}. The measured bow is $28.8 \pm 0.1$~\textmu m/V$^2$ at the
-camera, against 31.8~\textmu m/V$^2$ predicted with no free parameter, a difference of
-9 percent; the narrow sweep gives $59.6 \pm 3.4$~\textmu m/V$^2$, so the size of the bow is less
-certain than its fitted error, but its existence and sign agree with the geometry. The $x$ scan
-bows by only 2.4~\textmu m/V$^2$. The consequence for the instrument is that each axis needs its own measured
-scale factor, and the generic $4^\circ$ of optical deflection per volt of the servo documentation
-would overstate the
-deflection by a factor of two in $x$ and nearly three in $y$.
+horizontal shaft $x$, so Table~\ref{tab:galvo-parameters} names each column by its shaft as well.
+The two scanners therefore rotate equally per volt, as configured, and the difference between the
+axes arises from how G2 meets the beam rather than from G2 itself. The same geometry predicts a
+second, smaller effect, and it is there. As G2 tips the beam out of the plane it also swings it
+slightly within it, so the $y$ scan bows sideways in proportion to the square of the command,
+Figure~\ref{fig:galvo-cal-bow}: $28.8 \pm 0.1$~\textmu m/V$^2$ at the camera, against
+31.8~\textmu m/V$^2$ predicted with no free parameter. Each axis therefore needs its own measured
+scale factor.
 
-The two axes also differ in linearity, Figure~\ref{fig:galvo-cal-residuals}. The $y$ residuals
-are 0.5~\textmu m rms with no curvature. The $x$ residuals are 6.2~\textmu m rms and follow a
-shallow parabola, a quadratic term of $-0.0139^\circ$/V$^2$ that takes the local slope from
-$2.05^\circ$ per volt at $-0.85$~V to $2.00^\circ$ per volt at $+1$~V. Only the $x$ deflection
-passes through the L1--L2 relay, where it carries the beam up to 3.5~mm off the lens axis, and the
-aberration of the relay is the likely cause, although a nonlinearity of G1 itself is not excluded.
-Finally, the two scan directions meet at $82.4^\circ$ on the sensor rather than at a right angle. A
-roll of the camera and a skew between the scanners cannot be told apart with these data, but either
-way the control software should calibrate the two axes together, in two dimensions, as for the
-rotated EOD axis found in Section~\ref{sec:donut}.
+The two axes also differ in linearity, Figure~\ref{fig:galvo-cal-residuals}. The $y$ residuals are
+0.5~\textmu m rms with no curvature. The $x$ residuals are 6.2~\textmu m rms and follow a shallow
+parabola that takes the local slope from $2.05^\circ$ per volt at $-0.85$~V to $2.00^\circ$ per volt
+at $+1$~V; only the $x$ deflection passes through the L1--L2 relay, where it carries the beam up to
+3.5~mm off the lens axis, and the aberration of the relay is the likely cause. Finally, the two
+scan directions meet at $82.4^\circ$ on the sensor rather than at a right angle, so the control
+software should calibrate the two axes together, in two dimensions, as for the rotated EOD axis
+found in Section~\ref{sec:donut}.
 
 \begin{figure}[!htbp]
     \centering
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}{0.32\textwidth}
         \includegraphics[width=\linewidth]{galvo-cal-angle}
         \caption{}
         \label{fig:galvo-cal-angle}
     \end{subfigure}
     \hfill
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}{0.32\textwidth}
         \includegraphics[width=\linewidth]{galvo-cal-residuals}
         \caption{}
         \label{fig:galvo-cal-residuals}
     \end{subfigure}
-
-    \begin{subfigure}{0.48\textwidth}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
         \includegraphics[width=\linewidth]{galvo-cal-bow}
         \caption{}
         \label{fig:galvo-cal-bow}
@@ -1032,70 +899,28 @@ rotated EOD axis found in Section~\ref{sec:donut}.
     \label{fig:galvo-cal}
 \end{figure}
 
-\paragraph{Power cycling.}
-With the drivers powered off, the unheld mirrors come to rest 2.33~mm from their commanded zero on
-the camera, an offset of $1.33^\circ$ in beam angle, equivalent to $-0.64$~V of $x$ command and
-$-0.37$~V of $y$. Powered on again, they return to zero, Figure~\ref{fig:galvo-onoff-landing}. Over
-twelve settled power cycles on the quadrant photodiode in 4.5 minutes, the landing position scatters
-about its trend by 0.29~\textmu m in $x$ and 0.47~\textmu m in $y$, or 1.5 and 2.4~\textmu rad of
-beam angle, against a noise of 0.15 and 0.16~\textmu m per reading. The first reading after power-up
-in that series had not settled and is excluded, and the readings with power off lie beyond the
-linear range of the photodiode, so the camera gives the offset. Losing power is therefore not a loss
-of calibration: the servo brings each mirror back to the angle its own detector reads as zero, to
-within a few microradians. The landing position in $y$ also walked steadily, by 1.0~\textmu m per
-minute, 4.7~\textmu m over the series, while $x$ moved by only 0.12~\textmu m per minute.
+\paragraph{Repeatability and drift.}
+Commanded repeatedly away and back, both mirrors return to nearly the same place: the return
+position scatters about its trend by 1.1~\textmu rad of beam angle in $x$ and 3.2~\textmu rad in
+$y$, within the 8~\textmu rad specified. Losing power is not a loss of calibration either. Unheld,
+the mirrors come to rest $1.33^\circ$ from their commanded zero, but powered on again they return to
+it, scattering by 1.5 and 2.4~\textmu rad over twelve cycles. Superposed on both is a slow walk,
+about 2~\textmu rad per minute in $x$ with power held and about 5~\textmu rad per minute in $y$
+after the power cycles, of the size the specified zero drift of 15~\textmu rad per degree Celsius
+would give for a fraction of a degree of warming. A walk of that kind moves the whole pattern
+without degrading it.
 
-\paragraph{Return and drift.}
-Commanded repeatedly away and back with power held on, both mirrors return to nearly the same place,
-Figure~\ref{fig:galvo-drift-return}. Over twenty returns in 3.6 minutes, the return position
-scatters about its trend by 0.22~\textmu m in $x$ and 0.63~\textmu m in $y$, against a standard
-error of 0.12 and 0.14~\textmu m for each dwell; that is 1.1 and 3.2~\textmu rad of beam angle,
-within the 8~\textmu rad repeatability specified for these scanners. Superposed on that is a slow
-walk. In $x$ the return position drifts by $-0.44$~\textmu m per minute, $-1.5$~\textmu m over the
-run and several times its own scatter; in $y$ it drifts by only 0.06~\textmu m per minute, within
-the scatter. The walk in $x$, about 7~\textmu rad over the run, is of the size the specified zero
-drift of 15~\textmu rad per degree Celsius would give for half a degree of warming, and the faster
-walk in $y$ after the power cycles is consistent with the same cause. A walk of that kind moves the
-whole pattern without degrading it, and a drift correction could remove it only if its reference
-senses where the excitation beam points. The open-source stabilization system of
-\cite{lopezOpensourceSubNanometerStabilization2025} locks the sample to the microscope stand with
-fiducial markers read on a separate camera path, so it would remove a walk of the galvanometers
-only if that reference passes through the scanners.
-
-\begin{figure}[!htbp]
-    \centering
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{galvo-onoff-landing}
-        \caption{}
-        \label{fig:galvo-onoff-landing}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{galvo-drift-return}
-        \caption{}
-        \label{fig:galvo-drift-return}
-    \end{subfigure}
-    \caption{Return of the beam to the commanded zero, on the quadrant photodiode. (a) Landing
-    position after each power cycle of the servo drivers, against time; bars are the noise of one
-    reading. (b) Return position after each 0.05~V excursion, against cycle; bars are the standard
-    error of the readings in each dwell.}
-    \label{fig:galvo-return}
-\end{figure}
-
-\paragraph{Step response.}
-Both axes follow a commanded step cleanly at every frequency measured,
-Figure~\ref{fig:galvo-step-100hz}. At 100~Hz the step rises from 10 to 90\% in 204~\textmu s in
-$x$ and 214~\textmu s in $y$, overshoots by 1.64 and 0.43\%, and settles to within $\pm2\%$ of its
-final level 254 and 284~\textmu s after its 10\% point. From 10 to 300~Hz the overshoot is 1.6 to
-1.8\% in $x$ and 0.33 to 0.49\% in $y$, against a noise floor of about 0.2\%, and it does not change
-with frequency, Figure~\ref{fig:galvo-step-overshoot}. Nor does the settling time, 240 to
-258~\textmu s in $x$ and 274 to 288~\textmu s in $y$, Figure~\ref{fig:galvo-step-settling}, or the
-rise, 198 to 205 and 211 to 218~\textmu s. That is what a property of the mirror and its servo
-should do. Rising and falling steps agree once the photodiode is linearized: without it, the
-compression of the detector near the edge of its range makes the $x$ overshoot read 1.33\% on rising
-and 1.78\% on falling edges, and with it 1.63 and 1.68\%. The two axes are not identical, $x$
-overshooting about four times more but settling about 30~\textmu s sooner than $y$, but neither is
-the weaker in every respect.
+\paragraph{Step response and delay.}
+Both axes follow a commanded step cleanly, Figure~\ref{fig:galvo-step-100hz}. At 100~Hz the step
+rises from 10 to 90\% in 204~\textmu s in $x$ and 214~\textmu s in $y$, overshoots by 1.64 and
+0.43\%, and settles to within $\pm2\%$ of its final level 254 and 284~\textmu s after its 10\%
+point. None of these changes from 10 to 300~Hz, as befits a property of the mirror and its
+servo. Measured from the command, the response reaches 10\% of its swing after 152 to
+168~\textmu s and 50\% after 246 to 261~\textmu s, on both axes, and the edge has the same shape at
+every step size from 10 to 100~mV, Figure~\ref{fig:galvo-delay-edges}, as expected of a linear
+servo far from its current limit. A fixed delay is a phase lag that grows in proportion to
+frequency, $10^\circ$ at 100~Hz but $99^\circ$ at 1~kHz, so it has to be compensated as a time
+offset, the same at every rate, not as a phase fitted at each frequency.
 
 \begin{figure}[!htbp]
     \centering
@@ -1106,130 +931,31 @@ the weaker in every respect.
     \end{subfigure}
     \hfill
     \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{galvo-step-overshoot}
-        \caption{}
-        \label{fig:galvo-step-overshoot}
-    \end{subfigure}
-
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{galvo-step-settling}
-        \caption{}
-        \label{fig:galvo-step-settling}
-    \end{subfigure}
-    \caption{Step response of G1 ($x$) and G2 ($y$) to a 0.05~V square wave, folded over about
-    150 edges. (a) Rising step at 100~Hz as a fraction of the step, from its 10\% point, with the
-    $\pm2\%$ band. (b) Overshoot against drive frequency, rising edges filled and falling hollow;
-    bars are the cycle-to-cycle noise floor. (c) Settling time to $\pm2\%$ against drive
-    frequency.}
-    \label{fig:galvo-step}
-\end{figure}
-
-\paragraph{Delay.}
-The small-step set keeps the spot within the linear range of the photodiode and gives the
-delay directly, Figure~\ref{fig:galvo-delay-amplitude}. Measured from the drive's midpoint, the
-response reaches 10\% of its swing after 152 to 168~\textmu s and 50\% after 246 to
-261~\textmu s, on both axes, and its 10 to 90\% rise takes 201 to 213~\textmu s,
-Figure~\ref{fig:galvo-rise-amplitude}, in agreement with the folded steps of the step-response measurement. None of
-these changes with the size of the step from 10 to 100~mV: the edge has the same shape at every
-amplitude, Figure~\ref{fig:galvo-delay-edges}, as expected of a linear servo far from its current
-limit. The 5~mV step in $x$ is at the noise floor and is not resolved.
-
-The large-step set behaves differently, and the reason is the detector. A 0.52~V step
-moves the spot 3.7~mm in $x$ and 2.6~mm in $y$ at the photodiode, several times its 0.84~mm radius,
-so the signal saturates at both ends and changes only while the spot crosses the gap between the
-quadrants. Its 50\% point marks that crossing, and its 10 to 90\% time, 75 to 129~\textmu s, is the
-time taken to cross the gap rather than the rise of the mirror. If the swing is not centered on the
-gap, rising and falling steps cross it at different fractions of their travel and so at different
-times. That is the origin of the apparent asymmetry in $x$, Figure~\ref{fig:galvo-delay-frequency},
-where rising steps cross at 312~\textmu s and falling steps at 240~\textmu s: the same split appears,
-smaller, at 50 and 100~mV in the small-step set and vanishes at 10~mV, so it belongs to the detector and
-not to the axis. Averaged over the two directions, the crossing comes 276 to 278~\textmu s after the
-drive in $x$ and 270 to 275~\textmu s in $y$, the same at 100~Hz, 500~Hz and 1~kHz, about
-20~\textmu s later than the 50\% point of the small steps. The 1~Hz records were sampled at 1~ms
-intervals, longer than the delay itself, and cannot resolve it.
-
-Both sets show a fixed delay. A fixed delay is a phase lag that grows in proportion to frequency,
-$10^\circ$ at 100~Hz but $99^\circ$ at 1~kHz, where the beam is a quarter of a cycle behind the
-command. It has to be compensated as a time offset, the same at every rate, not as a phase fitted at
-each frequency.
-
-\begin{figure}[!htbp]
-    \centering
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{galvo-delay-amplitude}
-        \caption{}
-        \label{fig:galvo-delay-amplitude}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{galvo-rise-amplitude}
-        \caption{}
-        \label{fig:galvo-rise-amplitude}
-    \end{subfigure}
-
-    \begin{subfigure}{0.48\textwidth}
         \includegraphics[width=\linewidth]{galvo-delay-edges}
         \caption{}
         \label{fig:galvo-delay-edges}
     \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{galvo-delay-frequency}
-        \caption{}
-        \label{fig:galvo-delay-frequency}
-    \end{subfigure}
-    \caption{Delay of G1 ($x$) and G2 ($y$) behind the function-generator drive. (a) Delay from
-    the drive's midpoint to 10\% (filled) and 50\% (hollow) of the response, against step size at
-    1~kHz. (b) The 10 to 90\% rise against step size. (c) Edge-averaged $x$ response at 10, 50 and
-    100~mV, with guides at 10, 50 and 90\%: the same shape at every amplitude. (d) Delay to the
-    midpoint of the photodiode swing for 0.52~V steps against frequency, rising edges filled and
-    falling hollow; at this step size the photodiode saturates, and the split between the $x$
-    edges is the detector's, not the mirror's.}
-    \label{fig:galvo-delay}
+    \caption{Timing of the galvanometers on the quadrant photodiode. (a) Rising step of G1 ($x$)
+    and G2 ($y$) at 100~Hz, folded over about 150 edges, as a fraction of the step from its 10\%
+    point, with the $\pm2\%$ band. (b) Edge-averaged $x$ response at 10, 50 and 100~mV, from the
+    function-generator edge, with guides at 10, 50 and 90\%: the same shape at every amplitude.}
+    \label{fig:galvo-timing}
 \end{figure}
 
 \FloatBarrier
 \subsubsection{Conclusion}
 
-The galvanometer pair is well calibrated and repeatable, and the measurements give the numbers its
-control software needs; its speed is the limit, as the end of this conclusion sets out. Each axis turns the beam in proportion to its command, but the
-two axes do not share a scale factor: $2.03^\circ$ per volt in $x$ against $1.44^\circ$ in $y$.
-The $y$ value is smaller by $\cos 45^\circ$ because G2 tips the beam out of the plane in which it
-folds it, not because of a fault in the scanner, and the sideways bow of the $y$ scan agrees with
-the same geometry in sign and, with no adjustable parameter, to within about 10 percent in size. Neither value matches the generic factor of the servo
-documentation, so the measured values, not the nominal one, must be written into the control
-software, and the $y$ value must be measured again whenever the scanners are remounted. The $x$
-response bends by about 2.5\% in slope across $\pm1$~V, probably in the relay, and the two scan
-directions are $7.6^\circ$ from perpendicular on the sensor, so the calibration should be made in
-two dimensions rather than one axis at a time.
-
-Positioning is repeatable to a few microradians of beam angle, both after a commanded move and after
-power has been removed and restored, within the scanners' specification. The slow walks seen, about
-2~\textmu rad per minute in $x$ with power held and about 5~\textmu rad per minute in $y$ after power
-cycling, are consistent with the specified thermal drift of the scanners. They move the pattern as a
-whole and are best removed by a drift correction whose reference passes through the scanners,
-rather than by the galvanometer calibration, and the scanners should be left powered and warm before a measurement.
-
-A move takes a few hundred microseconds. Measured from the command, the mirror reaches a tenth of a
-small step after about 160~\textmu s and half of it after about 250~\textmu s, covers 10 to 90\% of
-it in about 200~\textmu s, and is within $\pm2\%$ of its final position 240 to 290~\textmu s after
-it began to move, with an overshoot of 1.7\% in $x$ and 0.4\% in $y$. The whole move is therefore
-complete 0.4 to 0.45~ms after the command, the same for both directions and for every step size
-measured. The manufacturer quotes a typical small-step response of 250~\textmu s for scanners of
-this size, settled to 99 percent for a $0.1^\circ$ step with a 10~mm mirror; the measured move
-takes about 1.7 times as long, which the heavier 12~mm mirrors and the tuning of the servo may
-explain. That fixes the latency of the re-centering loop at four or five pattern cycles of
-100~\textmu s, during which a molecule diffusing at the rate of EGFR moves about 23~nm in the plane,
-most of a 30~nm pattern. The loop must therefore either wait for each move to settle before
-trusting the pattern position again, or carry the fixed delay of each axis in its model of where
-the pattern is. Small corrections may be better made by offsetting the pattern with the
-EODs, if their range at the sample allows, leaving the galvanometers the larger moves. The direction-dependent delay that
-the large steps appeared to show belongs to the detector and needs no compensation.
-
-Two things remain open. The curvature of the $x$ response should be traced, by recentering the beam
-in the relay and repeating the sweep. And the scale factors must be carried from beam angle at the
-scanner to displacement at the sample, which depends on the relay to the objective and is outside
-this bench.
+The galvanometer pair is well calibrated and repeatable; its speed is the limit. The two axes do
+not share a scale factor, $2.03^\circ$ per volt in $x$ against $1.44^\circ$ in $y$, smaller by
+$\cos 45^\circ$ because G2 tips the beam out of the plane in which it folds it, and the sideways
+bow of the $y$ scan confirms that geometry. The measured values, not the nominal one, must be
+written into the control software, measured again whenever the scanners are remounted, and
+calibrated in two dimensions, since the scan directions are $7.6^\circ$ from perpendicular.
+Positioning is repeatable to a few microradians, after a move and after a power cycle, and the slow
+walks seen are consistent with thermal drift, so the scanners should be left powered and warm
+before a measurement. A move is complete 0.4 to 0.45~ms after the command, which fixes the latency
+of the re-centering loop at four or five pattern cycles of 100~\textmu s, during which a molecule
+diffusing at the rate of EGFR moves most of a 30~nm pattern.
 \FloatBarrier
 
 \section{Conclusion}
