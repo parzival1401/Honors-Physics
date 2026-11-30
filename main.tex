@@ -1002,14 +1002,23 @@ moves, the division of labor used in MINFLUX on a standard microscope stand
 \cite{schmidtMINFLUXNanometerscale3D2021}.
 
 Measured against the requirements of Section~\ref{sec:goals}, the picture is mixed. The EOD
-calibration carries systematic uncertainties of a few percent, from the amplifier monitor, the
-pixel pitch and the departure from linearity, against the one percent asked for. EOD35 holds its
-position as well as the laser allows, and an excursion during the run on EOD34 remains
-unexplained. An EOD step, as the detector sees it, is complete within the dwell but not within a
-small fraction of it. The depth of the null is bounded only by the camera, at a few percent of the
-ring peak. And the galvanometer move is longer than the
-time a receptor takes to wander half the pattern. Whether the remaining errors amount to a fraction
-of a nanometer at the sample depends on the scale there, which this bench does not reach.
+calibration carries systematic uncertainties of a few percent against the one percent asked for;
+an EOD step, as the detector sees it, is complete within the dwell but not within a small fraction
+of it; the depth of the null is bounded only by the camera; and the galvanometer move is longer than
+the time a receptor takes to wander half the pattern. Whether the remaining errors amount to a
+fraction of a nanometer at the sample depends on the scale there, which this bench does not reach.
+
+Several measurements would close these gaps. The detector's own step response, measured with a
+fast intensity edge, would show how much of the EOD response belongs to the EODs. Repeating the
+holds on EOD34 in random order would assign its excursion. The null should be measured with a
+detector that can resolve it, a camera of higher bit depth with averaged exposures or a photodiode
+behind a pinhole, and the donut recorded with both EODs driven together across the two-dimensional
+pattern, which the third goal names and which has not yet been tested. The distance from the last
+lens to the camera and the beam size at the vortex plate should be measured, so that the donut's
+size and motion can be referred to a known focus; the plate centered finely, with the ring's
+one-sided component as the error signal; and the rotation of EOD35 removed in its mount or carried
+into a two-axis calibration. Beyond the bench, the null has to be verified at the high numerical
+aperture of the objective, where the handedness of the circular polarization decides it.
 
 The operating parameters established here are collected in Tables~\ref{tab:eod-parameters}
 and~\ref{tab:galvo-parameters}. Every scale in them is referred to the bench, at the EOD or the
@@ -1030,18 +1039,15 @@ characterization to the tracking measurement itself.
         Drive range & $\pm10$~V command, $\pm200$~V & $\pm10$~V command, $\pm200$~V \\
         Delay after amplifier output & 0.42 to 0.53~\textmu s & 0.42 to 0.53~\textmu s \\
         Fraction of step at 5~\textmu s & about 0.80 & about 0.92 \\
-        Fraction of step at 10~\textmu s & about 0.96 & about 0.99 \\
         Settled & by 25~\textmu s & by 25~\textmu s \\
         Hold stability & one 0.05~mrad excursion during the run, unassigned & about 0.001~mrad \\
-        Lateral working range & 1.3 to 1.6~mm & 1.3 to 1.9~mm \\
         Donut motion at the camera, null (ring) & 4.25 (4.82)~\textmu m/V & 4.26 (4.47)~\textmu m/V \\
         \hline
     \end{tabular}
     \caption{Operating parameters of the electro-optic deflectors (Sections~\ref{sec:eod}
     and~\ref{sec:donut}). Sensitivities are referred to the center of the crystal and carry
     systematic uncertainties of a few percent. The step-response figures are those of the EOD and
-    the quadrant detector together, an upper bound on the response of the EOD. The lateral working
-    range depends on the correlation threshold, here 0.97 to 0.95. Donut motion is per volt of
+    the quadrant detector together, an upper bound on the response of the EOD. Donut motion is per volt of
     command, at the camera of the donut bench.}
     \label{tab:eod-parameters}
 \end{table}
