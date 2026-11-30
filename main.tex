@@ -521,19 +521,8 @@ depends on how much of the slow stage belongs to the detector rather than to the
     \label{fig:eod-delay}
 \end{figure}
 
-\FloatBarrier % keep the results figures out of the conclusion
+\FloatBarrier % keep the results figures in this chapter
 
-\subsection{Conclusion}
-
-The EODs meet their quoted sensitivity, 3.15 and 3.31~mrad/kV, only with the input polarized
-perpendicular to the deflection axis; the wrong polarization costs a factor of about 3.6, close to
-the ratio of the crystal's two electro-optic coefficients. The response is linear to about
-3 percent of full scale and the two channels differ by 5 percent, so each needs its own
-calibration, with the half-wave plate setting and a lever arm referred to the crystal center
-recorded as part of it. The beam keeps its shape within a lateral working range of about 1.5~mm,
-and a held deflection of EOD35 is as stable as the laser. Deflector and detector together settle
-within the 25~\textmu s dwell of a pattern position, an upper bound on the response of the EODs
-that a measurement of the detector's own step response would sharpen.
 \chapter{Donut beam}
 \label{sec:donut}
 \section{Physical concept}
@@ -763,19 +752,8 @@ plate are measured, the displacements cannot be converted to deflection angles.
     \label{fig:donut-sweep}
 \end{figure}
 
-\FloatBarrier % keep the donut figures out of the conclusion
+\FloatBarrier % keep the donut figures in this chapter
 
-\subsection{Conclusion}
-
-The vortex plate forms a donut on this bench, a closed ring around a center that fits a vortex far
-better than a Gaussian. Its center is dark to within a few percent of the ring, $5\pm2$ percent in
-the best-aligned run, but that is the floor of the 8-bit camera, so the quantity MINFLUX depends on
-most has been bounded rather than measured. The ring is uneven in a way that depends on the
-alignment, with the one-sided distortion of a decentered plate. Under deflection the donut remains a
-donut but does not move rigidly: its null moves 5 to 12 percent less per volt than its ring, and the
-ring's asymmetry grows linearly with drive, so the calibration must follow the null. The deflection
-axis of EOD35 is rotated $14^\circ$ from that of EOD34, so the scan axes are not orthogonal, and
-the absolute scale at the camera disagrees with the recorded lens train and has yet to be measured.
 \chapter{Galvanometer scanners}
 \label{sec:galvo}
 \section{Physical concept}
@@ -988,20 +966,6 @@ offset, the same at every rate, not as a phase fitted at each frequency.
 \end{figure}
 
 \FloatBarrier
-\subsection{Conclusion}
-
-The galvanometer pair is well calibrated and repeatable; its speed is the limit. The two axes do
-not share a scale factor, $2.03^\circ$ per volt in $x$ against $1.44^\circ$ in $y$, smaller by
-$\cos 45^\circ$ because G2 tips the beam out of the plane in which it folds it, and the sideways
-bow of the $y$ scan confirms that geometry. The measured values, not the nominal one, must be
-written into the control software, measured again whenever the scanners are remounted, and
-calibrated in two dimensions, since the scan directions are $7.6^\circ$ from perpendicular.
-Positioning is repeatable to a few microradians, after a move and after a power cycle, and the slow
-walks seen are consistent with thermal drift, so the scanners should be left powered and warm
-before a measurement. A move is complete 0.4 to 0.45~ms after the command, which fixes the latency
-of the re-centering loop at four or five pattern cycles of 100~\textmu s, during which a molecule
-diffusing at the rate of EGFR moves most of a 30~nm pattern.
-\FloatBarrier
 
 \chapter{Conclusion}
 \label{sec:conclusion}
@@ -1013,8 +977,11 @@ needs. Taken goal by goal, the results are as follows.
 The first goal, characterizing the EODs, is met. Both deflect by 3.15 and 3.31~mrad/kV, meeting
 the vendor's minimum, once the input polarization is set perpendicular to the deflection axis,
 which makes the half-wave plate part of the calibration rather than an alignment detail; the
-response is linear to about 3 percent of full scale across $\pm200$~V. The two channels differ by
-5 percent, so each needs its own calibration. Held at a fixed drive, EOD35 adds no measurable
+response is linear to about 3 percent of full scale across $\pm200$~V. The wrong polarization
+costs a factor of about 3.6, close to the ratio of the crystal's two electro-optic coefficients.
+The two channels differ by 5 percent, so each needs its own calibration, with the half-wave plate
+setting and a lever arm referred to the crystal center recorded as part of it. The beam keeps its
+shape within a lateral working range of about 1.5~mm. Held at a fixed drive, EOD35 adds no measurable
 wander to that of the laser; during the run on EOD34 the beam made one slow excursion of about
 0.05~mrad that cannot yet be assigned to the unit, to a voltage or to the bench. Seen through the
 quadrant detector, the beam begins to move half a microsecond after the drive, arrives in two
@@ -1030,7 +997,9 @@ too slow to switch the pattern, so that task falls to the instrument's FPGA path
 step-response measurements already describe from the amplifier onward.
 
 The third goal, the donut under deflection, is met in part. The charge-one vortex plate forms a
-donut that remains a donut under the full deflection of either axis but does not move rigidly:
+donut, a closed ring around a center that fits a vortex far better than a Gaussian. The ring is
+uneven in a way that depends on the alignment, with the one-sided distortion of a decentered plate.
+The donut remains a donut under the full deflection of either axis but does not move rigidly:
 its null moves 5 to 12 percent less per volt than its ring, and the ring's one-sided asymmetry
 grows linearly with drive, so the calibration must follow the null rather than the ring. Two parts
 of the goal remain open. The depth of the null is measured only to the camera's floor, $5\pm2\%$ of
@@ -1039,8 +1008,15 @@ two-axis pattern itself. The same measurement found the two deflection axes $14^
 perpendicular, which the calibration must carry.
 
 The galvanometers, added to the original plan, re-center the pattern with a well-determined scale,
-$2.03^\circ$ and $1.44^\circ$ per volt, and return to within a few microradians. Their move,
-complete 0.4 to 0.45~ms after the command, is longer than the 0.2~ms in which a diffusing receptor
+$2.03^\circ$ per volt in $x$ and $1.44^\circ$ in $y$. The second is smaller by $\cos 45^\circ$
+because G2 tips the beam out of the plane in which it folds it, and the sideways bow of the $y$
+scan confirms that geometry. The measured values, not the nominal one, must therefore be written
+into the control software, measured again whenever the scanners are remounted, and calibrated in
+two dimensions, since the scan directions are $7.6^\circ$ from perpendicular. Positioning is
+repeatable to a few microradians, after a move and after a power cycle, and the slow walks seen are
+consistent with thermal drift, so the scanners should be left powered and warm before a
+measurement. Their move, complete 0.4 to 0.45~ms after the command, four or five pattern cycles of
+100~\textmu s, is longer than the 0.2~ms in which a diffusing receptor
 wanders half the pattern. Small corrections may therefore be better made by offsetting the pattern
 with the EODs, if their range at the sample allows, and the galvanometers kept for the larger
 moves, the division of labor used in MINFLUX on a standard microscope stand
