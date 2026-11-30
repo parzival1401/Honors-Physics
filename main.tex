@@ -536,164 +536,94 @@ focal plane of a lens. What forms there is not a single Laguerre--Gaussian mode.
 given a vortex phase is a superposition of charge-one modes with several radial orders, a
 hypergeometric-Gaussian beam \cite{karimiHypergeometricGaussianModes2007}, which shares the zero on
 the axis and the quadratic rise around it but carries stronger outer wings than
-Equation~\ref{eq:lg-intensity} predicts, falling as a power law of the radius rather than as a
-Gaussian. A fit to the single mode is therefore expected to describe
-the core and the ring better than the tails, and that is how it is used below.
+Equation~\ref{eq:lg-intensity} predicts. A fit to the single mode is therefore expected to describe
+the core and the ring better than the tails.
 
 Two properties of the plate set limits on the null. The plate is cut for 633~nm and is used here
 at 642~nm, so its phase step falls short of a full turn by about one and a half percent. A winding
 of $\alpha$ turns, with $\alpha$ not an integer, is a mixture of integer charges in which charge $m$
 carries the fraction $\mathrm{sinc}^2[\pi(\alpha-m)]$ of the power. For $\alpha \approx 0.986$ the
-uncharged part, which is bright on the axis, carries about $2\times10^{-4}$ of the power, which on
-the axis amounts to about $6\times10^{-4}$ of the ring peak, enough to lift the floor of the null
-slightly but far below what the camera used here can resolve. The second
-is centering. Moving the plate off the beam axis does not remove the zero, which the topology
-guarantees, but displaces it from the center of the beam and makes the ring brighter on one side
-than the other; an uneven ring is the signature of a decentered plate.
+uncharged part, which is bright on the axis, amounts on the axis to about $6\times10^{-4}$ of the
+ring peak, enough to lift the floor of the null slightly but far below what the camera used here
+can resolve. The second is centering. Moving the plate off the beam axis does not remove the zero,
+which the topology guarantees, but displaces it from the center of the beam and makes the ring
+brighter on one side than the other; an uneven ring is the signature of a decentered plate.
 
 Polarization adds one more condition, but only at high numerical aperture. When the beam is
 focused tightly by a microscope objective, part of the field turns to point along the axis, and that
 component can fill the zero unless the beam is circularly polarized with the same handedness as
 the twist of its phase \cite{lopezOptimizationCharacterizationToroidal2023}. This is why a
 quarter-wave plate sets the beam to circular polarization before it is focused, both on the bench
-below and in the instrument \cite{becerraQuantifyingProteinInteractions2024}; since the vortex
-plate imposes the same phase on any polarization, the waveplate may stand on either side of it.
-The bench measurements
-focus the donut with a single lens of low numerical aperture, where the field remains transverse
-and the polarization should not affect the null, so they test the vortex itself; the handedness
-condition has to be verified at the focus of the objective.
+below and in the instrument \cite{becerraQuantifyingProteinInteractions2024}. The bench focuses the
+donut with a single lens of low numerical aperture, where the field remains transverse and the
+polarization should not affect the null, so it tests the vortex itself; the handedness condition
+has to be verified at the focus of the objective.
 
 \subsection{Characterization}
 
-\subsubsection{Motivation}
+Because every MINFLUX position is referred to the zero, three properties of the donut decide
+whether it can serve: how dark the center is relative to the ring, since light at the zero cannot
+be told apart from a molecule sitting off it; how symmetric the ring is, since an uneven ring
+shifts the effective center of the pattern; and whether both survive being moved by the EODs.
 
-Every MINFLUX position is referred to the zero of the excitation pattern, so, as the Introduction
-set out, a distorted or shallow zero biases the measurement rather than merely adding noise, and
-that bias does not average away with more photons \cite{stallingaAbsorptionDipoleEffects2026}.
-Three properties of the donut therefore decide whether it can serve. The first is how dark the
-center is relative to the ring: light at the zero cannot be told apart from a molecule sitting off
-it. The second is how symmetric the ring is around the zero, since an uneven ring shifts the
-effective center of the pattern. The third is whether both survive being moved. The pattern is
-stepped between its positions by the EODs characterized in Section~\ref{sec:eod}, and a null
-that degrades with deflection would make the localization bias depend on the position in the
-pattern. The measurements below address each property in turn.
+\subsubsection{Setup and methods}
 
-\subsubsection{Setup}
-
-The donut is formed on the relayed EOD bench of Section~\ref{sec:eod}, extended by a lens
-train and the vortex plate, Figure~\ref{fig:donut-setup-creation}. The 642~nm source is folded by
-two mirrors into EOD34, whose deflection plane lenses L1 and L2 relay onto EOD35, with a half-wave
-plate between them setting the input polarization of the second crystal. Every lens has a focal
-length of 100~mm except L5, of 13.5~mm. Two further relays follow EOD35, each a pair of lenses
-separated by the sum of their focal lengths: L3 and L4 image the deflection plane of EOD35 at unit
-magnification onto an intermediate plane one focal length beyond L4, and L5 and L6 image that plane
-in turn onto a plane one focal length beyond L6, conjugate to both EODs. In the naming of the
-stations of Section~\ref{sec:eod}, L1 and L2 form the first relay, L3 and L4 the second, and L5 and
-L6 the beam expander. Its magnification of $100/13.5\approx7.4$ should take the beam of about
-1~mm that passes the EODs to about 7~mm, inside the 5 to 10~mm window recommended for the
-plate, and reduce every deflection angle by the same factor. The beam size at the plate was not
-measured with this bench in place; station P6 of Section~\ref{sec:eod}, at the output of the same
-expander nine days earlier, gave about 3.7~mm at half maximum, about 6.3~mm at $1/e^2$, from a dim
-frame. The vortex phase plate, a Vortex Photonics \texttt{V-633-10-1} of charge one, sits in
-that conjugate plane. A deflection therefore tilts the beam as it crosses the plate without moving
-it across the plate's center, which is the arrangement the instrument uses to steer the donut
-without degrading it. Mirror M3 then folds the beam through a quarter-wave plate, which sets it to
-circular polarization, and into lens L7. The camera lies at the focal plane of L7, where the dark
-core is fully formed,
-and because a lens maps angle to position in its focal plane, a deflection appears as a
-displacement of the donut on the sensor, recorded directly with 5.2~\textmu m pixels.
-
-Three measurements were made in a single session. The first records the donut at rest, both
-EODs at 0~V, as single frames: a characterization frame and a second frame taken after the
-alignment had been adjusted to darken the center. The second compares the donut with and without a
-polarizer ahead of the quarter-wave plate, and then with the waveplates set for the darkest center.
-The third sweeps each EOD in turn across its full range while the donut is recorded, to test
-whether the null survives deflection. A control frame is taken with both EODs at 0~V, and then
-EOD34 is swept from $+10$ to $-10$~V of command voltage, the full $\pm200$~V at the amplifier, in
-200 steps of about 0.1~V and roughly half a second each, with EOD35 held at 0~V; EOD35 is then
-swept the same way with EOD34 held at 0~V.
+The donut is formed on the relayed EOD bench of Section~\ref{sec:eod}, extended by a lens train and
+the vortex plate, Figure~\ref{fig:donut-setup-creation}. Lenses L1 and L2 relay EOD34 onto EOD35,
+L3 and L4 relay EOD35 onto an intermediate plane, and L5 and L6, a beam expander of
+$100/13.5\approx7.4$, image that plane onto a plane conjugate to both EODs. The vortex phase plate,
+a Vortex Photonics \texttt{V-633-10-1} of charge one, sits in that conjugate plane, so a deflection
+tilts the beam as it crosses the plate without moving it across the plate's center, which is the
+arrangement the instrument uses to steer the donut without degrading it. Mirror M3 then folds the
+beam through a quarter-wave plate, which sets it to circular polarization, into lens L7, and the
+camera lies at its focal plane, where the dark core is fully formed. A lens maps angle to position
+in its focal plane, so a deflection appears as a displacement of the donut on the sensor.
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{donut-setup-creation}
-    \caption{Donut-forming bench, built on the relayed EOD pair.
-    Lenses L1 and L2 image EOD34 onto EOD35, and a half-wave plate (HWP) ahead of EOD35 sets
-    the polarization that crystal requires. The relays L3--L4 and L5--L6 image the EODs onto
-    the vortex phase plate, one focal length beyond L6; mirror M3 folds the beam through a
-    quarter-wave plate (QWP), which sets circular polarization, into L7, and the camera lies at the
-    focal plane of L7, where the donut forms. Spacings are marked beneath the rail in
+    \caption{Donut-forming bench. Lenses L1 and L2 image EOD34 onto EOD35, and a half-wave plate
+    (HWP) ahead of EOD35 sets the polarization that crystal requires. The relays L3--L4 and L5--L6
+    image the EODs onto the vortex phase plate, one focal length beyond L6; mirror M3 folds the beam
+    through a quarter-wave plate (QWP), which sets circular polarization, into L7, and the camera
+    lies at the focal plane of L7, where the donut forms. Spacings are marked beneath the rail in
     focal lengths.}
     \label{fig:donut-setup-creation}
 \end{figure}
 
-\subsubsection{Methods}
+The donut was recorded at rest, with both EODs at 0~V, in five runs as the alignment and the
+polarization optics were adjusted. It was then recorded while each EOD in turn was swept from
+$+10$ to $-10$~V of command in 200 steps, with the other held at 0~V, after a control frame with
+both at 0~V. Every frame is taken in 8-bit monochrome with a 10~ms exposure, so intensities are in
+camera units from 0 to 255.
 
-Every frame is recorded by a Thorlabs DCx camera in 8-bit monochrome mode with a 10~ms exposure, so
-intensities are in camera units (ADU) from 0 to 255; the gain that converts them to photons is not
-known. Each frame is reduced to a small set of numbers describing the donut. The background is the
-mean level in an annulus five to eight ring radii from the center, well clear of the beam.
-
-The shape of the donut is compared with Equation~\ref{eq:lg-intensity} by a two-dimensional
-least-squares fit over a square of $81\times81$ pixels around the beam, with the center, the
-amplitude, the waist $w$ and a constant background all free. The fit is made for charge one, for
-charge two, and for a Gaussian, on the same pixels, and the goodness of fit $R^2$ of each is
-reported; a donut that fits a Gaussian better than a vortex has failed to form. The fitted center
-also serves as the center of the ring for every quantity below. From the azimuthally averaged radial
-profile about that center, in one-pixel bins, come two model-free sizes: the radius of peak
-intensity and the outer radius at which the intensity falls to $1/e^2$ of that peak. The matching
-inner radius lies within a few pixels of the null, where it cannot be resolved, and is not used.
-
-The depth of the null is reported as the extinction ratio, the background-subtracted intensity at
-the null divided by that at the ring peak; lower is better. The ring is often brighter on one side,
-which moves its darkest point away from the ring center, so the null is located as the darkest
-$3\times3$-pixel spot within half a ring radius of the center and its intensity taken as the mean of
-the nine pixels there. The ring peak is the maximum of the background-subtracted azimuthal average.
-Treating each unit as a count gives the uncertainty of the null. Where the net null is less than
-twice its uncertainty it is not resolved, and the result is reported as an upper bound, the larger
-of the net null plus twice its uncertainty and one unit, divided by the ring peak. Two floors frame
-these numbers. One unit divided by the ring peak, between 0.02 and 0.08 here, is the smallest
-extinction ratio the camera can register. And because a nine-pixel window has finite size, even a
-perfect charge-one ring sampled this way would read about 0.013.
-
-The symmetry of the ring is measured on a circle at the radius of peak intensity, sampling the
-intensity around the full turn. The spread of that azimuthal profile, as a coefficient of variation,
-measures how uneven the ring is, and its Fourier components separate the causes. Writing the profile
-as $I(\theta)\approx I_0\left[1+\sum_k m_k\cos(k\theta-\theta_k)\right]$, the first component,
-$m_1$, describes a ring brighter on one side, the signature of a decentered plate or a tilted beam;
-the second, $m_2$, an elliptical ring, as from astigmatism; and the fourth, $m_4$, a fourfold
-distortion.
-
-For the deflection sweep, the center of every frame is located by the same fit and its displacement
-taken relative to the control frame, and straight lines are fitted to the displacement against
-command voltage along both camera axes. The extinction ratio is recomputed for every frame. The
-shape of each frame is compared with the control by the normalized cross-correlation of a
-101-pixel square cropped about each frame's own center, which is unity for an identical pattern;
-because each crop follows its donut, this measures a change of shape rather than the displacement.
-The first frame of the EOD34 sweep, recorded at $+10$~V before the beam had moved, is, like the
-first frames of the deflection sweeps of Section~\ref{sec:eod}, a frame taken before the new
-voltage took effect, and is excluded; the first
-frame of the EOD35 sweep agrees with those that follow it and is kept.
+Each frame is fitted by Equation~\ref{eq:lg-intensity} for charge one and charge two, and by a
+Gaussian, on the same $81\times81$ pixels; a donut that fits a Gaussian better than a vortex has
+failed to form. The fitted center serves as the center of the ring. The depth of the null is
+reported as the extinction ratio, the background-subtracted intensity at the null divided by that
+at the ring peak, with the null taken as the darkest $3\times3$-pixel spot within half a ring radius
+of the center; where the null is not resolved from the background, an upper bound is given. One
+camera unit divided by the ring peak, between 0.02 and 0.08 here, is the smallest extinction ratio
+the camera can register. The symmetry of the ring is measured around a circle at the radius of peak
+intensity, by the coefficient of variation of the intensity there and by its Fourier components,
+$I(\theta)\approx I_0\left[1+\sum_k m_k\cos(k\theta-\theta_k)\right]$, in which $m_1$ describes a
+ring brighter on one side, the signature of a decentered plate. During the sweeps, the
+displacement of the fitted center is fitted against command voltage along both camera axes, and
+the shape is compared with the control by the normalized cross-correlation of a crop about each
+frame's own center, which is unity for an identical pattern and insensitive to the displacement.
 
 \subsubsection{Results}
 
 \paragraph{The donut at rest.}
-A donut forms. Figure~\ref{fig:donut-static} shows the cleanest run, taken with the polarizer in
-place and the waveplates set for the darkest center: a closed ring around a dark core, with a
-fitted ring radius of 86~\textmu m at the camera (the measured radial profile peaks at
-91~\textmu m) and an outer $1/e^2$ radius of
-190~\textmu m. The charge-one fit reaches $R^2 = 0.89$ against 0.61 for the Gaussian, and its
-residuals, Figure~\ref{fig:donut-static-residual}, stay within about 2.5 units across the profile
-where the Gaussian misses the core by twenty. Across the five runs, Table~\ref{tab:donut-runs}, a
-vortex fits better than a Gaussian in four. The exception is the run without the polarizer, whose
-ring is so lopsided that no centered, symmetric profile describes it well.
-
-The radial profile cannot by itself confirm the charge. The charge-one and charge-two fits agree to
-within 0.03 in $R^2$ in every run, and in the cleanest one the charge-two curve follows the peak of
-the ring slightly more closely, Figure~\ref{fig:donut-static-radial}. That is the expected outcome
-rather than a contradiction. The ring is only about sixteen pixels in radius, it sits on a broad
-halo, and the focused beam is a mixture of radial orders rather than the single mode of
-Equation~\ref{eq:lg-intensity} \cite{karimiHypergeometricGaussianModes2007}, so the shape of the
-ring alone does not separate the two models. The charge is that of the plate, one.
+A donut forms. Figure~\ref{fig:donut-static} shows the cleanest run, taken with the waveplates set
+for the darkest center: a closed ring around a dark core, with a fitted ring radius of
+86~\textmu m at the camera and an outer $1/e^2$ radius of 190~\textmu m. The charge-one fit reaches
+$R^2 = 0.89$ against 0.61 for the Gaussian, and across the five runs a vortex fits better than a
+Gaussian in four, the exception being a run whose ring is so lopsided that no centered, symmetric
+profile describes it. The charge-one and charge-two fits agree to within 0.03 in $R^2$ in every
+run: the ring is only about sixteen pixels in radius and the focused beam is a mixture of radial
+orders \cite{karimiHypergeometricGaussianModes2007}, so the shape of the ring alone does not
+separate the two. The charge is that of the plate, one.
 
 \begin{figure}[!htbp]
     \centering
@@ -708,235 +638,85 @@ ring alone does not separate the two models. The charge is that of the plate, on
         \caption{}
         \label{fig:donut-static-radial}
     \end{subfigure}
-
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{donut-static-residual}
-        \caption{}
-        \label{fig:donut-static-residual}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{donut-static-azimuthal}
-        \caption{}
-        \label{fig:donut-static-azimuthal}
-    \end{subfigure}
-    \caption{The donut at rest, from the run with the polarizer in place and the waveplates
-    optimized. (a) Camera frame about the fitted center (cross), with the fitted ring radius dashed
-    and the null used for the extinction ratio circled. (b) Azimuthally averaged radial profile
-    against the charge-one, charge-two and Gaussian fits. (c) Residual of each fit. (d) Intensity
-    around the ring at the radius of peak intensity, with its mean dashed.}
+    \caption{The donut at rest, from the best-aligned run. (a) Camera frame about the fitted center
+    (cross), with the fitted ring radius dashed and the null used for the extinction ratio circled.
+    (b) Azimuthally averaged radial profile against the charge-one, charge-two and Gaussian fits.}
     \label{fig:donut-static}
 \end{figure}
 
-\begin{table}[!htbp]
-    \centering
-    \small
-    \setlength{\tabcolsep}{4pt}
-    \begin{adjustbox}{max width=\linewidth}
-    \begin{tabular}{lccccccc}
-        \hline
-        Run & \multicolumn{3}{c}{$R^2$} & Ring peak & Extinction & CV & $m_1$ \\
-            & $\ell=1$ & $\ell=2$ & Gaussian & (ADU) & ratio & & \\
-        \hline
-        Initial                & 0.80 & 0.79 & 0.61 & 12 & $<0.10$           & 0.17 & 0.18 \\
-        Darkened center        & 0.70 & 0.70 & 0.60 & 42 & $<0.030$          & 0.42 & 0.53 \\
-        No polarizer           & 0.60 & 0.57 & 0.64 & 50 & $<0.030$          & 0.50 & 0.62 \\
-        Polarizer              & 0.64 & 0.63 & 0.61 & 14 & $<0.071$          & 0.52 & 0.68 \\
-        Polarizer, optimized   & 0.89 & 0.90 & 0.61 & 26 & $0.048 \pm 0.018$ & 0.15 & 0.16 \\
-        \hline
-    \end{tabular}
-    \end{adjustbox}
-    \caption{The five donut runs, in the order taken. Fit quality for the
-    charge-one, charge-two and Gaussian models; ring peak in camera units; extinction ratio, as an
-    upper bound where the null is not resolved; and ring symmetry, as the coefficient of variation
-    around the ring and its one-sided component $m_1$. The fitted ring radius lies between 83 and
-    91~\textmu m in every run.}
-    \label{tab:donut-runs}
-\end{table}
-
 How dark the center is cannot be read from these data beyond a bound. In four of the five runs the
-null reads less than one unit above the background, within its uncertainty, and only an upper
-bound can be given, Figure~\ref{fig:donut-runs-er}. The lowest of those bounds, 0.03, comes from
-the two most lopsided runs, with a variation around the ring of 0.42 and 0.50, where the darkest
-spot lies well away from the ring center. The fifth, the
-optimized run, resolves a null at $0.048\pm0.018$, but that lies barely above the 0.039 that a single
-unit represents at its ring peak, and by the rule applied to the others its upper bound is 0.084.
-During the deflection sweeps, at the same alignment, the bound for each frame runs from 0.046 to
-0.092. The method also biases the estimate low, because the null is taken as the darkest of about
-two hundred candidate spots: in the optimized frame the spot at the fitted center reads 0.065,
-against 0.048 at the spot selected. The limit is the camera, not the donut. With 8-bit values and a ring
-peak of only 12 to 50 units at a 10~ms exposure, one unit of signal at the center is already two to
-eight percent of the ring, and the floor of about $6\times10^{-4}$ of the ring peak set by the
-design-wavelength mismatch lies nearly two orders of magnitude below anything this measurement can
-see. What the data establish is that the central intensity is a few percent of the ring peak:
-$5\pm2$ percent in the best-aligned run, with an upper bound of about 8 percent, and bounds of
-3 percent only in two poorly centered runs.
+null reads less than one unit above the background, and only an upper bound can be given. The
+best-aligned run resolves a null at $0.048\pm0.018$ of the ring peak, but that lies barely above
+the 0.039 that a single unit represents at its ring peak. The limit is the camera, not the donut:
+with a ring peak of only 12 to 50 units, one unit at the center is already two to eight percent of
+the ring, nearly two orders of magnitude above the floor set by the design-wavelength mismatch.
+What the data establish is that the central intensity is a few percent of the ring peak, $5\pm2$
+percent in the best-aligned run, with an upper bound of about 8 percent.
 
-The symmetry of the ring is where the runs differ most, Figure~\ref{fig:donut-runs-cv}. The
-coefficient of variation around the ring runs from 0.15 to 0.52, and in every run the largest
-Fourier component is the first, a ring brighter on one side; the elliptical component is usually
-next, and the fourfold one stays small, between 0.03 and 0.08. A one-sided ring is the signature of a plate
-that is not centered on the beam, and the position of the null agrees: it lies 9 to 41~\textmu m
-from the center of the ring, displaced from it as a decentered vortex is. The optimized run is the
-most even, with a variation of 0.15 and the null within 9~\textmu m of the ring center, so the
-alignment can bring the ring close to symmetric. The runs with and without the polarizer, taken
-seconds apart, are equally lopsided, at 0.50 and 0.52; inserting the polarizer reduced the ring
-peak by a factor of about three and a half but did not change the shape. Since the image at this
-low numerical aperture should not depend on polarization, the improvement in the optimized run,
-taken half an hour later, is more likely due to the alignment adjusted in between than to the
-polarization itself. Single frames cannot separate the two.
-
-\begin{figure}[!htbp]
-    \centering
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{donut-runs-er}
-        \caption{}
-        \label{fig:donut-runs-er}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{donut-runs-cv}
-        \caption{}
-        \label{fig:donut-runs-cv}
-    \end{subfigure}
-    \caption{The five runs of Table~\ref{tab:donut-runs} compared. (a) Extinction ratio: measured
-    with $\pm1\sigma$ where the null is resolved, a triangle marking the upper bound where it is
-    not, and a bar at the one-unit floor of each run. (b) Coefficient of variation of the intensity
-    around the ring.}
-    \label{fig:donut-runs}
-\end{figure}
-
-\paragraph{A first deflection test.}
-A first sweep was recorded before the donut was optimized. Each EOD was stepped across its full
-$\pm10$~V of command in 200 steps, the other held at 0~V, and every frame was compared with a
-control frame taken through the same optics with no voltage applied. The donut followed the
-deflection and remained a donut, Figure~\ref{fig:donut-prelim}, but these data are not conclusive
-about how its shape changes with deflection. The donut was then optimized, and the improvement that
-brought is seen in the sweep described next.
-
-\begin{figure}[!htbp]
-    \centering
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{donut-prelim-eod34-m10v}
-        \caption{}
-        \label{fig:donut-prelim-m10v}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{donut-prelim-eod34-p10v}
-        \caption{}
-        \label{fig:donut-prelim-p10v}
-    \end{subfigure}
-    \caption{The donut in the first deflection sweep, before optimization, with EOD34 at
-    (a) $-10$~V and (b) $+10$~V of command and EOD35 at 0~V. Both frames are cropped about the
-    same point, the center of the undeflected control frame (cross), and share one color scale.}
-    \label{fig:donut-prelim}
-\end{figure}
+The symmetry of the ring is where the runs differ most. The coefficient of variation around the
+ring runs from 0.15 to 0.52, and in every run its largest Fourier component is $m_1$, a ring
+brighter on one side; the null lies 9 to 41~\textmu m from the center of the ring, displaced as a
+decentered vortex is. The best-aligned run is the most even, with a variation of 0.15 and the null
+within 9~\textmu m of the center, so alignment can bring the ring close to symmetric. Inserting a
+polarizer reduced the ring peak but did not change its shape, as expected at this low numerical
+aperture.
 
 \paragraph{The donut under deflection.}
-The donut follows the EODs linearly and remains a donut, but it does not move rigidly: the
-position of its null within the ring, and the evenness of the ring, change with deflection.
-Driving EOD34 moves the fitted ring along the camera $x$ axis at $4.82$~\textmu m/V of command
-voltage, with no measurable motion along $y$, Figure~\ref{fig:donut-sweep-disp-eod34}; across the
-full $\pm10$~V, the $\pm200$~V of the amplifier, it travels about $\pm48$~\textmu m, a little over
-half the ring radius. The null does not move as far. Located frame by frame as for the static
-runs, it moves at $4.25\pm0.03$~\textmu m/V along the same axis, 12 percent less than the ring, so
-that at either end of the range it lags the ring center by about 6~\textmu m, seven percent of the
-ring radius. For EOD35 the null moves at $4.26\pm0.04$~\textmu m/V against the ring's 4.47,
-5 percent less, and lags by about 2~\textmu m at the ends. The null is located to a whole pixel, so
-its position against voltage is a staircase of 5.2~\textmu m steps and its slope is less precise
-than the ring's, but the difference is many times its error. For MINFLUX it is the null that
-locates the emitter, so its scale factor, not the ring's, is the one the calibration must carry.
+The donut follows the EODs linearly and remains a donut, but it does not move rigidly,
+Figure~\ref{fig:donut-sweep}. Driving EOD34 moves the fitted ring along the camera $x$ axis at
+$4.82$~\textmu m/V of command, with no measurable motion along $y$; across the full $\pm10$~V it
+travels about $\pm48$~\textmu m, a little over half the ring radius. The null does not move as
+far. Located frame by frame, it moves at $4.25\pm0.03$~\textmu m/V, 12 percent less than the ring,
+so that at either end of the range it lags the ring center by about 6~\textmu m. For EOD35 the null
+moves at $4.26\pm0.04$~\textmu m/V against the ring's 4.47, 5 percent less. For MINFLUX it is the
+null that locates the emitter, so its scale factor, not the ring's, is the one the calibration must
+carry. The ring's symmetry changes in step: its one-sided component along the deflection axis grows
+linearly with drive, by about 0.009 per volt for EOD34 and 0.007 for EOD35, which is what a beam
+walking across the plate produces, as it would if the plate sat slightly off the plane conjugate to
+the EODs.
 
-The ring's symmetry changes in step. Its one-sided component along the deflection axis, signed
-positive when the bright side faces positive drive, runs from $-0.03$ at $-10$~V through $0.07$
-at 0~V to $0.16$ at $+10$~V for EOD34, about 0.009 per volt, and from $-0.24$ to $-0.11$ across
-the sweep of EOD35, about 0.007 per volt. Over either sweep it changes by about as much as the
-whole of $m_1$ in the best static run. The unsigned $m_1$ of Table~\ref{tab:donut-runs} hardly
-moves for EOD34, from 0.19 to 0.185, because a fixed component across the axis masks the change
-along it. An asymmetry that grows linearly with drive along the deflection axis, with the null
-displaced inside the ring, is what a beam walking across the plate produces, as it would if the
-plate sat slightly off the plane conjugate to the EODs, or what an aberration linear in the
-field angle produces. These data narrow the cause to effects odd in voltage but do not isolate it.
-
-Throughout both sweeps the cross-correlation with the control stays at or above 0.987, with a mean
-of 0.994, Figure~\ref{fig:donut-sweep-ncc}. A correlation near unity understates a change of
-shape, because one minus the correlation is half the squared root-mean-square difference between
-the normalized images: the minimum of 0.987 is an rms difference of about 16 percent of the image,
-against 7 percent for a repeat frame at zero deflection. Part of the variation does not belong to
-the donut. A sawtooth with a period of about 1~V, one whole pixel of displacement, comes from
-cropping each frame at whole pixels about a fractional center, and its amplitude, 0.004 peak to
-peak for EOD34 and 0.007 for EOD35, is comparable to the decline from the center of the range to
-the ends, 0.008 and 0.005. Resampling each crop at its exact fitted center largely removes the
-sawtooth and leaves the decline, so the shape does change with deflection, by an amount near the
-floor of this method. The extinction ratio, Figure~\ref{fig:donut-sweep-er}, stays near the
-one-unit floor, around 0.04, across both sweeps, as it does in the control at $0.035\pm0.016$; for
-EOD35 it rises slightly toward the ends, from a mean of 0.039 within 2~V of zero to 0.047 beyond
-8~V, a change of a fifth of a unit at the null.
+The shape otherwise survives. Throughout both sweeps the cross-correlation with the control stays
+at or above 0.987, with a mean of 0.994, and declines toward the ends of the range by less than
+0.01, near the floor this method can resolve. The extinction ratio stays near the one-unit floor of
+the camera, around 0.04, across both sweeps, as it does in the control.
 
 EOD35 does not steer along the camera axes. Its sweep moves the donut by $4.33$~\textmu m/V along
 $y$ but also by $-1.08$~\textmu m/V along $x$, Figure~\ref{fig:donut-sweep-disp-eod35}: a
-deflection of $4.47$~\textmu m/V directed $14.0^\circ$ away from the $y$ axis. EOD34, with no
-cross-motion, defines the camera axes, so the deflection axis of EOD35 is rotated by
-$14^\circ$ about the beam relative to that of EOD34, and the two scan axes meet at about $76^\circ$
-rather than at a right angle. A pattern computed on the assumption of orthogonal axes would be
-sheared by that amount. Either the second EOD has to be turned in its mount to bring the
-axes square, or the calibration has to carry both components of each EOD's motion rather
-than a single sensitivity per axis. The rotation also bears on the polarization of
-Section~\ref{sec:eod}, since the half-wave plate ahead of EOD35 must align the light to the crystal
-axis as actually mounted. The two ring sensitivities measured here, 4.82 and 4.47~\textmu m/V,
-differ by eight percent, and in the opposite sense from the 5 percent found at the perpendicular
-setting of the polarization measurements; the two null sensitivities, 4.25 and 4.26, agree. Each EOD's response depends on the polarization it receives in
-this particular path, which is a reminder that the calibration belongs to the assembled optics rather
-than to the EOD alone.
+deflection directed $14.0^\circ$ away from the $y$ axis. EOD34, with no cross-motion, defines the
+camera axes, so the two scan axes meet at about $76^\circ$ rather than at a right angle, and a
+pattern computed on the assumption of orthogonal axes would be sheared by that amount. Either the
+second EOD has to be turned in its mount, or the calibration has to carry both components of each
+EOD's motion.
 
 These displacements are left in micrometers at the camera, because the recorded geometry does not
-account for their scale. With the camera at the focal plane of the 100~mm lens L7 and the beam
-expanded 7.4 times ahead of it, an EOD delivering the 3.15~mrad/kV of Section~\ref{sec:eod}
-should move the donut by about 0.85~\textmu m per volt of command; the measured 4.8~\textmu m/V is
-between five and six times that, as if the angle had been reduced by a factor of about 1.3 rather
-than 7.4. The size of the ring disagrees in the same direction. An expanded beam of about
-7~mm focused by a 100~mm lens would form a ring only a few micrometers in radius, under one pixel,
-whereas the fitted ring radius is 86~\textmu m, some twenty times larger. A beam reaching L7 much
-smaller than expected would explain the ring, but the 3.7~mm measured at station P6 argues
-against it unless the bench changed in between; and a camera away from the focal plane would
-enlarge the ring but could not by itself multiply the displacement per volt by five. Neither has
-been checked directly.
-Until the camera distance and the beam size at the plate are measured, these displacements cannot
-be converted to deflection angles, and the ring radius describes the image on the camera rather
-than the donut at a known focus.
+account for their scale: the measured 4.8~\textmu m/V is five to six times what the lens train and
+the EOD sensitivity of Section~\ref{sec:eod} predict, and the ring is some twenty times larger than
+a 7~mm beam focused by a 100~mm lens would form. Until the camera distance and the beam size at the
+plate are measured, the displacements cannot be converted to deflection angles.
 
 \begin{figure}[!htbp]
     \centering
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}{0.32\textwidth}
         \includegraphics[width=\linewidth]{donut-sweep-ncc}
         \caption{}
         \label{fig:donut-sweep-ncc}
     \end{subfigure}
     \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{donut-sweep-er}
-        \caption{}
-        \label{fig:donut-sweep-er}
-    \end{subfigure}
-
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}{0.32\textwidth}
         \includegraphics[width=\linewidth]{donut-sweep-disp-eod34}
         \caption{}
         \label{fig:donut-sweep-disp-eod34}
     \end{subfigure}
     \hfill
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}{0.32\textwidth}
         \includegraphics[width=\linewidth]{donut-sweep-disp-eod35}
         \caption{}
         \label{fig:donut-sweep-disp-eod35}
     \end{subfigure}
-    \caption{The donut as each EOD is swept across $\pm10$~V of command voltage, the other
-    held at 0~V. (a) Normalized cross-correlation with the undeflected control, each frame cropped
-    about its own center so that only a change of shape registers. (b) Extinction ratio: filled where
-    the null is resolved, open for an upper bound, with the one-unit floor dotted. (c, d)
-    Displacement of the donut at the camera while sweeping (c) EOD34 and (d) EOD35, along $x$ and
-    $y$, with straight-line fits.}
+    \caption{The donut as each EOD is swept across $\pm10$~V of command voltage, the other held at
+    0~V. (a) Normalized cross-correlation with the undeflected control, each frame cropped about its
+    own center so that only a change of shape registers. (b, c) Displacement of the donut at the
+    camera while sweeping (b) EOD34 and (c) EOD35, along $x$ and $y$, with straight-line fits.}
     \label{fig:donut-sweep}
 \end{figure}
 
@@ -944,46 +724,15 @@ than the donut at a known focus.
 
 \subsubsection{Conclusion}
 
-The vortex plate forms a donut on this bench: a closed ring with a fitted radius of about
-86~\textmu m at the camera, around a center that fits a vortex far better than a Gaussian. Its center is dark to within a
-few percent of the ring, but this camera cannot say how much darker. With 8-bit values and rings of
-12 to 50 units, the one resolved value, $0.048\pm0.018$ in the best-aligned run, sits on the
-camera's floor, with an upper bound of about 0.08; the lower bounds of 0.03 come from poorly
-centered runs, and taking the darkest spot biases every value low. The quantity MINFLUX depends on most has therefore not yet been measured, only bounded.
-
-The ring is uneven, and the evenness depends on the alignment. Its dominant distortion is a ring
-brighter on one side, with the null displaced from the ring center by up to 41~\textmu m, which is
-what a vortex plate off the beam center produces. The best alignment brings the variation around the
-ring down to fifteen percent and the null to within 9~\textmu m of the center. Polarization, as
-expected at low numerical aperture, did not change the shape in these frames.
-
-The donut remains a donut under deflection, but it does not move rigidly. Across the full drive of
-either EOD the ring moves linearly at 4.82 and 4.47~\textmu m/V, while its null moves at 4.25 and
-4.26~\textmu m/V, 12 and 5 percent less, and the ring's one-sided asymmetry along the deflection
-axis changes linearly with drive, by 0.009 and 0.007 per volt. The correlation with the undeflected
-pattern falls by at most 0.008, near the floor that whole-pixel registration sets, and the null
-stays at the floor of what the camera can resolve. For MINFLUX the scale factor of the null, not of
-the ring, is the calibration to carry. The other finding that needs action is geometric: the
-deflection axis of EOD35 is rotated $14^\circ$ from that of EOD34, so the two scan axes are not
-orthogonal, and either the mount or the calibration has to account for it. The absolute scale of
-these numbers is less secure than their linearity: both the ring size and the displacement per volt
-are many times larger than the recorded lens train predicts, so the geometry between the plate and
-the camera needs to be measured before either is converted to the sample.
-
-Five steps would close the gaps. The donut should be recorded with both EODs driven
-together, across the two-dimensional pattern the instrument will use: every sweep here moved one
-axis with the other held at zero, so the two-axis scanning named in the goals of this work
-(Section~\ref{sec:goals}) has not yet been tested. The distance from L7 to the camera and the beam size at the plate
-should be measured, so that the ring size and the displacements can be referred to a known focus
-and converted to angle. The null should be measured with a detector that can resolve it: a
-higher bit depth and longer or averaged exposures on the camera, or a photodiode behind a pinhole at
-the center of the donut. The plate should be centered finely on the beam, using the one-sided
-component of the ring as the error signal, and its axial position checked against the plane
-conjugate to the EODs, so that deflection cannot move the beam across it. And the rotation of EOD35
-should be removed in its mount or carried into a two-axis calibration. Two questions remain beyond
-the bench altogether: whether the null survives the high numerical aperture of the objective, where
-the handedness of the circular polarization decides it, and how deep it is at the sample.
-
+The vortex plate forms a donut on this bench, a closed ring around a center that fits a vortex far
+better than a Gaussian. Its center is dark to within a few percent of the ring, $5\pm2$ percent in
+the best-aligned run, but that is the floor of the 8-bit camera, so the quantity MINFLUX depends on
+most has been bounded rather than measured. The ring is uneven in a way that depends on the
+alignment, with the one-sided distortion of a decentered plate. Under deflection the donut remains a
+donut but does not move rigidly: its null moves 5 to 12 percent less per volt than its ring, and the
+ring's asymmetry grows linearly with drive, so the calibration must follow the null. The deflection
+axis of EOD35 is rotated $14^\circ$ from that of EOD34, so the scan axes are not orthogonal, and
+the absolute scale at the camera disagrees with the recorded lens train and has yet to be measured.
 \section{Galvanometer scanners}
 \label{sec:galvo}
 \subsection{Physical concept}
