@@ -1,5 +1,5 @@
-\documentclass{article}
-\usepackage[margin=1in]{geometry}
+\documentclass[11pt]{report} % UNM honors thesis layout: chapters, front-matter pages
+\usepackage[margin=0.75in]{geometry}
 \usepackage{graphicx} % Required for inserting images
 \usepackage{tikz} % concept schematic in the EOD physical concept
 \usetikzlibrary{calc}
@@ -24,15 +24,25 @@
 \usepackage{amsmath}
 \usepackage{amstext}
 
-\title{Electro-Optic Deflector and Galvanometer Characterization for High-Speed Beam Scanning in
-MINFLUX Microscopy}
-\author{Fernando Delgado}
-\date{November 2026}
-
 \begin{document}
-\maketitle
 
-\begin{abstract}
+\begin{titlepage}
+    \centering
+    \vspace*{0.25\textheight}
+    {\LARGE Electro-Optic Deflector and Galvanometer Characterization for High-Speed Beam Scanning
+    in MINFLUX Microscopy\par}
+    \vspace{1ex}
+    {\large University of New Mexico Department of Physics and Astronomy\par}
+    \vspace{3ex}
+    % UNM logo: upload it as figures/unm-logo.png and it appears here
+    \IfFileExists{figures/unm-logo.png}{\includegraphics[width=0.3\textwidth]{unm-logo}\par}{}
+    \vspace{8ex}
+    {\large Fernando Delgado\par}
+    \vspace{2ex}
+    {\large November 2026\par}
+\end{titlepage}
+
+\chapter*{Abstract}
 MINFLUX locates a single fluorescent molecule by probing it with the dark center of a donut-shaped
 excitation beam. The beam is stepped between a few positions around the molecule within every
 cycle of about 100~\textmu s and re-centered on the molecule as it moves, so the precision of the
@@ -54,11 +64,23 @@ microradians, and complete a move 0.4 to 0.45~ms after the command. Together the
 the calibration and timing the control system needs, and they identify what remains: the depth of
 the null with a better detector, the donut under two-axis scanning, and the transfer of every
 scale to the sample plane.
-\end{abstract}
 
-\section{Introduction}
+\chapter*{Acknowledgments}
 
-\subsection{MINFLUX concept}
+I am grateful to Professor Keith Lidke for sponsoring this research project, for opening the doors
+of the laboratory to me, and for trusting me with full access and responsibility as a member of the
+lab. That trust made this work possible.
+
+I thank Mahsa Habibi for all the help at the optical table and for assisting with the experiments,
+and Ali Kazemi for helping me get used to optics experiments and for the help with the setups
+and with my many questions. I also thank the other members of the Lidke lab who were involved
+along the way.
+
+\tableofcontents
+
+\chapter{Introduction}
+
+\section{MINFLUX concept}
 \label{sec:minflux}
 
 A single fluorescent molecule seen through a microscope does not appear as a point. Diffraction
@@ -133,7 +155,7 @@ positions are only tens of nanometers apart in the sample, but they must be plac
 because they are the reference against which the molecule is located. In the proposal this task
 belongs to two electro-optic deflectors (EODs), one for each transverse axis, which translate the beam
 ``at MHz speed and high precision''. An EOD has no moving part, so it can
-switch at electronic rates, but its range is small (Section~\ref{sec:eod}). A calibration error in
+switch at electronic rates, but its range is small (Chapter~\ref{sec:eod}). A calibration error in
 it scales or distorts the pattern itself, and so biases every localization in the way described
 above.
 
@@ -149,9 +171,9 @@ microscope stand divides the work the same way, synchronizing electro-optic and 
 steering
 \cite{schmidtMINFLUXNanometerscale3D2021}. The EODs make the measurement and the galvanometer
 keeps it centered on the molecule. The tracking precision depends on how well each is known, which
-is why both are characterized in this work: the EOD pair in Section~\ref{sec:eod} and the
-galvanometer in Section~\ref{sec:galvo}.
-\subsection{Requirements and goals of this work}
+is why both are characterized in this work: the EOD pair in Chapter~\ref{sec:eod} and the
+galvanometer in Chapter~\ref{sec:galvo}.
+\section{Requirements and goals of this work}
 \label{sec:goals}
 
 The worked example of the proposal translates into requirements on each part of the beam-steering
@@ -172,16 +194,16 @@ The proposal for this thesis set three goals against those requirements, all aim
 EODs:
 \begin{enumerate}
     \item to characterize the deflection range and behavior of the EODs, establishing the
-        parameters for precise high-speed scanning (Section~\ref{sec:eod});
+        parameters for precise high-speed scanning (Chapter~\ref{sec:eod});
     \item to implement the hardware control interface, a National Instruments data acquisition card
-        driving the EODs through HVA200 high-voltage amplifiers (Section~\ref{sec:eod},
+        driving the EODs through HVA200 high-voltage amplifiers (Chapter~\ref{sec:eod},
         Setup and methods);
     \item to evaluate how deflection affects the donut, its shape and the integrity of its central
-        null, under two-axis scanning (Section~\ref{sec:donut}).
+        null, under two-axis scanning (Chapter~\ref{sec:donut}).
 \end{enumerate}
 The galvanometer pair was added to that plan, because the re-centering it performs is the other half
 of the steering and is calibrated with the same laser, camera and methods
-(Section~\ref{sec:galvo}). Section~\ref{sec:conclusion} returns to these goals and collects the
+(Chapter~\ref{sec:galvo}). Chapter~\ref{sec:conclusion} returns to these goals and collects the
 operating parameters the measurements establish.
 
 \paragraph{My contribution.} This thesis reports work I carried out in the laboratory of Professor
@@ -192,11 +214,11 @@ lets the data acquisition card drive the EOD amplifiers across their full range,
 why it at first could not. I chose what to measure and how, took all the data, and analyzed it,
 turning camera frames and detector traces into the calibrations, timings and beam-quality figures
 reported here. The outcome is the set of operating parameters the instrument's control system
-needs, collected in Section~\ref{sec:conclusion}, and a clear account of what must still be
+needs, collected in Chapter~\ref{sec:conclusion}, and a clear account of what must still be
 measured before the instrument can track a molecule.
-\section{Electro-optic deflectors}
+\chapter{Electro-optic deflectors}
 \label{sec:eod}
-\subsection{Physical concept}
+\section{Physical concept}
 
 An electro-optic deflector (EOD) steers a laser beam without moving anything. It is a transparent
 crystal with electrodes on its faces; applying a voltage changes the crystal's refractive index,
@@ -318,7 +340,7 @@ angles to that plane; the deflection pivot is at the center of the crystal, at t
 housing. EOD34 is the first in the beam path, steers the $x$ axis, and is driven by amplifier HVA1;
 EOD35 follows it, steers $y$, and is driven by HVA2.
 
-\subsection{Characterization}
+\section{Characterization}
 
 The control system commands the EODs in volts while the experiment is defined in nanometers at the
 sample, and a quoted minimum is not a calibration. It cannot say whether EOD34 and EOD35 match,
@@ -326,7 +348,7 @@ whether the response is linear, how far the sensitivity falls when the polarizat
 prescribed, whether the beam keeps its shape and position, or how quickly it settles after a step.
 The measurements below address each of these.
 
-\subsubsection{Setup and methods}
+\subsection{Setup and methods}
 
 \paragraph{Drive electronics.}
 The two analog outputs of an NI USB-6001 card issue the command voltages for EOD34 and EOD35, and
@@ -339,7 +361,7 @@ voltage follower on a $\pm15$~V supply between each output and its amplifier rem
 and with it the command and the monitor follow the setpoint linearly across the full $\pm10$~V, the
 full $\pm200$~V at the crystal. The command is therefore twenty times smaller than the voltage on
 the crystal: sensitivities below are given per kilovolt on the crystal, and drive settings and the
-donut displacements of Section~\ref{sec:donut} per volt of command, $\pm10$~V full scale. The card
+donut displacements of Chapter~\ref{sec:donut} per volt of command, $\pm10$~V full scale. The card
 updates at most 5000 times per second, so it serves for calibration and slow control; in the
 instrument the fast command comes from the FPGA through a high-speed digital-to-analog converter.
 
@@ -358,7 +380,7 @@ the normalized cross-correlation of each frame with an undeflected control frame
 alike the two images are that equals 1 for identical images. It is measured with each EOD
 translated across the beam on a micrometer stage, with each swept across its drive, and with both
 assembled in the relayed pair shown in Figure~\ref{fig:donut-setup-creation} of
-Section~\ref{sec:donut}, the camera placed at stations along the path. Pointing stability is measured at a 380~mm lever arm,
+Chapter~\ref{sec:donut}, the camera placed at stations along the path. Pointing stability is measured at a 380~mm lever arm,
 with each EOD held at nine command voltages from $-10$ to $+10$~V for 40 frames, about 36~s, each,
 and against a baseline of 673~s with the drive inactive, which measures the laser and bench alone.
 
@@ -377,7 +399,7 @@ delayed two-stage response,
 with a delay $t_0$, a fast stage of share $a$ and time constant $\tau_f$, and a slow stage of time
 constant $\tau_s$.
 
-\subsubsection{Results}
+\subsection{Results}
 
 \paragraph{Deflection sensitivity and polarization.}
 Each EOD steers along a single axis: the beam center moves in $x$ on the camera across the full
@@ -502,7 +524,7 @@ depends on how much of the slow stage belongs to the detector rather than to the
 
 \FloatBarrier % keep the results figures out of the conclusion
 
-\subsubsection{Conclusion}
+\subsection{Conclusion}
 
 The EODs meet their quoted sensitivity, 3.15 and 3.31~mrad/kV, only with the input polarized
 perpendicular to the deflection axis; the wrong polarization costs a factor of about 3.6, close to
@@ -513,9 +535,9 @@ recorded as part of it. The beam keeps its shape within a lateral working range 
 and a held deflection of EOD35 is as stable as the laser. Deflector and detector together settle
 within the 25~\textmu s dwell of a pattern position, an upper bound on the response of the EODs
 that a measurement of the detector's own step response would sharpen.
-\section{Donut beam}
+\chapter{Donut beam}
 \label{sec:donut}
-\subsection{Physical concept}
+\section{Physical concept}
 
 The excitation beam of MINFLUX is a ring of light around a dark center, and the dark center is the
 part that matters: it is the reference point against which every emitter is located. A beam with a
@@ -577,16 +599,16 @@ donut with a single lens of low numerical aperture, where the field remains tran
 polarization should not affect the null, so it tests the vortex itself; the handedness condition
 has to be verified at the focus of the objective.
 
-\subsection{Characterization}
+\section{Characterization}
 
 Because every MINFLUX position is referred to the zero, three properties of the donut decide
 whether it can serve: how dark the center is relative to the ring, since light at the zero cannot
 be told apart from a molecule sitting off it; how symmetric the ring is, since an uneven ring
 shifts the effective center of the pattern; and whether both survive being moved by the EODs.
 
-\subsubsection{Setup and methods}
+\subsection{Setup and methods}
 
-The donut is formed on the relayed EOD bench of Section~\ref{sec:eod}, extended by a lens train and
+The donut is formed on the relayed EOD bench of Chapter~\ref{sec:eod}, extended by a lens train and
 the vortex plate, Figure~\ref{fig:donut-setup-creation}. Lenses L1 and L2 relay EOD34 onto EOD35,
 L3 and L4 relay EOD35 onto an intermediate plane, and L5 and L6, a beam expander that enlarges the
 beam $100/13.5\approx7.4$ times, from about 1~mm to about 7~mm, image that plane onto a plane
@@ -633,7 +655,7 @@ displacement of the fitted center is fitted against command voltage along both c
 the shape is compared with the control by the normalized cross-correlation of a crop about each
 frame's own center, which is unity for an identical pattern and insensitive to the displacement.
 
-\subsubsection{Results}
+\subsection{Results}
 
 \paragraph{The donut at rest.}
 A donut forms. Figure~\ref{fig:donut-static} shows the cleanest run, taken with the waveplates set
@@ -711,7 +733,7 @@ EOD's motion.
 
 These displacements are left in micrometers at the camera, because the recorded geometry does not
 account for their scale: the measured 4.8~\textmu m/V is five to six times what the lens train and
-the EOD sensitivity of Section~\ref{sec:eod} predict, and the ring is some twenty times larger than
+the EOD sensitivity of Chapter~\ref{sec:eod} predict, and the ring is some twenty times larger than
 a 7~mm beam focused by a 100~mm lens would form. Until the camera distance and the beam size at the
 plate are measured, the displacements cannot be converted to deflection angles.
 
@@ -744,7 +766,7 @@ plate are measured, the displacements cannot be converted to deflection angles.
 
 \FloatBarrier % keep the donut figures out of the conclusion
 
-\subsubsection{Conclusion}
+\subsection{Conclusion}
 
 The vortex plate forms a donut on this bench, a closed ring around a center that fits a vortex far
 better than a Gaussian. Its center is dark to within a few percent of the ring, $5\pm2$ percent in
@@ -755,9 +777,9 @@ donut but does not move rigidly: its null moves 5 to 12 percent less per volt th
 ring's asymmetry grows linearly with drive, so the calibration must follow the null. The deflection
 axis of EOD35 is rotated $14^\circ$ from that of EOD34, so the scan axes are not orthogonal, and
 the absolute scale at the camera disagrees with the recorded lens train and has yet to be measured.
-\section{Galvanometer scanners}
+\chapter{Galvanometer scanners}
 \label{sec:galvo}
-\subsection{Physical concept}
+\section{Physical concept}
 
 A galvanometer scanner steers a beam with a mirror that turns. The mirror is bonded to the shaft
 of a small limited-rotation motor: a permanent-magnet rotor sits inside a fixed coil, and current
@@ -777,7 +799,7 @@ limited by the opposite end of the loop. The rotor and mirror have inertia, the 
 finite, and the servo has to bring the mirror to rest at the new angle without overshooting it, so
 a commanded step is followed by a delay before the mirror moves, a rise as it swings, and a
 settling interval as it comes to rest. For mirrors of this size these times are hundreds of
-microseconds, more than ten times as long as the EODs of Section~\ref{sec:eod} take to settle. This
+microseconds, more than ten times as long as the EODs of Chapter~\ref{sec:eod} take to settle. This
 is the trade the instrument is built around: the galvanometer is slow, but it can turn the beam
 through tens of degrees rather than milliradians. That latency matters. At the diffusion
 coefficient of EGFR, about 0.3~\textmu m$^2$/s \cite{becerraQuantifyingProteinInteractions2024},
@@ -812,14 +834,14 @@ the first mirror and the second $f$ from the second mirror with $2f$ between the
 system that images the first mirror onto the second at unit magnification, so both deflections
 pivot about the second mirror, and a further relay can carry that single pivot to the objective.
 
-\subsection{Characterization}
+\section{Characterization}
 
 The galvanometer pair is characterized to answer three questions: how far the beam turns per volt
 on each axis, which the control software needs to re-center the pattern by the amount it intends;
 whether the mirror returns to the same angle when commanded back to the same voltage, and whether
 that angle wanders; and how long a move takes, which sets the latency of the tracking loop.
 
-\subsubsection{Setup and methods}
+\subsection{Setup and methods}
 
 The bench reproduces the scanning stage of the instrument on its own,
 Figure~\ref{fig:galvo-setup}. The 642~nm source is folded by mirrors M1 and M2 onto the first
@@ -859,7 +881,7 @@ while the spot straddles the gap. The spot radius, 0.84~mm, is found by fitting 
 steps of known size, and every response is linearized by the inverse error function before it is
 analyzed.
 
-\subsubsection{Results}
+\subsection{Results}
 
 \paragraph{Angle calibration.}
 Over the range in which the spot stays on the sensor, the beam angle follows the command voltage on
@@ -892,7 +914,7 @@ at $+1$~V; only the $x$ deflection passes through the L1--L2 relay, where it car
 3.5~mm off the lens axis, and the aberration of the relay is the likely cause. Finally, the two
 scan directions meet at $82.4^\circ$ on the sensor rather than at a right angle, so the control
 software should calibrate the two axes together, in two dimensions, as for the rotated EOD axis
-found in Section~\ref{sec:donut}.
+found in Chapter~\ref{sec:donut}.
 
 \begin{figure}[!htbp]
     \centering
@@ -967,7 +989,7 @@ offset, the same at every rate, not as a phase fitted at each frequency.
 \end{figure}
 
 \FloatBarrier
-\subsubsection{Conclusion}
+\subsection{Conclusion}
 
 The galvanometer pair is well calibrated and repeatable; its speed is the limit. The two axes do
 not share a scale factor, $2.03^\circ$ per volt in $x$ against $1.44^\circ$ in $y$, smaller by
@@ -982,7 +1004,7 @@ of the re-centering loop at four or five pattern cycles of 100~\textmu s, during
 diffusing at the rate of EGFR moves most of a 30~nm pattern.
 \FloatBarrier
 
-\section{Conclusion}
+\chapter{Conclusion}
 \label{sec:conclusion}
 
 This work set out to establish whether the beam-steering hardware of a MINFLUX tracking instrument
@@ -1068,7 +1090,7 @@ characterization to the tracking measurement itself.
         Donut motion at the camera, null (ring) & 4.25 (4.82)~\textmu m/V & 4.26 (4.47)~\textmu m/V \\
         \hline
     \end{tabular}
-    \caption{Operating parameters of the electro-optic deflectors (Sections~\ref{sec:eod}
+    \caption{Operating parameters of the electro-optic deflectors (Chapters~\ref{sec:eod}
     and~\ref{sec:donut}). Sensitivities are referred to the center of the crystal and carry
     systematic uncertainties of a few percent. The step-response figures are those of the EOD and
     the quadrant detector together, an upper bound on the response of the EOD. Donut motion is per volt of
@@ -1094,7 +1116,7 @@ characterization to the tracking measurement itself.
         Overshoot & 1.6 to 1.8\% & 0.33 to 0.49\% \\
         \hline
     \end{tabular}
-    \caption{Operating parameters of the galvanometer pair (Section~\ref{sec:galvo}). Angles are
+    \caption{Operating parameters of the galvanometer pair (Chapter~\ref{sec:galvo}). Angles are
     beam angles at the scanner; the two scan directions meet $7.6^\circ$ from perpendicular on the
     camera.}
     \label{tab:galvo-parameters}
@@ -1102,18 +1124,7 @@ characterization to the tracking measurement itself.
 
 \FloatBarrier
 
-\section*{Acknowledgments}
-
-I am grateful to Professor Keith Lidke for sponsoring this research project, for opening the doors
-of the laboratory to me, and for trusting me with full access and responsibility as a member of the
-lab. That trust made this work possible.
-
-I thank Mahsa Habibi for all the help at the optical table and for assisting with the experiments,
-and Ali Kazemi for helping me get used to optics experiments and for the help with the setups
-and with my many questions. I also thank the other members of the Lidke lab who were involved
-along the way.
-
-\section*{AI use}
+\chapter*{AI use}
 
 This work used Claude Code (Anthropic), an AI coding assistant built on the Claude language
 models, in two ways.
@@ -1135,17 +1146,15 @@ I checked everything Claude Code produced, including code, graphs and text, agai
 notes and the cited sources before keeping it. I take full responsibility for the content of this
 thesis and for any errors in it.
 
-\clearpage
 \printbibliography
 \begin{appendices}
-\clearpage
-\section{Equipment}
+\chapter{Equipment}
 \label{app:equipment}
 
 Table~\ref{tab:equipment} lists the hardware used in this work, grouped by function. The camera
 pixel pitch of 5.2~\textmu m is an input to every angle derived from a displacement on the camera,
 and the 1~k$\Omega$ input of the HVA200 is the cause of the drive limit described in
-Section~\ref{sec:eod}.
+Chapter~\ref{sec:eod}.
 
 \begin{table}[!htbp]
     \centering
@@ -1184,8 +1193,7 @@ Section~\ref{sec:eod}.
     \label{tab:equipment}
 \end{table}
 
-\clearpage
-\section{Data and analysis}
+\chapter{Data and analysis}
 \label{app:data}
 
 The raw data of every measurement are stored on the Lidke laboratory's network-attached storage
