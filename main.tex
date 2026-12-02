@@ -18,7 +18,8 @@
 \graphicspath{{figures/}} % cite figures by stable name: \includegraphics{eod-beam-xcorr-ncc}
 \DeclareUnicodeCharacter{2212}{\ensuremath{-}} % Unicode minus in exported bibliography titles
 \PassOptionsToPackage{obeyspaces,spaces}{url} % \path keeps the spaces in the NAS folder names
-\usepackage[style=numeric,sorting=none]{biblatex} % references numbered in order of first citation
+\usepackage[style=numeric,sorting=none,url=false,isbn=false]{biblatex} % references numbered in order of first citation
+\AtEveryBibitem{\clearfield{issn}} % the DOI is the link: drop the URLs, visit dates and ISSNs Zotero adds to only some entries
 \addbibresource{references.bib}
 \usepackage{amsmath}
 \usepackage{amstext}
@@ -195,8 +196,7 @@ EODs:
     \item to characterize the deflection range and behavior of the EODs, establishing the
         parameters for precise high-speed scanning (Chapter~\ref{sec:eod});
     \item to implement the hardware control interface, a National Instruments data acquisition card
-        driving the EODs through HVA200 high-voltage amplifiers (Chapter~\ref{sec:eod},
-        Setup and methods);
+        driving the EODs through HVA200 high-voltage amplifiers (Section~\ref{sec:eod-setup});
     \item to evaluate how deflection affects the donut, its shape and the integrity of its central
         null, under two-axis scanning (Chapter~\ref{sec:donut}).
 \end{enumerate}
@@ -348,6 +348,7 @@ prescribed, whether the beam keeps its shape and position, or how quickly it set
 The measurements below address each of these.
 
 \subsection{Setup and methods}
+\label{sec:eod-setup}
 
 \paragraph{Drive electronics.}
 The two analog outputs of an NI USB-6001 card issue the command voltages for EOD34 and EOD35, and
@@ -706,25 +707,6 @@ linearly with drive, by about 0.009 per volt for EOD34 and 0.007 for EOD35, whic
 walking across the plate produces, as it would if the plate sat slightly off the plane conjugate to
 the EODs.
 
-The shape otherwise survives. Throughout both sweeps the cross-correlation with the control stays
-at or above 0.987, with a mean of 0.994, and declines toward the ends of the range by less than
-0.01, near the floor this method can resolve. The extinction ratio stays near the one-unit floor of
-the camera, around 0.04, across both sweeps, as it does in the control.
-
-EOD35 does not steer along the camera axes. Its sweep moves the donut by $4.33$~\textmu m/V along
-$y$ but also by $-1.08$~\textmu m/V along $x$, Figure~\ref{fig:donut-sweep-disp-eod35}: a
-deflection directed $14.0^\circ$ away from the $y$ axis. EOD34, with no cross-motion, defines the
-camera axes, so the two scan axes meet at about $76^\circ$ rather than at a right angle, and a
-pattern computed on the assumption of orthogonal axes would be sheared by that amount. Either the
-second EOD has to be turned in its mount, or the calibration has to carry both components of each
-EOD's motion.
-
-These displacements are left in micrometers at the camera, because the recorded geometry does not
-account for their scale: the measured 4.8~\textmu m/V is five to six times what the lens train and
-the EOD sensitivity of Chapter~\ref{sec:eod} predict, and the ring is some twenty times larger than
-a 7~mm beam focused by a 100~mm lens would form. Until the camera distance and the beam size at the
-plate are measured, the displacements cannot be converted to deflection angles.
-
 \begin{figure}[!htbp]
     \centering
     \begin{subfigure}{0.32\textwidth}
@@ -751,6 +733,25 @@ plate are measured, the displacements cannot be converted to deflection angles.
     straight-line fits; the motion of EOD35 along $x$ is the $14^\circ$ rotation of its axis.}
     \label{fig:donut-sweep}
 \end{figure}
+
+The shape otherwise survives. Throughout both sweeps the cross-correlation with the control stays
+at or above 0.987, with a mean of 0.994, and declines toward the ends of the range by less than
+0.01, near the floor this method can resolve. The extinction ratio stays near the one-unit floor of
+the camera, around 0.04, across both sweeps, as it does in the control.
+
+EOD35 does not steer along the camera axes. Its sweep moves the donut by $4.33$~\textmu m/V along
+$y$ but also by $-1.08$~\textmu m/V along $x$, Figure~\ref{fig:donut-sweep-disp-eod35}: a
+deflection directed $14.0^\circ$ away from the $y$ axis. EOD34, with no cross-motion, defines the
+camera axes, so the two scan axes meet at about $76^\circ$ rather than at a right angle, and a
+pattern computed on the assumption of orthogonal axes would be sheared by that amount. Either the
+second EOD has to be turned in its mount, or the calibration has to carry both components of each
+EOD's motion.
+
+These displacements are left in micrometers at the camera, because the recorded geometry does not
+account for their scale: the measured 4.8~\textmu m/V is five to six times what the lens train and
+the EOD sensitivity of Chapter~\ref{sec:eod} predict, and the ring is some twenty times larger than
+a 7~mm beam focused by a 100~mm lens would form. Until the camera distance and the beam size at the
+plate are measured, the displacements cannot be converted to deflection angles.
 
 \FloatBarrier % keep the donut figures in this chapter
 
