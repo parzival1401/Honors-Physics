@@ -43,6 +43,7 @@
 \end{titlepage}
 
 \chapter*{Abstract}
+\vspace*{-4ex}
 MINFLUX is a fluorescence microscopy method that locates a single fluorescent molecule to within a
 few nanometers. It excites the molecule with a donut-shaped laser beam, a ring of light around a
 dark center called the null, and places the null in turn at a few known positions around the
@@ -73,14 +74,13 @@ the calibration and timing the control system needs, and they identify what rema
 the null with a better detector, the donut under two-axis scanning, and the transfer of every
 scale to the sample plane, where the molecule sits.
 
-\vspace{1ex}
-\begin{center}
-    \includegraphics[width=0.52\textwidth]{minflux-instrument-path}\par\vspace{0.5ex}
-    \parbox{0.92\textwidth}{\footnotesize Beam path of the instrument. EOD x and EOD y step the
-    pattern, the $2\pi$ phase plate and $\lambda/4$ plate form the donut, and Galvo x and Galvo y
-    re-center it; relay lenses (RL) image each steering element onto the next, and the tube lens
-    (TL1) and objective focus the beam onto the sample.}
-\end{center}
+\par\vspace{1ex}
+{\centering
+    \includegraphics[width=0.58\textwidth]{minflux-instrument-path}\par\vspace{0.5ex}
+    \footnotesize Beam path of the instrument. EOD x and EOD y step the pattern, the $2\pi$ phase
+    plate and $\lambda/4$ plate form the donut, and Galvo x and Galvo y re-center it; relay lenses
+    (RL) image each steering element onto the next, and the tube lens (TL1) and objective focus the
+    beam onto the sample.\par}
 
 \chapter*{Acknowledgments}
 
@@ -973,6 +973,33 @@ analyzed.
 
 \subsection{Results}
 
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\linewidth]{galvo-cal-angle}
+        \caption{}
+        \label{fig:galvo-cal-angle}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\linewidth]{galvo-cal-residuals}
+        \caption{}
+        \label{fig:galvo-cal-residuals}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\linewidth]{galvo-cal-bow}
+        \caption{}
+        \label{fig:galvo-cal-bow}
+    \end{subfigure}
+    \caption{Angle calibration of G1 ($x$) and G2 ($y$) on the camera at the focal plane of L3.
+    (a) Optical angle against command voltage with straight-line fits; the shaded band is the spot
+    off the sensor, excluded. (b) Residuals of those fits in micrometers at the camera. (c) Spot
+    displacement perpendicular to the scan: G2 bows quadratically, as a $45^\circ$ fold mirror
+    tipped out of its plane of incidence should (dashed, no free parameter).}
+    \label{fig:galvo-cal}
+\end{figure}
+
 \paragraph{Angle calibration.}
 Over the range in which the spot stays on the sensor, the beam angle follows the command voltage on
 a straight line on both axes, Figure~\ref{fig:galvo-cal-angle}. G1 deflects the beam by
@@ -1006,31 +1033,27 @@ scan directions meet at $82.4^\circ$ on the sensor rather than at a right angle,
 software should calibrate the two axes together, in two dimensions, as for the rotated EOD axis
 found in Chapter~\ref{sec:donut}.
 
+
 \begin{figure}[!htbp]
     \centering
-    \begin{subfigure}{0.32\textwidth}
-        \includegraphics[width=\linewidth]{galvo-cal-angle}
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]{galvo-step-100hz}
         \caption{}
-        \label{fig:galvo-cal-angle}
+        \label{fig:galvo-step-100hz}
     \end{subfigure}
     \hfill
-    \begin{subfigure}{0.32\textwidth}
-        \includegraphics[width=\linewidth]{galvo-cal-residuals}
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]{galvo-delay-edges}
         \caption{}
-        \label{fig:galvo-cal-residuals}
+        \label{fig:galvo-delay-edges}
     \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.32\textwidth}
-        \includegraphics[width=\linewidth]{galvo-cal-bow}
-        \caption{}
-        \label{fig:galvo-cal-bow}
-    \end{subfigure}
-    \caption{Angle calibration of G1 ($x$) and G2 ($y$) on the camera at the focal plane of L3.
-    (a) Optical angle against command voltage with straight-line fits; the shaded band is the spot
-    off the sensor, excluded. (b) Residuals of those fits in micrometers at the camera. (c) Spot
-    displacement perpendicular to the scan: G2 bows quadratically, as a $45^\circ$ fold mirror
-    tipped out of its plane of incidence should (dashed, no free parameter).}
-    \label{fig:galvo-cal}
+    \caption{Timing of the galvanometers on the quadrant photodiode. (a) Rising step of G1 ($x$)
+    and G2 ($y$) at 100~Hz, folded over about 150 edges, as a fraction of the step from its 10\%
+    point, with the $\pm2\%$ band. (b) Edge-averaged $x$ response at 10, 50 and 100~mV, from the
+    function-generator edge, with guides at 10, 50 and 90\%: the same shape at every amplitude. The
+    small excursion below zero at 10~mV is noise of about $\pm0.01$ of the step, which the
+    baseline before the edge shows as well (see text).}
+    \label{fig:galvo-timing}
 \end{figure}
 
 \paragraph{Repeatability and drift.}
@@ -1064,27 +1087,6 @@ fixed delay is a phase lag that grows in proportion to
 frequency, $10^\circ$ at 100~Hz but $99^\circ$ at 1~kHz, so it has to be compensated as a time
 offset, the same at every rate, not as a phase fitted at each frequency.
 
-\begin{figure}[!htbp]
-    \centering
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{galvo-step-100hz}
-        \caption{}
-        \label{fig:galvo-step-100hz}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=\linewidth]{galvo-delay-edges}
-        \caption{}
-        \label{fig:galvo-delay-edges}
-    \end{subfigure}
-    \caption{Timing of the galvanometers on the quadrant photodiode. (a) Rising step of G1 ($x$)
-    and G2 ($y$) at 100~Hz, folded over about 150 edges, as a fraction of the step from its 10\%
-    point, with the $\pm2\%$ band. (b) Edge-averaged $x$ response at 10, 50 and 100~mV, from the
-    function-generator edge, with guides at 10, 50 and 90\%: the same shape at every amplitude. The
-    small excursion below zero at 10~mV is noise of about $\pm0.01$ of the step, which the
-    baseline before the edge shows as well (see text).}
-    \label{fig:galvo-timing}
-\end{figure}
 
 \FloatBarrier
 
