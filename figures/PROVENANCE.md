@@ -522,3 +522,12 @@ changed numbers are committed on `MicroscopeMinFlux.jl` branch `worktree-galvo-d
 The eight polarization figures were regenerated from `47e3e91` with step 1 dropped from every
 panel and fit; their sidecars name that commit. The other review numbers (B3, S9, S10, N4, the
 delay resampling and drive amplitudes) are in the text only and have no figure.
+
+## Instrument beam path (abstract page)
+
+`minflux-instrument-path.png` is the instrument schematic from slide 5 ("Minflux setup") of the
+honors presentation, cropped of its blank margins (2026-12-10). It is not produced by the refresh
+script and has no manifest entry. It shows the full steering path: fiber, EOD x, half-wave plate,
+relays RL1-RL3, EOD y, M1, relays RL4-RL6, quarter-wave plate, 2pi phase plate, M2, relays RL7-RL8,
+Galvo x, relays RL9-RL10, Galvo y, RL11, tube lens TL1 (180 mm) and objective. The step-response
+arrangement of the EOD chapter is drawn in TikZ in `main.tex`, not as a file.

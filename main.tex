@@ -43,27 +43,44 @@
 \end{titlepage}
 
 \chapter*{Abstract}
-MINFLUX locates a single fluorescent molecule by probing it with the dark center of a donut-shaped
-excitation beam. The beam is stepped between a few positions around the molecule within every
-cycle of about 100~\textmu s and re-centered on the molecule as it moves, so the precision of the
-method rests on the hardware that moves the beam. This work characterizes that hardware for a
-MINFLUX tracking instrument under construction: a pair of electro-optic deflectors (EODs) that step
-the pattern, the donut they move, and a pair of galvanometer scanners that re-center it. The EODs
-deflect by 3.15 and 3.31~mrad/kV with the input polarization perpendicular to the deflection
-axis, meeting the vendor's minimum, and about 3.6 times less with it parallel, linearly to about
-3\% of full scale across $\pm200$~V. Seen through a quadrant detector, the beam begins to move
-about half a microsecond after the drive, arrives in two stages, and settles within 25~\textmu s,
-the dwell of one pattern position; the detector alone could produce a response of this size, so
-these figures bound the response of the EODs from above. A vortex phase plate of charge one forms
-a donut whose central intensity is a few percent of the ring peak, $5\pm2\%$ in the best-aligned
-run, at the limit the camera can resolve. Under deflection the donut moves linearly, but its null
-moves 5 to 12\% less per volt than its ring and the ring's one-sided asymmetry grows linearly with
-drive; the same measurement shows the two deflection axes $14^\circ$ from perpendicular. The galvanometers deflect the beam by $2.03^\circ$ and $1.44^\circ$
-per volt, the lower value set by the fold geometry of the second mirror, return to within a few
+MINFLUX is a fluorescence microscopy method that locates a single fluorescent molecule to within a
+few nanometers. It excites the molecule with a donut-shaped laser beam, a ring of light around a
+dark center called the null, and places the null in turn at a few known positions around the
+molecule: the molecule lies closest to the position at which it emits the fewest photons. The
+beam is stepped between those positions within every cycle of about 100~\textmu s, held at each for
+a dwell of about 25~\textmu s, and the whole pattern is re-centered on the molecule as it moves, so
+the precision of the method rests on the hardware that moves the beam. This work characterizes
+that hardware for a MINFLUX tracking instrument under construction, whose beam path is sketched
+below: a pair of electro-optic deflectors (EODs), crystals that turn the beam when a voltage
+changes their refractive index, which step the pattern; the donut they move, formed by a vortex
+phase plate; and a pair of galvanometer scanners, servo-held mirrors that re-center the pattern.
+The EODs deflect the beam by 3.15 and 3.31~mrad per kilovolt of drive (mrad/kV) with the input
+polarization perpendicular to the deflection axis, meeting the vendor's minimum of 3~mrad/kV, and
+about 3.6 times less with it parallel; the deflection is linear in voltage to about 3\% of full
+scale across $\pm200$~V. Seen through a quadrant photodiode, a fast position-sensitive detector,
+the beam begins to move about half a microsecond after a step of the drive voltage, arrives in two
+stages, and settles within the 25~\textmu s dwell; the detector alone could produce a response of
+this size, so these figures bound the response of the EODs from above. The phase plate, which
+twists the wavefront once around the beam axis (topological charge one), forms a donut whose
+central intensity is a few percent of the ring peak, $5\pm2\%$ in the best-aligned run, at the
+limit the camera can resolve. Under deflection the donut moves linearly with voltage, but its null
+moves 5 to 12\% less per volt than its ring, and the ring grows brighter on one side in proportion
+to the drive; the same measurement shows the two EOD deflection axes $14^\circ$ from
+perpendicular. The galvanometers deflect the beam by $2.03^\circ$ and $1.44^\circ$ per volt, the
+lower value set by the $45^\circ$ fold geometry of the second mirror, return to within a few
 microradians, and complete a move 0.4 to 0.45~ms after the command. Together these results give
 the calibration and timing the control system needs, and they identify what remains: the depth of
 the null with a better detector, the donut under two-axis scanning, and the transfer of every
-scale to the sample plane.
+scale to the sample plane, where the molecule sits.
+
+\vspace{1ex}
+\begin{center}
+    \includegraphics[width=0.52\textwidth]{minflux-instrument-path}\par\vspace{0.5ex}
+    \parbox{0.92\textwidth}{\footnotesize Beam path of the instrument. EOD x and EOD y step the
+    pattern, the $2\pi$ phase plate and $\lambda/4$ plate form the donut, and Galvo x and Galvo y
+    re-center it; relay lenses (RL) image each steering element onto the next, and the tube lens
+    (TL1) and objective focus the beam onto the sample.}
+\end{center}
 
 \chapter*{Acknowledgments}
 
@@ -80,10 +97,21 @@ along the way.
 
 \chapter{Introduction}
 
-\section{MINFLUX concept}
+\section{Motivation and the MINFLUX concept}
 \label{sec:minflux}
 
-A single fluorescent molecule seen through a microscope does not appear as a point. Diffraction
+\paragraph{MINFLUX in this project.} The project this work belongs to aims to measure how membrane
+receptors pair up into dimers in living cells, and how long those pairs last. The receptors studied
+are the epidermal growth factor receptor (EGFR) and RON (from the French \emph{R\'ecepteur
+d'Origine Nantais}), another receptor tyrosine kinase of the cell membrane. Simulations predict
+binding and unbinding events too fast for video-rate tracking to capture
+\cite{becerraQuantifyingProteinInteractions2024}. The proposal therefore calls for a MINFLUX system
+that tracks single proteins and protein pairs at kHz rates, and combines it with a mode sorter that
+measures the separation between the two members of a pair. The rest of this section explains why
+conventional tracking is too slow, how MINFLUX overcomes that, and what it asks of the instrument
+whose beam path is sketched with the abstract.
+
+\paragraph{Why conventional tracking is too slow.} A single fluorescent molecule seen through a microscope does not appear as a point. Diffraction
 spreads its light into a spot a few hundred nanometers across, and the conventional way to locate
 the molecule is to record that spot on a camera and find its center. The center can be found far
 more finely than the spot is wide, but only by collecting many photons: the precision improves as
@@ -96,7 +124,7 @@ milliseconds or so, at precisions above ten nanometers
 \cite{eilersMINFLUXMonitorsRapid2018}. For tracking membrane proteins the frame time is
 typically 10 to 30~ms \cite{becerraQuantifyingProteinInteractions2024}.
 
-MINFLUX, for minimal photon fluxes, reverses where the information comes from
+\paragraph{How MINFLUX works.} MINFLUX, for minimal photon fluxes, reverses where the information comes from
 \cite{balzarottiNanometerResolutionImaging2017}. Instead of reading the position from the shape of
 the emitted light, it reads it from the excitation light, which the experimenter controls. The
 molecule is illuminated with a beam shaped as a donut: a ring of light around a central point
@@ -134,13 +162,7 @@ the donut's zero has become a subject of its own \cite{lopezOptimizationCharacte
 and the sample must be held still to sub-nanometer precision
 \cite{lopezOpensourceSubNanometerStabilization2025}.
 
-\paragraph{MINFLUX in this project.} The project this work belongs to aims to measure how membrane
-receptors pair up into dimers in living cells, and how long those pairs last. The receptors studied
-are the epidermal growth factor receptor (EGFR) and its relative RON. Simulations predict fast
-binding and unbinding events that video-rate tracking cannot capture
-\cite{becerraQuantifyingProteinInteractions2024}. The proposal therefore calls for a MINFLUX system
-that tracks single proteins and protein pairs at kHz rates, and combines it with a mode sorter that
-measures the separation between the two members of a pair. Its worked example sets the scale of the
+\paragraph{The scale of the instrument.} The proposal's worked example sets the scale of the
 instrument. A scan cycle of 100~\textmu s, a pattern 30~nm across and 42 detected photons per cycle
 localize a molecule with a precision of 1.7~nm at a rate of 10~kHz. The stated target is a
 centroid precision below 2~nm from single fluorophores at 10~kHz
@@ -195,7 +217,7 @@ EODs:
 \begin{enumerate}
     \item to characterize the deflection range and behavior of the EODs, establishing the
         parameters for precise high-speed scanning (Chapter~\ref{sec:eod});
-    \item to implement the hardware control interface, a National Instruments data acquisition card
+    \item to implement the hardware control interface, a National Instruments (NI) data acquisition card
         driving the EODs through HVA200 high-voltage amplifiers (Section~\ref{sec:eod-setup});
     \item to evaluate how deflection affects the donut, its shape and the integrity of its central
         null, under two-axis scanning (Chapter~\ref{sec:donut}).
@@ -252,10 +274,23 @@ that polarization. With a voltage $V$ across an electrode gap $d$, the field is 
 the graded field turns the index change into a difference of $2\Delta n$ across a beam aperture $w$. Over
 a crystal of length $L$ the wavefront then tilts by
 \begin{equation}
-    \theta \approx \frac{n^3 r L}{d\, w}\, V ,
+    \theta \approx \frac{n^3 r L}{d\, w}\, V .
+    \label{eq:eod-angle}
 \end{equation}
-up to a factor of order unity set by the electrode geometry. Three properties of the device
-follow directly. The deflection is proportional to the voltage. A long, thin crystal deflects
+The approximation in Equation~\ref{eq:eod-angle} rests on three simplifications, and each holds
+only within a limit. First, the field is taken as $V/d$ and as growing uniformly across the beam.
+The field of a real quadrupole differs from $V/d$ by a factor of order unity set by the electrode
+geometry, and its gradient is close to uniform only near the center of the aperture, so the
+result holds for a beam narrow compared with the aperture; this is why the vendor asks for a beam
+under about 1~mm in the 2~mm aperture used here. Second, the deflection is taken as small, so that
+the beam crosses the whole length $L$ of the crystal without leaving the part of the index
+gradient it entered and the tilt is simply the index difference times $L$ divided by $w$. This
+holds while $\theta$ is much smaller than $w/L$; the angles here are below a milliradian. Third,
+the index change is taken as small compared with the index itself, so that $n$ can be treated as
+constant. About 200~V across a gap of about 2~mm gives a field near $10^5$~V/m, and with
+$r \approx 30$~pm/V \cite{cassonElectroopticCoefficientsLithium2004} the index changes by
+$\Delta n \sim 10^{-5}$, against $n \approx 2.2$. Within these limits three properties of the
+device follow directly. The deflection is proportional to the voltage. A long, thin crystal deflects
 more per volt. And only the coefficient $r$ for the polarization actually present enters, so the
 sensitivity depends on how the input light is polarized.
 
@@ -345,7 +380,9 @@ The control system commands the EODs in volts while the experiment is defined in
 sample, and a quoted minimum is not a calibration. It cannot say whether EOD34 and EOD35 match,
 whether the response is linear, how far the sensitivity falls when the polarization is not the one
 prescribed, whether the beam keeps its shape and position, or how quickly it settles after a step.
-The measurements below address each of these.
+That last property is the step response: the motion of the beam in time after the drive voltage
+jumps from one level to another. The measurements below address each of these, on the benches
+shown in Figures~\ref{fig:eod-setup-beam-deflection} to~\ref{fig:eod-setup-step-response}.
 
 \subsection{Setup and methods}
 \label{sec:eod-setup}
@@ -363,26 +400,58 @@ full $\pm200$~V at the crystal. The command is therefore twenty times smaller th
 the crystal: sensitivities below are given per kilovolt on the crystal, and drive settings and the
 donut displacements of Chapter~\ref{sec:donut} per volt of command, $\pm10$~V full scale. The card
 updates at most 5000 times per second, so it serves for calibration and slow control; in the
-instrument the fast command comes from the FPGA through a high-speed digital-to-analog converter.
+instrument the fast command comes from a field-programmable gate array (FPGA) through a
+high-speed digital-to-analog converter.
 
 \paragraph{Camera measurements.}
 Every measurement except the step response records the beam directly on a camera sensor with
 5.2~\textmu m pixels, and locates its center by a thresholded centroid after subtracting the
-background. For the deflection sensitivity, each EOD is swept across its full range with the sensor
-190~mm from the face of the housing, a lever arm of 220~mm from the deflection pivot at the center
-of the crystal. The angle follows as $\theta \simeq \Delta x / z$, and the sensitivity is the slope
+background. For the deflection sensitivity, each EOD is swept across its full range on the bench
+of Figure~\ref{fig:eod-setup-beam-deflection}, with the sensor 190~mm from the face of the housing,
+a lever arm $z$ of 220~mm from the deflection pivot at the center of the crystal. A displacement
+$\Delta x$ of the beam center on the sensor then gives the angle $\theta \simeq \Delta x / z$, and the sensitivity is the slope
 of a least-squares fit of beam center against the drive voltage read from the amplifier monitor.
 The sweep is repeated at three input polarizations, set by a linear polarizer ahead of the crystal:
 parallel to the deflection axis, perpendicular to it, and with the polarizer removed. Beam quality
 is judged from the width at half maximum along each axis, the ellipticity as the ratio of the
 larger width to the smaller, so that 1 is a round beam, the quality $R^2$ of a Gaussian fit, and
-the normalized cross-correlation of each frame with an undeflected control frame, a measure of how
-alike the two images are that equals 1 for identical images. It is measured with each EOD
-translated across the beam on a micrometer stage, with each swept across its drive, and with both
+the normalized cross-correlation (NCC) of each frame with an undeflected control frame, a measure of
+how alike the two images are. With $A$ and $B$ the two images, each with its mean brightness
+subtracted, and $\mathbf{s}$ a shift of one image against the other,
+\begin{equation}
+    \mathrm{NCC} = \max_{\mathbf{s}}
+    \frac{\sum_{\mathbf{x}} A(\mathbf{x})\, B(\mathbf{x}+\mathbf{s})}
+    {\sqrt{\sum_{\mathbf{x}} A(\mathbf{x})^2 \, \sum_{\mathbf{x}} B(\mathbf{x})^2}} ,
+    \label{eq:ncc}
+\end{equation}
+the sums running over the pixels $\mathbf{x}$. It equals 1 for two images of the same shape,
+whatever their brightness and position, and falls toward 0 as they differ. Beam quality is measured
+with each EOD translated across the beam on a micrometer stage
+(Figure~\ref{fig:eod-setup-beam-degradation}), with each swept across its drive, and with both
 assembled in the relayed pair shown in Figure~\ref{fig:donut-setup-creation} of
 Chapter~\ref{sec:donut}, the camera placed at stations along the path. Pointing stability is measured at a 380~mm lever arm,
 with each EOD held at nine command voltages from $-10$ to $+10$~V for 40 frames, about 36~s, each,
 and against a baseline of 673~s with the drive inactive, which measures the laser and bench alone.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{eod-setup-beam-deflection}
+    \caption{Bench for the voltage sweeps and the pointing stability. The 642~nm source is folded
+    by mirrors M1 and M2 through the EOD onto the camera sensor. The USB-6001 card issues the
+    command voltage and the HVA200 raises it to the crystal drive; the distance from the center of
+    the crystal to the sensor is the lever arm $z$. A linear polarizer ahead of the EOD (not drawn)
+    sets the input polarization.}
+    \label{fig:eod-setup-beam-deflection}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{eod-setup-beam-degradation}
+    \caption{Bench for the translation measurement. The same source and mirrors as in
+    Figure~\ref{fig:eod-setup-beam-deflection}; the EOD rides on a micrometer stage that
+    moves it across the beam, and the transmitted beam is recorded directly on the camera sensor.}
+    \label{fig:eod-setup-beam-degradation}
+\end{figure}
 
 \paragraph{Step response.}
 The step response is measured without the camera. A Siglent SDG810 function generator drives each
@@ -399,6 +468,29 @@ delayed two-stage response,
 with a delay $t_0$, a fast stage of share $a$ and time constant $\tau_f$, and a slow stage of time
 constant $\tau_s$.
 
+\begin{figure}[!htbp]
+    \centering
+    \begin{tikzpicture}[>=stealth, font=\small,
+        box/.style={draw, rounded corners=2pt, minimum height=8mm, minimum width=20mm, align=center}]
+        \node[box] (laser) at (-0.8,0) {642~nm\\laser};
+        \node[box, fill=blue!8] (eod) at (4,0) {EOD};
+        \node[box] (qpd) at (8,0) {quadrant\\photodiode};
+        \node[box] (fg) at (-0.8,2.4) {function\\generator};
+        \node[box] (hva) at (4,2.4) {HVA200};
+        \node[box] (scope) at (8,2.4) {oscilloscope};
+        \draw[red!70!black, very thick, ->] (laser) -- (eod);
+        \draw[red!70!black, very thick, ->] (eod) -- (qpd);
+        \draw[->] (fg) -- node[above] {square wave} (hva);
+        \draw[->] (hva) -- node[right] {$\pm200$~V} (eod);
+        \draw[->] (hva.north) -- ++(0,0.5) -| node[pos=0.25, above] {monitor (CH1)} (scope.north);
+        \draw[->] (qpd) -- node[right] {CH2} (scope);
+    \end{tikzpicture}
+    \caption{Arrangement for the step response, in schematic. The function generator drives the
+    HVA200 with a square wave; the oscilloscope records the amplifier's monitor output and the
+    quadrant photodiode onto which the EOD deflects the beam. No camera is used.}
+    \label{fig:eod-setup-step-response}
+\end{figure}
+
 \subsection{Results}
 
 \paragraph{Deflection sensitivity and polarization.}
@@ -407,7 +499,10 @@ $\pm200$~V while $y$ stays flat, Figure~\ref{fig:eod-sensitivity-cx}. The sensit
 strongly on the input polarization, Figures~\ref{fig:eod-sensitivity-eod34}
 and~\ref{fig:eod-sensitivity-eod35}. With the polarization perpendicular to the deflection axis,
 EOD34 gives 3.15~mrad/kV and EOD35 3.31; with the polarizer removed, 2.14 and 2.77; and parallel to
-the deflection axis, 0.89 and 0.90, each with a statistical error under one percent. The best
+the deflection axis, 0.89 and 0.90. These values are the slopes of least-squares fits, and their
+standard errors are 0.018, 0.010 and 0.004~mrad/kV for EOD34 at the three settings and 0.008,
+0.009 and 0.003 for EOD35, all under one percent and smaller than the systematic uncertainties
+discussed below. The best
 setting, polarization perpendicular to the deflection, is the one the vendor prescribes, and at it
 both EODs meet the quoted minimum, EOD34 by 5 percent and EOD35 by 10. At the parallel setting both
 fall far below it: the sensitivity is 3.55 times lower for EOD34 and 3.67 times lower for EOD35,
@@ -444,7 +539,8 @@ quoted performance, not an optimization applied on top of it.
     \caption{Deflection against drive at three input polarizations: parallel to the deflection
     axis, perpendicular to it, and with the polarizer removed. (a) Beam center on the camera in $x$
     against the output voltage of HVA1, for EOD34. (b, c) Sensitivity in mrad/kV from the slope of
-    each sweep, against the quoted minimum of 3, for (b) EOD34 and (c) EOD35.}
+    each sweep, against the quoted minimum of 3, for (b) EOD34 and (c) EOD35. The standard errors of
+    the slopes, 0.003 to 0.018~mrad/kV, are too small to show at this scale and are not drawn.}
     \label{fig:eod-sensitivity}
 \end{figure}
 
@@ -536,12 +632,14 @@ beam a twisted wavefront. If the field carries a phase that winds around the axi
 \begin{equation}
     E(r,\phi) = A(r)\,e^{i\ell\phi},
 \end{equation}
-with $\ell$ an integer, then on the axis itself the phase takes every value at once and the field
+where $r$ and $\phi$ are the distance from the axis and the angle around it, $A(r)$ is the
+amplitude, and $\ell$ is an integer, then on the axis itself the phase takes every value at once and the field
 has no single value to take. The only consistent amplitude there is zero. The beam therefore has a
 dark line along its axis that is enforced by the geometry of the phase rather than by any balance
 of amplitudes, so it persists as the beam propagates and is focused and does not depend on the
 size of the beam. The integer $\ell$ is the topological charge, and such beams carry an orbital
-angular momentum of $\ell\hbar$ per photon \cite{allenOrbitalAngularMomentum1992}.
+angular momentum of $\ell\hbar$ per photon, $\hbar$ being the reduced Planck constant
+\cite{allenOrbitalAngularMomentum1992}.
 
 The simplest beams of this kind are the Laguerre--Gaussian modes. With no radial nodes their
 intensity is
@@ -549,7 +647,8 @@ intensity is
     I(r) = I_0 \left(\frac{2r^2}{w^2}\right)^{|\ell|} e^{-2r^2/w^2},
     \label{eq:lg-intensity}
 \end{equation}
-a single bright ring of radius $r_\mathrm{peak} = w\sqrt{|\ell|/2}$ around the zero
+where $w$ is the radius of the Gaussian beam from which the mode is built and $I_0$ sets the
+brightness: a single bright ring of radius $r_\mathrm{peak} = w\sqrt{|\ell|/2}$ around the zero
 \cite{allenOrbitalAngularMomentum1992}. Near the axis the intensity rises as $r^{2|\ell|}$. For
 charge one that rise is quadratic, which is the steep, well-defined dependence on position that
 MINFLUX exploits \cite{balzarottiNanometerResolutionImaging2017}; a charge-two beam would rise as
@@ -571,22 +670,35 @@ the core and the ring better than the tails.
 Two properties of the plate set limits on the null. The plate is cut for 633~nm and is used here
 at 642~nm, so its phase step falls short of a full turn by about one and a half percent. A winding
 of $\alpha$ turns, with $\alpha$ not an integer, is a mixture of integer charges in which charge $m$
-carries the fraction $\mathrm{sinc}^2[\pi(\alpha-m)]$ of the power. For $\alpha \approx 0.986$ the
+carries the fraction $\mathrm{sinc}^2[\pi(\alpha-m)]$ of the power, with $\mathrm{sinc}\,x = \sin x / x$. For $\alpha \approx 0.986$ the
 uncharged part, which is bright on the axis, amounts on the axis to about $6\times10^{-4}$ of the
 ring peak, enough to lift the floor of the null slightly but far below what the camera used here
 can resolve. The second is centering. Moving the plate off the beam axis does not remove the zero,
 which the topology guarantees, but displaces it from the center of the beam and makes the ring
 brighter on one side than the other; an uneven ring is the signature of a decentered plate.
 
-Polarization adds one more condition, but only at high numerical aperture. When the beam is
-focused tightly by a microscope objective, part of the field turns to point along the axis, and that
-component can fill the zero unless the beam is circularly polarized with the same handedness as
+Everything above is paraxial. Equation~\ref{eq:lg-intensity} and the hypergeometric-Gaussian
+description both assume that the light travels at small angles to the axis, so that the field can
+be treated as transverse, lying in the plane perpendicular to the axis, and the profile of the beam
+changes only slowly as it propagates. The bench of the next section satisfies that well: lens L7,
+of 100~mm focal length, focuses a beam about 7~mm wide, a numerical aperture (NA) near 0.035, so
+the light converges at about two degrees to the axis. A microscope objective does not. At the NA of
+1.2 to 1.5 that a high-resolution objective provides, light reaches the focus at 60 degrees or
+more from the axis, and the paraxial approximation fails. The focus then has to be computed from
+the full vector theory of diffraction, and two things change: the size of the donut is set by the
+wavelength and the NA, and part of the field points along the axis, a longitudinal component that
+the paraxial picture leaves out.
+
+That longitudinal component sets one more condition on the null, and it applies only at high NA.
+It can fill the zero unless the beam is circularly polarized with the same handedness as
 the twist of its phase \cite{lopezOptimizationCharacterizationToroidal2023}. This is why a
 quarter-wave plate sets the beam to circular polarization before it is focused, both on the bench
 below and in the instrument \cite{becerraQuantifyingProteinInteractions2024}. The bench focuses the
 donut with a single lens of low numerical aperture, where the field remains transverse and the
 polarization should not affect the null, so it tests the vortex itself; the handedness condition
-has to be verified at the focus of the objective.
+has to be verified at the focus of the objective. The measurements of this chapter therefore
+characterize the vortex and its alignment in the paraxial regime, and how the donut and its null
+appear at the focus of the objective remains to be measured or computed.
 
 \section{Characterization}
 
@@ -626,7 +738,7 @@ polarization optics were adjusted, including runs with and without a linear pola
 quarter-wave plate. It was then recorded while each EOD in turn was swept from
 $+10$ to $-10$~V of command in 200 steps, with the other held at 0~V, after a control frame with
 both at 0~V. Every frame is taken in 8-bit monochrome with a 10~ms exposure, so intensities are in
-camera units from 0 to 255.
+analog-to-digital units (ADU), the raw counts the camera's converter reports, from 0 to 255.
 
 Each frame is fitted by Equation~\ref{eq:lg-intensity} for charge one and charge two, and by a
 Gaussian, on the same $81\times81$ pixels; a donut that fits a Gaussian better than a vortex has
@@ -634,15 +746,15 @@ failed to form. The fitted center serves as the center of the ring. The depth of
 reported as the extinction ratio, the background-subtracted intensity at the null divided by that
 at the ring peak, with the null taken as the darkest $3\times3$-pixel spot within half a ring radius
 of the center; where the null is not resolved from the background, an upper bound is given. One
-camera unit divided by the ring peak, between 0.02 and 0.08 here, is the smallest extinction ratio
+ADU divided by the ring peak, between 0.02 and 0.08 here, is the smallest extinction ratio
 the camera can register. The symmetry of the ring is measured around a circle at the radius of peak
 intensity, by the coefficient of variation of the intensity there, its standard deviation divided
 by its mean, so that 0 is a perfectly even ring, and by its Fourier components,
-$I(\theta)\approx I_0\left[1+\sum_k m_k\cos(k\theta-\theta_k)\right]$, in which $m_1$ describes a
-ring brighter on one side, the signature of a decentered plate. During the sweeps, the
+$I(\theta)\approx I_0\left[1+\sum_k m_k\cos(k\theta-\theta_k)\right]$, in which $\theta$ is the angle around the ring, $m_k$ and $\theta_k$ are the strength and orientation of
+the $k$-th component, and $m_1$ describes a ring brighter on one side, the signature of a decentered plate. During the sweeps, the
 displacement of the fitted center is fitted against command voltage along both camera axes, and
-the shape is compared with the control by the normalized cross-correlation of a crop about each
-frame's own center, which is unity for an identical pattern and insensitive to the displacement.
+the shape is compared with the control by the normalized cross-correlation (NCC,
+Equation~\ref{eq:ncc}) of a crop about each frame's own center, which is unity for an identical pattern and insensitive to the displacement.
 
 \subsection{Results}
 
@@ -671,7 +783,7 @@ separate the two. The charge is that of the plate, one.
         \label{fig:donut-static-radial}
     \end{subfigure}
     \caption{The donut at rest, from the best-aligned run. (a) Camera frame about the fitted center
-    (cross), with the fitted ring radius dashed and the null used for the extinction ratio circled.
+    (cross), in analog-to-digital units (ADU), the camera's raw 8-bit counts, with the fitted ring radius dashed and the null used for the extinction ratio circled.
     (b) Azimuthally averaged radial profile against the charge-one, charge-two and Gaussian fits.}
     \label{fig:donut-static}
 \end{figure}
@@ -727,7 +839,7 @@ the EODs.
         \label{fig:donut-sweep-disp-eod35}
     \end{subfigure}
     \caption{The donut as each EOD is swept across $\pm10$~V of command voltage, the other held at
-    0~V. (a) Normalized cross-correlation with the undeflected control, each frame cropped about its
+    0~V. (a) Normalized cross-correlation (NCC, Equation~\ref{eq:ncc}) with the undeflected control, each frame cropped about its
     own center so that only a change of shape registers. (b, c) Displacement of the fitted center of
     the ring at the camera, along $x$ and $y$, while sweeping (b) EOD34 and (c) EOD35, with
     straight-line fits; the motion of EOD35 along $x$ is the $14^\circ$ rotation of its axis.}
@@ -780,8 +892,8 @@ settling interval as it comes to rest. For mirrors of this size these times are 
 microseconds, more than ten times as long as the EODs of Chapter~\ref{sec:eod} take to settle. This
 is the trade the instrument is built around: the galvanometer is slow, but it can turn the beam
 through tens of degrees rather than milliradians. That latency matters. At the diffusion
-coefficient of EGFR, about 0.3~\textmu m$^2$/s \cite{becerraQuantifyingProteinInteractions2024},
-a molecule moves $\sqrt{4Dt} \approx 19$~nm in the plane in 300~\textmu s, more than half of a
+coefficient of EGFR, $D \approx 0.3$~\textmu m$^2$/s \cite{becerraQuantifyingProteinInteractions2024},
+a molecule moves a root-mean-square distance $\sqrt{4Dt} \approx 19$~nm in the plane in 300~\textmu s, more than half of a
 30~nm pattern, so the delay and settling of the mirror decide how far the molecule can stray before
 the pattern catches up.
 
@@ -825,8 +937,8 @@ The bench reproduces the scanning stage of the instrument on its own,
 Figure~\ref{fig:galvo-setup}. The 642~nm source is folded by mirrors M1 and M2 onto the first
 scanner, G1, which steers the beam in $x$. Lenses L1 and L2, both of focal length 100~mm, form a
 4f relay that images G1 onto the second scanner, G2, which steers in $y$. For the angle
-calibration the beam then passes through a third 100~mm lens, L3, onto the camera at its focal
-plane, where a beam angle $\theta$ becomes a displacement $f\tan\theta \approx f\theta$. For every
+calibration the beam then passes through a third lens, L3, of focal length $f = 100$~mm, onto the
+camera at its focal plane, where a beam angle $\theta$ becomes a displacement $f\tan\theta \approx f\theta$. For every
 measurement in time it falls instead on a Thorlabs PDQ80A quadrant photodiode placed bare at
 200~mm from the scanner, whose outputs follow the position of the spot without the frame rate of a
 camera.
@@ -854,7 +966,7 @@ square wave at 10 to 300~Hz, and many cycles were folded into one averaged step.
 Siglent SDG810 function generator drove each axis at 1~kHz with steps of 5 to 100~mV, and an
 oscilloscope recorded the generator and the photodiode. The photodiode's difference signal,
 divided by its sum, is not proportional to position: for a Gaussian spot of radius $w$ centered a
-distance $p$ from the gap between the quadrants it is $\mathrm{erf}(\sqrt{2}\,p/w)$, linear only
+distance $p$ from the gap between the quadrants it is $\mathrm{erf}(\sqrt{2}\,p/w)$, where $\mathrm{erf}$ is the error function, linear only
 while the spot straddles the gap. The spot radius, 0.84~mm, is found by fitting that relation to
 steps of known size, and every response is linearized by the inverse error function before it is
 analyzed.
@@ -940,7 +1052,13 @@ point. None of these changes from 10 to 300~Hz, as befits a property of the mirr
 servo. Measured from the command, the response reaches 10\% of its swing after 152 to
 168~\textmu s and 50\% after 246 to 261~\textmu s, on both axes, and the edge has the same shape at
 every step size from 10 to 100~mV, Figure~\ref{fig:galvo-delay-edges}, as expected of a linear
-servo far from its current limit; the 5~mV step is lost in the noise. Adding the time to reach
+servo far from its current limit; the 5~mV step is lost in the noise. Before it rises, the 10~mV
+response dips slightly below zero, to about $-0.01$ of the step. That is noise, not a motion of the
+mirror against the command. At 10~mV the step is small enough that the quantization of the 8-bit
+oscilloscope and the noise of the detector amount to about a percent of it, and the baseline
+before the drive edge scatters by the same amount, above zero as well as below. A real
+counter-motion would be a property of the servo and would appear at the same fraction of the step
+at 50 and 100~mV, where the response stays at zero until it rises. Adding the time to reach
 10 percent to the settling time after it, a move is complete 0.4 to 0.45~ms after the command. A
 fixed delay is a phase lag that grows in proportion to
 frequency, $10^\circ$ at 100~Hz but $99^\circ$ at 1~kHz, so it has to be compensated as a time
@@ -962,7 +1080,9 @@ offset, the same at every rate, not as a phase fitted at each frequency.
     \caption{Timing of the galvanometers on the quadrant photodiode. (a) Rising step of G1 ($x$)
     and G2 ($y$) at 100~Hz, folded over about 150 edges, as a fraction of the step from its 10\%
     point, with the $\pm2\%$ band. (b) Edge-averaged $x$ response at 10, 50 and 100~mV, from the
-    function-generator edge, with guides at 10, 50 and 90\%: the same shape at every amplitude.}
+    function-generator edge, with guides at 10, 50 and 90\%: the same shape at every amplitude. The
+    small excursion below zero at 10~mV is noise of about $\pm0.01$ of the step, which the
+    baseline before the edge shows as well (see text).}
     \label{fig:galvo-timing}
 \end{figure}
 
